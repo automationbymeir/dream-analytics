@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/js/app-router.js?v=8"></script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5QQXB6LT');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light"/>
+  <meta name="google-site-verification" content="rxlrzAGYJ8qp3rSjZ-z_YzOgJtC9WUFFjq22l1RJMqw"/>
+  <title>Developer API &amp; Product Guide | DreamCoach</title>
+  <meta name="description" content="Integrate DreamCoach's Jungian &amp; Freudian dream analysis REST API into your apps and automations, or follow our step-by-step product guide."/>
+  <link rel="canonical" href="https://www.dream-analytics.com/api-docs.html"/>
+  <link rel="icon" href="/favicon.ico" sizes="48x48"/>
+  <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48x48.png"/>
+  <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96x96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192x192.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <!-- SEO & SGO Metadata -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="DreamCoach"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:locale:alternate" content="he_IL"/>
+  <meta property="og:title" content="Developer API &amp; Product Guide | DreamCoach"/>
+  <meta property="og:description" content="Integrate DreamCoach"/>
+  <meta property="og:url" content="https://www.dream-analytics.com/api-docs.html"/>
+  <meta property="og:image" content="https://www.dream-analytics.com/img/og-lucid-dawn.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="DreamCoach — Morning Dream Journal &amp; Depth Psychology"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Developer API &amp; Product Guide | DreamCoach"/>
+  <meta name="twitter:description" content="Integrate DreamCoach"/>
+  <meta name="twitter:image" content="https://www.dream-analytics.com/img/og-lucid-dawn.jpg"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.dream-analytics.com/api-docs.html","url":"https://www.dream-analytics.com/api-docs.html","name":"Developer API & Product Guide | DreamCoach","description":"Integrate DreamCoach","inLanguage":"en-US","isPartOf":{"@id":"https://www.dream-analytics.com/#website"}}]}</script>
+  <!-- /SEO & SGO Metadata -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=8"/>
+  <link rel="expect" href="#main-content" blocking="render"/>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#C4684F]/20">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <nav aria-label="Primary" class="dc-header">
+    <div class="dc-header-inner">
+      <a href="/" class="dc-brand"><span class="dc-brand-text">DreamCoach</span></a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-12 md:py-16 space-y-14">
+
+    <!-- Hero -->
+    <header class="text-center space-y-3 max-w-2xl mx-auto">
+      <div class="inline-flex items-center gap-2 font-mono-meta text-[#C4684F]">
+        <span class="material-symbols-outlined text-sm icon-filled" aria-hidden="true">terminal</span>
+        <span>Developer Platform &amp; Handbook</span>
+      </div>
+      <h1 class="font-headline text-4xl sm:text-5xl md:text-6xl text-[#111420] font-semibold">API &amp; Product <span class="italic text-[#C4684F]">Docs</span></h1>
+      <p class="text-[#465066] text-base sm:text-lg leading-relaxed">
+        Connect DreamCoach's psychological dream engine to your own workflows, bots, or journaling tools via REST.
+      </p>
+    </header>
+
+    <!-- Quick Jump -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <a href="#api-reference" class="dc-card dc-card-interactive rounded-2xl p-6 flex items-start gap-4 no-underline">
+        <div class="w-11 h-11 rounded-xl bg-[#C4684F]/15 border border-[#2E466E]/30 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-2xl text-[#C4684F] icon-filled" aria-hidden="true">api</span>
+        </div>
+        <div>
+          <h2 class="font-headline text-2xl text-[#111420] font-semibold">REST API Reference</h2>
+          <p class="text-xs text-[#465066] mt-1">Authentication headers, `POST /analyze` payload, and JSON response schema.</p>
+        </div>
+      </a>
+      <a href="#product-tutorial" class="dc-card dc-card-interactive rounded-2xl p-6 flex items-start gap-4 no-underline">
+        <div class="w-11 h-11 rounded-xl bg-[#2B5C6B]/8 border border-[#111420]/18 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-2xl text-[#2B5C6B] icon-filled" aria-hidden="true">menu_book</span>
+        </div>
+        <div>
+          <h2 class="font-headline text-2xl text-[#111420] font-semibold">Platform Guide</h2>
+          <p class="text-xs text-[#465066] mt-1">Best practices for dream recall, Jungian symbol work, and longitudinal tracking.</p>
+        </div>
+      </a>
+    </div>
+
+    <!-- API Reference -->
+    <section id="api-reference" class="space-y-6 pt-4 border-t border-[#111420]/14">
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-3xl text-[#C4684F] icon-filled" aria-hidden="true">api</span>
+          <h2 class="font-headline text-3xl sm:text-4xl text-[#111420] font-semibold">REST API Reference</h2>
+        </div>
+        <a href="/settings.html" class="btn-ghost !py-2 !px-4 !min-h-[38px] !text-xs">
+          <span class="material-symbols-outlined text-base text-[#C4684F]" aria-hidden="true">key</span>
+          <span>Get Your API Key</span>
+        </a>
+      </div>
+
+      <!-- Authentication -->
+      <div class="dc-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <h3 class="font-headline text-2xl text-[#111420] font-semibold">1. Authentication</h3>
+        <p class="text-[#465066] text-sm leading-relaxed">
+          Generate a personal API key in <a href="/settings.html" class="text-[#C4684F] underline">Account Settings → Profile &amp; API</a> and pass it in the <code class="px-1.5 py-0.5 rounded bg-[#EBEEF5] text-[#2E466E] font-mono text-xs">x-api-key</code> request header.
+        </p>
+        <div class="chamber-noir rounded-2xl bg-[#100F0D] border border-[#F3F5F9]/16 p-4 flex items-center justify-between gap-3 overflow-x-auto">
+          <code class="font-mono text-xs sm:text-sm text-[#9DC0DF] whitespace-nowrap">x-api-key: dc_live_your_personal_key</code>
+        </div>
+      </div>
+
+      <!-- Endpoint -->
+      <div class="dc-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-headline text-2xl text-[#111420] font-semibold">2. Analyze Dream Endpoint</h3>
+          <span class="px-3 py-1 rounded-full bg-[#2B5C6B]/10 border border-[#2B5C6B]/30 text-[#2B5C6B] font-mono text-xs font-bold">POST</span>
+        </div>
+
+        <div class="chamber-noir rounded-2xl bg-[#100F0D] border border-[#F3F5F9]/16 p-4 overflow-x-auto">
+          <code class="font-mono text-xs sm:text-sm text-[#F3F5F9] whitespace-nowrap">https://us-central1-dreamanalysis-39322.cloudfunctions.net/api/analyze</code>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#6C768C]">cURL Quickstart</span>
+            <button type="button" data-copy-target="curlSnippet" class="dc-lang-btn !min-h-[30px] !py-1 !px-2.5 !text-xs cursor-pointer">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">content_copy</span>
+              <span>Copy</span>
+            </button>
+          </div>
+          <pre id="curlSnippet" class="chamber-noir rounded-2xl bg-[#100F0D] border border-[#F3F5F9]/16 p-4 overflow-x-auto font-mono text-xs text-[#F3F5F9] leading-relaxed m-0">curl -X POST https://us-central1-dreamanalysis-39322.cloudfunctions.net/api/analyze \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: dc_live_your_personal_key" \
+  -d '{
+    "dreamText": "I was flying over a quiet city made of glass at twilight...",
+    "context": "Woke up feeling calm yet nostalgic."
+  }'</pre>
+        </div>
+
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#6C768C] block">Response (200 OK)</span>
+          <pre class="chamber-noir rounded-2xl bg-[#100F0D] border border-[#F3F5F9]/16 p-4 overflow-x-auto font-mono text-xs text-[#9DC0DF] leading-relaxed m-0">{
+  "status": "success",
+  "data": {
+    "summary": "A dream reflecting a desire for emotional transparency and perspective...",
+    "archetypes": ["The Seeker", "The Threshold"],
+    "emotions": ["Serenity", "Nostalgia"]
+  }
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Tutorial -->
+    <section id="product-tutorial" class="space-y-6 pt-6 border-t border-[#111420]/14">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-3xl text-[#2B5C6B] icon-filled" aria-hidden="true">menu_book</span>
+        <h2 class="font-headline text-3xl sm:text-4xl text-[#111420] font-semibold">Getting the Most from DreamCoach</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="dc-card rounded-2xl p-6 space-y-2">
+          <span class="text-xs font-bold text-[#C4684F] uppercase tracking-widest">Step 01</span>
+          <h3 class="font-headline text-2xl text-[#111420] font-semibold">Capture Upon Waking</h3>
+          <p class="text-[#465066] text-sm leading-relaxed">
+            Record fragments, colors, settings, and waking emotions immediately—even two sentences give the model rich symbolic anchors.
+          </p>
+        </article>
+        <article class="dc-card rounded-2xl p-6 space-y-2">
+          <span class="text-xs font-bold text-[#C4684F] uppercase tracking-widest">Step 02</span>
+          <h3 class="font-headline text-2xl text-[#111420] font-semibold">Explore Follow-Ups</h3>
+          <p class="text-[#465066] text-sm leading-relaxed">
+            Open any dream in your Journal to ask targeted follow-up questions about a specific person, room, or emotional shift.
+          </p>
+        </article>
+        <article class="dc-card rounded-2xl p-6 space-y-2">
+          <span class="text-xs font-bold text-[#C4684F] uppercase tracking-widest">Step 03</span>
+          <h3 class="font-headline text-2xl text-[#111420] font-semibold">Synthesize Seasons</h3>
+          <p class="text-[#465066] text-sm leading-relaxed">
+            Use the <a href="/analysis.html" class="text-[#C4684F] underline">Pattern Lab</a> to spot recurring Shadow motifs and emotional shifts across months of entries.
+          </p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="dc-footer"></footer>
+
+  <script type="module">
+    import { showToast } from '/js/ui-shell.js?v=8';
+
+    document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.copyTarget);
+        if (el) {
+          navigator.clipboard.writeText(el.innerText);
+          showToast('Snippet copied to clipboard!', 'success');
+        }
+      });
+    });
+  </script>
+  <script src="/js/native-overrides.js"></script>
+</body>
+</html>

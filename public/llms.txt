@@ -1,0 +1,58 @@
+# DreamCoach (dream-analytics.com)
+
+> DreamCoach is a bilingual (English & Hebrew) morning dream journal and psychological reflection web application that helps people capture waking dream memories via text or voice dictation and explore them through Carl Jung's analytical archetypes, Sigmund Freud's dream-work symbolism, and Gestalt waking-life inquiry.
+
+## Overview & Capabilities
+- **Website:** https://www.dream-analytics.com/
+- **Hebrew Edition (RTL):** https://www.dream-analytics.com/he/
+- **Support & Contact:** service@automationbymeir.com
+- **Creator:** Automation By Meir (https://www.automationbymeir.com)
+- **Languages Supported:** English (`en`) and Hebrew (`he`)
+- **Platforms:** Web (desktop & mobile PWA), iOS, and Android
+
+## Core Features
+- **Morning Voice & Text Dream Capture:** Record dream scenes, figures, and waking feelings within the critical 5-minute morning recall window using browser voice dictation, direct writing, or `.docx` document import.
+- **Triangulated Depth Psychology Reading:** Every dream receives a structured, non-dogmatic reflection combining:
+  1. **Jungian Analytical Psychology:** Archetypes (Shadow, Persona, Anima/Animus, Self) and individuation themes.
+  2. **Freudian Dream-Work:** Manifest storyline versus latent wishes, condensation, and displacement.
+  3. **Gestalt Waking Inquiry:** First-person reflection questions linking dream symbols to real decisions in the dreamer's current week.
+- **Visual Dream Art & Cinematic Reels:** Automatic dream illustration for each journal entry, plus optional 9:16 cinematic dream videos for Pro subscribers.
+- **Personal Symbol Atlas & Lucid Dream Sign (Pro):** Auto-indexed personal dictionary of recurring symbols across your own dreams, waking day-residue correlations, and personalized Dream Signs for lucid dreaming.
+- **3-Minute Bedside Whisper Memo & Day-Residue Bridge (Pro):** Continuous 3-minute audio voice recording transcribed via Gemini Audio alongside a 5-second waking context tagger.
+- **Interactive Gestalt Symbol Roleplay & Clinical IRT Re-Scripting (Pro):** Live first-person dialogue with dream symbols plus 60-second Imagery Rehearsal Therapy bedtime reading cards for recurring or tense dreams.
+- **Quarterly & Annual Dream Book Editions (Pro):** Bespoke literary & illustrated PDF monographs curated from the user's dream journal.
+- **Longitudinal Pattern Map (Pro):** Multi-month analysis across up to 50 recorded dreams to uncover recurring symbols, emotional shifts, and seasonal cycles.
+- **Private Encrypted Journal:** Personal entries are stored privately per authenticated user account with optional `.doc` export and email summaries.
+
+## Plans & Pricing
+- **Free Tier ($0 / month):** 3 full psychological dream reflections per month, dream illustrations, up to 2 follow-up dialogue questions per dream, and private journal history.
+- **Pro Monthly ($20.00 / month) & Pro Yearly ($192.00 / year — $16/month, save 20%):** Unlimited dream reflections, 3-minute continuous bedside whisper voice memo, Personal Symbol Atlas & Lucid Dream Sign, Interactive Gestalt Symbol Roleplay, Clinical IRT Bedtime Re-Scripting, Quarterly & Annual Printable Dream Book Editions (PDF), Multi-Dream Pattern Studio across up to 50 dreams, `.docx` import/export, email summaries, and PDF receipts.
+- **Pricing Details (EN):** https://www.dream-analytics.com/pricing.html
+- **Pricing Details (HE):** https://www.dream-analytics.com/he/pricing.html
+
+## Key Pages (English)
+- [Home — Morning Dream Journal](https://www.dream-analytics.com/): Interactive morning dream composer and real psychological reading preview.
+- [Plans & Pricing](https://www.dream-analytics.com/pricing.html): Free vs. Pro membership comparison and FAQ.
+- [Carl Gustav Jung & Analytical Dream Psychology](https://www.dream-analytics.com/jung.html): Guide to Jungian archetypes, the Shadow, and individuation in dreams.
+- [Sigmund Freud & Psychoanalytic Dream Theory](https://www.dream-analytics.com/freud.html): Guide to manifest vs. latent content and Freudian dream-work.
+- [Dream Psychology Essays & Blog](https://www.dream-analytics.com/blog): In-depth articles on dream recall neuroscience, recurring dreams, and archetypes.
+- [About DreamCoach](https://www.dream-analytics.com/about.html): Product philosophy, psychological lineage, and privacy commitments.
+- [Help Center & Support](https://www.dream-analytics.com/support.html): Frequently asked questions and interactive product support guide.
+- [Developer REST API](https://www.dream-analytics.com/api-docs.html): Documentation for integrating DreamCoach psychological analysis via API.
+
+## עמודים מרכזיים (עברית)
+- [דף הבית — יומן חלומות בוקר ופרשנות פסיכולוגית](https://www.dream-analytics.com/he/): כתיבה או הקלטה קולית של חלומות בוקר ועיון דרך יונג, פרויד וגשטאלט.
+- [מסלולים ומחירים](https://www.dream-analytics.com/he/pricing.html): השוואת המסלול החינמי (3 פירושים בחודש) ומסלול Pro.
+- [קארל גוסטב יונג ופסיכולוגיית המעמקים](https://www.dream-analytics.com/he/jung.html): ארכיטיפים, הצל ותהליך האינדיבידואציה בחלומות.
+- [זיגמונד פרויד ומלאכת החלום](https://www.dream-analytics.com/he/freud.html): תוכן גלוי מול משאלה סמויה, עיבוי והתקה בפירוש חלומות.
+- [אודות DreamCoach](https://www.dream-analytics.com/he/about.html): הגישה הפסיכולוגית ומחויבות האתר לפרטיות החולמים.
+- [מרכז תמיכה ושאלות נפוצות](https://www.dream-analytics.com/he/support.html): מדריך שימוש מלא ומענה לשאלות נפוצות בעברית.
+
+## Featured Psychological Essays
+- [Decoding the Shadow, Anima & Self: A Practical Guide to Jungian Dream Archetypes](https://www.dream-analytics.com/blog/jungian-archetypes-shadow-anima-self)
+- [Falling, Flying & Hidden Rooms: What Classic Recurring Dreams Reveal](https://www.dream-analytics.com/blog/why-we-dream-of-falling-flying-hidden-rooms)
+- [The 5-Minute Window: Neuroscience-Backed Habits for Vivid Dream Recall](https://www.dream-analytics.com/blog/morning-dream-recall-ritual-neuroscience)
+- [Manifest Plot vs. Latent Wish: Understanding Freudian Dream-Work Today](https://www.dream-analytics.com/blog/freud-manifest-vs-latent-dream-work-explained)
+
+## Extended Reference
+- Full SGO / GEO Knowledge File: https://www.dream-analytics.com/llms-full.txt

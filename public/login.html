@@ -1,288 +1,357 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-5QQXB6LT');</script>
-<!-- End Google Tag Manager -->
-<meta name="google-site-verification" content="rxlrzAGYJ8qp3rSjZ-z_YzOgJtC9WUFFjq22l1RJMqw" />
-
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>DreamCoach – Sign In</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Manrope:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-  tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        colors: {
-          indigo: { 950: '#0D0B1E', 900: '#1A1033' },
-          amber: { 400: '#F9A825' }
-        },
-        borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
-        fontFamily: { "headline": ["EB Garamond", "serif"], "body": ["Newsreader", "serif"], "label": ["Manrope", "sans-serif"] }
-      }
-    }
-  }
-</script>
-<style>
-  .glass-panel { background: rgba(26, 16, 51, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(139, 92, 246, 0.2); }
-  .nebula-gradient { background: radial-gradient(circle at top right, rgba(249, 168, 37, 0.15), transparent), radial-gradient(circle at bottom left, rgba(139, 92, 246, 0.2), transparent), #0D0B1E; }
-  .input-glow:focus { box-shadow: 0 0 15px rgba(139, 92, 246, 0.3); border-color: rgba(167, 139, 250, 0.5); }
-  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-  .tab-active { color: #F9A825; border-bottom: 2px solid #F9A825; }
-  .tab-inactive { color: rgba(199, 188, 246, 0.5); border-bottom: 2px solid transparent; }
-</style>
+  <script src="/js/app-router.js?v=8"></script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5QQXB6LT');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light"/>
+  <meta name="google-site-verification" content="rxlrzAGYJ8qp3rSjZ-z_YzOgJtC9WUFFjq22l1RJMqw"/>
+  <title>Sign In or Create Account | DreamCoach</title>
+  <meta name="description" content="Sign in or create your free DreamCoach account to record dreams and receive Jungian, Freudian, and Gestalt AI insights."/>
+  <link rel="canonical" href="https://www.dream-analytics.com/login.html"/>
+  <link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/login.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/login.html"/>
+  <link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/login.html"/>
+  <link rel="icon" href="/favicon.ico" sizes="48x48"/>
+  <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48x48.png"/>
+  <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96x96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192x192.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <!-- SEO & SGO Metadata -->
+  <meta name="robots" content="noindex, nofollow"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="DreamCoach"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:locale:alternate" content="he_IL"/>
+  <meta property="og:title" content="Sign In or Create Account | DreamCoach"/>
+  <meta property="og:description" content="Sign in or create your free DreamCoach account to record dreams and receive Jungian, Freudian, and Gestalt AI insights."/>
+  <meta property="og:url" content="https://www.dream-analytics.com/login.html"/>
+  <meta property="og:image" content="https://www.dream-analytics.com/img/og-lucid-dawn.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="DreamCoach — Morning Dream Journal &amp; Depth Psychology"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Sign In or Create Account | DreamCoach"/>
+  <meta name="twitter:description" content="Sign in or create your free DreamCoach account to record dreams and receive Jungian, Freudian, and Gestalt AI insights."/>
+  <meta name="twitter:image" content="https://www.dream-analytics.com/img/og-lucid-dawn.jpg"/>
+  <!-- /SEO & SGO Metadata -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=8"/>
+  <link rel="expect" href="#main-content" blocking="render"/>
 </head>
-<body class="bg-indigo-950 text-indigo-50 font-body min-h-screen selection:bg-amber-400/30">
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+<body class="min-h-screen flex flex-col selection:bg-[#C4684F]/20">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-<main class="flex min-h-screen w-full overflow-hidden">
-  <!-- Left Side: Cosmic Illustration -->
-  <section class="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-indigo-950">
-    <div class="absolute inset-0 z-0 opacity-60">
-      <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEaXNCcPjUyCrs90HAKdUbhmJU972dsTyj6mC4cIP_k61TOXvbVuZpyAbgZDI50rm9MVxOgwROWirKWZ6vPpy9eieKy4c6nOgWd96CBx0eiua1PdLZKPOHqiqo7DGpQsNes-eBrdeDZPoagaAR6EkE3gkExQ4COzg556X1FysuEi9yJht8AmCEVZTeQGKApiPjKlUQbtr9n8YVxs17Fl38F7_4JiWmpvvU2D_hFcQLQrga63N2ZXSgI5N8T2VWN3imaE3OzNUPyVA" alt="Cosmic nebula"/>
+  <nav aria-label="Primary" class="dc-header">
+    <div class="dc-header-inner">
+      <a href="/" class="dc-brand"><span class="dc-brand-text">DreamCoach</span></a>
     </div>
-    <div class="absolute inset-0 bg-gradient-to-r from-transparent to-indigo-950 z-10"></div>
-    <div class="relative z-20 flex flex-col justify-center px-16 max-w-2xl">
-      <h2 class="font-headline text-6xl text-amber-400 mb-6 leading-tight italic">Decipher the language of your subconscious.</h2>
-      <p class="text-xl text-indigo-200/80 leading-relaxed max-w-md font-body">
-        Analyze the patterns of your nocturnal journeys with DreamCoach. Discover the hidden symbols that shape your waking life.
-      </p>
-      <div class="mt-12 flex items-center gap-4">
-        <div class="w-12 h-[1px] bg-amber-400/50"></div>
-        <span class="font-label text-xs uppercase tracking-[0.2em] text-amber-400/70">Journey into the cosmic subconscious</span>
-      </div>
-    </div>
-  </section>
+  </nav>
 
-  <!-- Right Side: Auth Form -->
-  <section class="w-full lg:w-1/2 flex flex-col items-center justify-center p-6 md:p-12 nebula-gradient">
-    <div class="w-full max-w-md">
-      <header class="mb-10 text-center lg:text-left">
-        <a href="/" class="font-headline text-4xl font-bold tracking-tighter text-indigo-50 hover:text-amber-400 transition-colors">
-          DreamCoach <span class="text-amber-400 italic">Analytics</span>
-        </a>
-      </header>
+  <main id="main-content" class="flex-1 flex items-center justify-center py-10 px-4 sm:px-6">
+    <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
-      <!-- Auth Card -->
-      <div class="glass-panel p-8 rounded-xl shadow-2xl">
-        <!-- Tabs -->
-        <div class="flex border-b border-indigo-200/10 mb-8">
-          <button id="tab-signin" onclick="switchTab('signin')" class="flex-1 pb-4 text-sm font-label uppercase tracking-widest transition-colors tab-active">Sign In</button>
-          <button id="tab-signup" onclick="switchTab('signup')" class="flex-1 pb-4 text-sm font-label uppercase tracking-widest transition-colors tab-inactive">Create Account</button>
+      <!-- Left Editorial Column (Desktop) -->
+      <section class="hidden lg:flex lg:col-span-6 flex-col justify-center space-y-6 pr-4">
+        <div class="inline-flex items-center gap-2 font-mono-meta text-[#C4684F]">
+          <span class="material-symbols-outlined text-sm icon-filled" aria-hidden="true">nights_stay</span>
+          <span>Personal Subconscious Studio</span>
         </div>
+        <h1 class="font-headline text-5xl xl:text-6xl text-[#111420] font-semibold leading-[1.08]">
+          Decipher the Quiet Wisdom of Your <span class="italic text-[#C4684F]">Night</span>
+        </h1>
+        <p class="text-[#465066] text-base leading-relaxed max-w-md">
+          Every account includes 3 full Jungian, Freudian &amp; Gestalt dream analyses each month, encrypted dream journaling, and AI dream illustrations.
+        </p>
+        <ul class="space-y-3 text-sm text-[#465066] list-none m-0 p-0 pt-2" role="list">
+          <li class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[#2B5C6B] text-lg icon-filled" aria-hidden="true">check_circle</span>
+            <span>Instant Google Sign-In or email &amp; password</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[#2B5C6B] text-lg icon-filled" aria-hidden="true">lock</span>
+            <span>Private journal secured by Firebase rules</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[#2B5C6B] text-lg icon-filled" aria-hidden="true">auto_awesome</span>
+            <span>No credit card required to start</span>
+          </li>
+        </ul>
+      </section>
 
-        <!-- Sign In Form -->
-        <form id="signinForm" class="space-y-6">
-          <div class="space-y-2">
-            <label class="font-label text-xs uppercase tracking-wider text-indigo-200/60 block px-1">Email Address</label>
-            <div class="relative">
-              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-indigo-400/50 text-lg">mail</span>
-              <input id="si-email" type="email" required placeholder="oracle@dream.com"
-                class="w-full bg-indigo-900/40 border border-indigo-500/20 rounded-lg py-3 pl-12 pr-4 text-indigo-50 placeholder:text-indigo-300/20 focus:outline-none focus:ring-0 input-glow transition-all duration-300"/>
-            </div>
+      <!-- Right Auth Card -->
+      <section class="lg:col-span-6 w-full max-w-md mx-auto">
+        <div class="dc-card rounded-3xl p-6 sm:p-8 border border-[#111420]/14">
+
+          <!-- Accessible Tablist -->
+          <div role="tablist" aria-label="Account access" class="flex border-b border-[#111420]/14 mb-7">
+            <button type="button" role="tab" id="tab-signin" aria-selected="true" onclick="switchTab('signin')"
+              class="flex-1 pb-3.5 text-sm font-semibold tracking-wide text-[#465066] hover:text-[#111420] transition-colors">
+              Sign In
+            </button>
+            <button type="button" role="tab" id="tab-signup" aria-selected="false" onclick="switchTab('signup')"
+              class="flex-1 pb-3.5 text-sm font-semibold tracking-wide text-[#465066] hover:text-[#111420] transition-colors">
+              Create Account
+            </button>
           </div>
-          <div class="space-y-2">
-            <div class="flex justify-between items-center px-1">
-              <label class="font-label text-xs uppercase tracking-wider text-indigo-200/60">Password</label>
-            </div>
-            <div class="relative">
-              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-indigo-400/50 text-lg">lock</span>
-              <input id="si-password" type="password" required placeholder="••••••••"
-                class="w-full bg-indigo-900/40 border border-indigo-500/20 rounded-lg py-3 pl-12 pr-4 text-indigo-50 placeholder:text-indigo-300/20 focus:outline-none focus:ring-0 input-glow transition-all duration-300"/>
-            </div>
-          </div>
-          <button type="submit"
-            class="w-full bg-amber-400 hover:bg-amber-300 text-indigo-950 font-label font-bold uppercase tracking-widest py-4 rounded-lg shadow-[0_0_20px_rgba(249,168,37,0.2)] transition-all duration-300 active:scale-[0.98]">
-            Enter the Dream
-          </button>
-          <div class="relative flex items-center py-2">
-            <div class="flex-grow border-t border-indigo-200/10"></div>
-            <span class="flex-shrink mx-4 font-label text-[10px] uppercase tracking-widest text-indigo-300/30">Or</span>
-            <div class="flex-grow border-t border-indigo-200/10"></div>
-          </div>
+
+          <!-- Google Federated Login First (Fastest 1-Click Conversion) -->
           <button id="googleBtn" type="button"
-            class="w-full flex items-center justify-center gap-3 bg-indigo-50/5 border border-indigo-200/10 hover:bg-indigo-50/10 text-indigo-50 font-label text-sm py-3 rounded-lg transition-all duration-300">
-            <svg class="w-5 h-5" viewBox="0 0 24 24">
+            class="w-full flex items-center justify-center gap-3 min-h-[48px] px-4 py-3 rounded-xl bg-[#FFFFFF] hover:bg-[#EBEEF5] border border-[#111420]/20 text-[#111420] font-semibold text-sm transition-colors cursor-pointer">
+            <svg aria-hidden="true" class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
               <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
               <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
               <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
               <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
             </svg>
-            Continue with Google
+            <span id="googleBtnLabel">Continue with Google</span>
           </button>
-        </form>
 
-        <!-- Sign Up Form (hidden by default) -->
-        <form id="signupForm" class="space-y-6 hidden">
-          <div class="space-y-2">
-            <label class="font-label text-xs uppercase tracking-wider text-indigo-200/60 block px-1">Your Name</label>
-            <div class="relative">
-              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-indigo-400/50 text-lg">person</span>
-              <input id="su-name" type="text" required placeholder="Dream Traveler"
-                class="w-full bg-indigo-900/40 border border-indigo-500/20 rounded-lg py-3 pl-12 pr-4 text-indigo-50 placeholder:text-indigo-300/20 focus:outline-none focus:ring-0 input-glow transition-all duration-300"/>
-            </div>
+          <div class="relative flex items-center py-5">
+            <div class="flex-grow border-t border-[#111420]/14"></div>
+            <span class="mx-3 text-xs uppercase tracking-widest text-[#6C768C]">or with email</span>
+            <div class="flex-grow border-t border-[#111420]/14"></div>
           </div>
-          <div class="space-y-2">
-            <label class="font-label text-xs uppercase tracking-wider text-indigo-200/60 block px-1">Email Address</label>
-            <div class="relative">
-              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-indigo-400/50 text-lg">mail</span>
-              <input id="su-email" type="email" required placeholder="oracle@dream.com"
-                class="w-full bg-indigo-900/40 border border-indigo-500/20 rounded-lg py-3 pl-12 pr-4 text-indigo-50 placeholder:text-indigo-300/20 focus:outline-none focus:ring-0 input-glow transition-all duration-300"/>
-            </div>
-          </div>
-          <div class="space-y-2">
-            <label class="font-label text-xs uppercase tracking-wider text-indigo-200/60 block px-1">Password</label>
-            <div class="relative">
-              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-indigo-400/50 text-lg">lock</span>
-              <input id="su-password" type="password" required placeholder="••••••••" minlength="6"
-                class="w-full bg-indigo-900/40 border border-indigo-500/20 rounded-lg py-3 pl-12 pr-4 text-indigo-50 placeholder:text-indigo-300/20 focus:outline-none focus:ring-0 input-glow transition-all duration-300"/>
-            </div>
-          </div>
-          <button type="submit"
-            class="w-full bg-violet-600 hover:bg-violet-500 text-white font-label font-bold uppercase tracking-widest py-4 rounded-lg shadow-[0_0_20px_rgba(124,58,237,0.3)] transition-all duration-300 active:scale-[0.98]">
-            Begin Your Journey
-          </button>
-          <div class="relative flex items-center py-2">
-            <div class="flex-grow border-t border-indigo-200/10"></div>
-            <span class="flex-shrink mx-4 font-label text-[10px] uppercase tracking-widest text-indigo-300/30">Or</span>
-            <div class="flex-grow border-t border-indigo-200/10"></div>
-          </div>
-          <button id="googleBtnSignup" type="button"
-            class="w-full flex items-center justify-center gap-3 bg-indigo-50/5 border border-indigo-200/10 hover:bg-indigo-50/10 text-indigo-50 font-label text-sm py-3 rounded-lg transition-all duration-300">
-            <svg class="w-5 h-5" viewBox="0 0 24 24">
-              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
-              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-            </svg>
-            Sign Up with Google
-          </button>
-        </form>
-      </div>
 
-      <div class="mt-8 text-center">
-        <p class="font-body text-indigo-300/60 italic text-sm">
-          Experience the ethereal. <span class="text-amber-400/80">3 dreams per month free</span> for every traveler.
-        </p>
-      </div>
+          <!-- SIGN IN FORM -->
+          <div id="panel-signin" role="tabpanel" aria-labelledby="tab-signin">
+            <form id="signinForm" method="post" class="space-y-4">
+              <div>
+                <label for="si-email" class="text-xs font-semibold uppercase tracking-wider text-[#465066] block mb-1.5">Email Address</label>
+                <input id="si-email" name="email" type="email" autocomplete="username" spellcheck="false" required enterkeyhint="next" placeholder="you@example.com"
+                  class="w-full input-dream rounded-xl px-4 py-3"/>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <label for="si-password" class="text-xs font-semibold uppercase tracking-wider text-[#465066]">Password</label>
+                  <button type="button" onclick="openResetDialog()" class="text-xs font-medium text-[#C4684F] hover:underline cursor-pointer">Forgot password?</button>
+                </div>
+                <div class="relative">
+                  <input id="si-password" name="password" type="password" autocomplete="current-password" required enterkeyhint="done" placeholder="••••••••"
+                    class="w-full input-dream rounded-xl pl-4 pr-12 py-3"/>
+                  <button type="button" onclick="togglePasswordVisibility('si-password', this)" aria-pressed="false" aria-label="Show password"
+                    class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg flex items-center justify-center text-[#6C768C] hover:text-[#111420] cursor-pointer">
+                    <span class="material-symbols-outlined text-lg" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-gold w-full !py-3.5 mt-2">Sign In</button>
+            </form>
+          </div>
+
+          <!-- SIGN UP FORM -->
+          <div id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" hidden>
+            <form id="signupForm" method="post" class="space-y-4">
+              <div>
+                <label for="su-name" class="text-xs font-semibold uppercase tracking-wider text-[#465066] block mb-1.5">Your Name</label>
+                <input id="su-name" name="name" type="text" autocomplete="name" required enterkeyhint="next" placeholder="Alex Morgan"
+                  class="w-full input-dream rounded-xl px-4 py-3"/>
+              </div>
+
+              <div>
+                <label for="su-email" class="text-xs font-semibold uppercase tracking-wider text-[#465066] block mb-1.5">Email Address</label>
+                <input id="su-email" name="email" type="email" autocomplete="username" spellcheck="false" required enterkeyhint="next" placeholder="you@example.com"
+                  class="w-full input-dream rounded-xl px-4 py-3"/>
+              </div>
+
+              <div>
+                <label for="su-password" class="text-xs font-semibold uppercase tracking-wider text-[#465066] block mb-1.5">Create Password</label>
+                <div class="relative">
+                  <input id="su-password" name="new-password" type="password" autocomplete="new-password" required minlength="6" aria-describedby="su-pw-hint" enterkeyhint="done" placeholder="At least 6 characters"
+                    class="w-full input-dream rounded-xl pl-4 pr-12 py-3"/>
+                  <button type="button" onclick="togglePasswordVisibility('su-password', this)" aria-pressed="false" aria-label="Show password"
+                    class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg flex items-center justify-center text-[#6C768C] hover:text-[#111420] cursor-pointer">
+                    <span class="material-symbols-outlined text-lg" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+                <p id="su-pw-hint" class="text-xs text-[#6C768C] mt-1.5">Must contain at least 6 characters.</p>
+              </div>
+
+              <button type="submit" class="btn-gold w-full !py-3.5 mt-2">Create Free Account</button>
+
+              <p class="text-[11px] text-[#6C768C] text-center leading-relaxed pt-1">
+                By creating an account, you agree to our <a href="/terms.html" class="text-[#2B5C6B] hover:underline">Terms of Use</a> and <a href="/privacy.html" class="text-[#2B5C6B] hover:underline">Privacy Policy</a>.
+              </p>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
     </div>
-  </section>
-</main>
+  </main>
 
-<!-- Toast Container -->
-<div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+  <footer class="dc-footer"></footer>
 
-<script type="module">
-  import { initAuthGuard, signInWithGoogle, signInWithEmail, signUpWithEmail } from './js/auth.js';
+  <!-- Password Reset Dialog -->
+  <dialog id="resetDialog" class="dc-dialog dc-dialog-sm p-0" closedby="any" aria-labelledby="reset-title">
+    <form id="resetForm" class="p-7 sm:p-8 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="reset-title" class="font-headline text-2xl text-[#111420] font-semibold">Reset Password</h2>
+        <button type="button" onclick="document.getElementById('resetDialog').close()" aria-label="Close" class="text-[#6C768C] hover:text-[#111420] cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p class="text-[#465066] text-sm">Enter your account email address and we'll send you a password reset link.</p>
+      <div>
+        <label for="reset-email" class="text-xs font-semibold uppercase tracking-wider text-[#465066] block mb-1.5">Email Address</label>
+        <input id="reset-email" type="email" autocomplete="email" spellcheck="false" required placeholder="you@example.com"
+          class="w-full input-dream rounded-xl px-4 py-3"/>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="button" onclick="document.getElementById('resetDialog').close()" class="btn-ghost flex-1 !py-2.5 !text-sm">Cancel</button>
+        <button type="submit" id="resetSubmitBtn" class="btn-gold flex-1 !py-2.5 !text-sm">Send Reset Link</button>
+      </div>
+    </form>
+  </dialog>
 
-  // Redirect if already logged in
-  initAuthGuard(null);
+  <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
 
-  function showToast(msg, type = 'default') {
-    const c = document.getElementById('toast-container');
-    const t = document.createElement('div');
-    t.className = `pointer-events-auto px-6 py-3 rounded-full font-label text-sm font-medium shadow-xl backdrop-blur-sm transition-all duration-300 max-w-sm text-center ${
-      type === 'error' ? 'bg-red-500/90 text-white border border-red-400/30' :
-      type === 'warning' ? 'bg-amber-500/90 text-indigo-950 border border-amber-400/30' :
-      'bg-violet-700/90 text-white border border-violet-500/30'
-    }`;
-    t.innerHTML = msg;
-    c.appendChild(t);
-    setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, 4000);
-  }
+  <script type="module">
+    import { initAuthGuard, signInWithGoogle, signInWithEmail, signUpWithEmail, resetPassword } from '/js/auth.js';
+    import { showToast } from '/js/ui-shell.js?v=8';
 
-  function switchTab(tab) {
-    const signinForm = document.getElementById('signinForm');
-    const signupForm = document.getElementById('signupForm');
-    const tabSignin = document.getElementById('tab-signin');
-    const tabSignup = document.getElementById('tab-signup');
-    if (tab === 'signin') {
-      signinForm.classList.remove('hidden');
-      signupForm.classList.add('hidden');
-      tabSignin.className = 'flex-1 pb-4 text-sm font-label uppercase tracking-widest transition-colors tab-active';
-      tabSignup.className = 'flex-1 pb-4 text-sm font-label uppercase tracking-widest transition-colors tab-inactive';
-    } else {
-      signinForm.classList.add('hidden');
-      signupForm.classList.remove('hidden');
-      tabSignin.className = 'flex-1 pb-4 text-sm font-label uppercase tracking-widest transition-colors tab-inactive';
-      tabSignup.className = 'flex-1 pb-4 text-sm font-label uppercase tracking-widest transition-colors tab-active';
-    }
-  }
-  window.switchTab = switchTab;
+    initAuthGuard(null);
 
-  function getAuthErrorMessage(code) {
-    const msgs = {
-      'auth/user-not-found':       'No account found with this email.',
-      'auth/wrong-password':       'Incorrect password.',
-      'auth/invalid-credential':   'Incorrect email or password.',
-      'auth/email-already-in-use': 'An account with this email already exists.',
-      'auth/weak-password':        'Password must be at least 6 characters.',
-      'auth/invalid-email':        'Please enter a valid email address.',
-      'auth/too-many-requests':    'Too many attempts. Please try again later.',
-      'auth/popup-closed-by-user': 'Sign-in popup was closed. Please try again.'
+    window.togglePasswordVisibility = function(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const showing = input.type === 'text';
+      input.type = showing ? 'password' : 'text';
+      btn.setAttribute('aria-pressed', String(!showing));
+      btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+      btn.querySelector('span').textContent = showing ? 'visibility' : 'visibility_off';
     };
-    return msgs[code] || 'Authentication failed. Please try again.';
-  }
 
-  const googleHandler = async () => {
-    try {
-      await signInWithGoogle();
+    window.switchTab = function(tab) {
+      const isSignin = tab === 'signin';
+      document.getElementById('panel-signin').hidden = !isSignin;
+      document.getElementById('panel-signup').hidden = isSignin;
+      document.getElementById('tab-signin').setAttribute('aria-selected', String(isSignin));
+      document.getElementById('tab-signup').setAttribute('aria-selected', String(!isSignin));
+      document.getElementById('googleBtnLabel').textContent = isSignin ? 'Continue with Google' : 'Sign Up with Google';
+    };
+
+    function syncTabFromUrl() {
+      const params = new URLSearchParams(location.search);
+      if (location.hash === '#signup' || params.get('mode') === 'signup') {
+        window.switchTab('signup');
+      }
+      const redirect = params.get('redirect');
+      if (redirect && redirect.startsWith('/') && !redirect.startsWith('//')) {
+        sessionStorage.setItem('returnUrl', redirect);
+      }
+    }
+    syncTabFromUrl();
+    window.addEventListener('hashchange', syncTabFromUrl);
+
+    function getAuthErrorMessage(code) {
+      const msgs = {
+        'auth/user-not-found':       'No account found with this email address.',
+        'auth/wrong-password':       'Incorrect password. Try again or reset your password.',
+        'auth/invalid-credential':   'Incorrect email or password.',
+        'auth/email-already-in-use': 'An account with this email already exists. Try signing in instead.',
+        'auth/weak-password':        'Password must be at least 6 characters.',
+        'auth/invalid-email':        'Please enter a valid email address.',
+        'auth/too-many-requests':    'Too many attempts. Please wait a moment and try again.',
+        'auth/popup-closed-by-user': 'Google sign-in window was closed.'
+      };
+      return msgs[code] || 'Authentication failed. Please try again.';
+    }
+
+    function redirectAfterAuth() {
       const ret = sessionStorage.getItem('returnUrl');
       sessionStorage.removeItem('returnUrl');
-      location.href = ret || '/dashboard.html';
-    } catch (err) {
-      showToast(getAuthErrorMessage(err.code), 'error');
+      const hasPendingDraft = Boolean(
+        sessionStorage.getItem('pendingDreamDraft') || localStorage.getItem('pendingDreamDraft')
+      );
+      const safeRet = (ret && ret.startsWith('/') && !ret.startsWith('//'))
+        ? ret
+        : (hasPendingDraft ? '/' : '/dashboard.html');
+      location.href = safeRet;
     }
-  };
-  document.getElementById('googleBtn').addEventListener('click', googleHandler);
-  document.getElementById('googleBtnSignup').addEventListener('click', googleHandler);
 
-  document.getElementById('signinForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = document.getElementById('si-email').value;
-    const password = document.getElementById('si-password').value;
-    const btn = e.target.querySelector('button[type="submit"]');
-    btn.disabled = true; btn.textContent = 'Entering the dream…';
-    try {
-      await signInWithEmail(email, password);
-      const ret = sessionStorage.getItem('returnUrl');
-      sessionStorage.removeItem('returnUrl');
-      location.href = ret || '/dashboard.html';
-    } catch (err) {
-      showToast(getAuthErrorMessage(err.code), 'error');
-      btn.disabled = false; btn.textContent = 'Enter the Dream';
-    }
-  });
+    document.getElementById('googleBtn').addEventListener('click', async () => {
+      try {
+        await signInWithGoogle();
+        redirectAfterAuth();
+      } catch (err) {
+        showToast(getAuthErrorMessage(err.code), 'error');
+      }
+    });
 
-  document.getElementById('signupForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const name = document.getElementById('su-name').value;
-    const email = document.getElementById('su-email').value;
-    const password = document.getElementById('su-password').value;
-    const btn = e.target.querySelector('button[type="submit"]');
-    btn.disabled = true; btn.textContent = 'Creating your realm…';
-    try {
-      await signUpWithEmail(email, password, name);
-      showToast('🎉 Welcome to DreamCoach! Entering your dream space…');
-      setTimeout(() => { location.href = '/dashboard.html'; }, 1500);
-    } catch (err) {
-      showToast(getAuthErrorMessage(err.code), 'error');
-      btn.disabled = false; btn.textContent = 'Begin Your Journey';
-    }
-  });
-</script>
-  <script src="/js/mobile-nav.js?v=2" type="module"></script>
-<script src="/js/native-overrides.js"></script>
+    document.getElementById('signinForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('si-email').value.trim();
+      const password = document.getElementById('si-password').value;
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Signing in…';
+      try {
+        await signInWithEmail(email, password);
+        redirectAfterAuth();
+      } catch (err) {
+        showToast(getAuthErrorMessage(err.code), 'error');
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+      }
+    });
+
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('su-name').value.trim();
+      const email = document.getElementById('su-email').value.trim();
+      const password = document.getElementById('su-password').value;
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Creating account…';
+      try {
+        await signUpWithEmail(email, password, name);
+        showToast('Welcome to DreamCoach! Opening your studio…', 'success');
+        setTimeout(redirectAfterAuth, 900);
+      } catch (err) {
+        showToast(getAuthErrorMessage(err.code), 'error');
+        btn.disabled = false;
+        btn.textContent = 'Create Free Account';
+      }
+    });
+
+    window.openResetDialog = function() {
+      const currentEmail = document.getElementById('si-email').value.trim();
+      if (currentEmail) document.getElementById('reset-email').value = currentEmail;
+      document.getElementById('resetDialog').showModal();
+    };
+
+    document.getElementById('resetForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('reset-email').value.trim();
+      const btn = document.getElementById('resetSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      try {
+        await resetPassword(email);
+        document.getElementById('resetDialog').close();
+        showToast('Password reset link sent! Check your inbox.', 'success');
+      } catch (err) {
+        showToast(getAuthErrorMessage(err.code), 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Reset Link';
+      }
+    });
+  </script>
+  <script src="/js/native-overrides.js"></script>
 </body>
 </html>

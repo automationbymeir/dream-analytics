@@ -1,47 +1,16 @@
 {
-  "background_color": "#14141d",
+  "name": "DreamCoach — Dream Journal & Depth Psychology",
+  "short_name": "DreamCoach",
+  "description": "Write or dictate morning dreams and explore Jungian, Freudian, and Gestalt reflections.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F8FB",
+  "theme_color": "#F6F8FB",
   "icons": [
-    {
-      "src": "../icons/icon-48.webp",
-      "type": "image/png",
-      "sizes": "48x48",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "../icons/icon-72.webp",
-      "type": "image/png",
-      "sizes": "72x72",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "../icons/icon-96.webp",
-      "type": "image/png",
-      "sizes": "96x96",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "../icons/icon-128.webp",
-      "type": "image/png",
-      "sizes": "128x128",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "../icons/icon-192.webp",
-      "type": "image/png",
-      "sizes": "192x192",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "../icons/icon-256.webp",
-      "type": "image/png",
-      "sizes": "256x256",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "../icons/icon-512.webp",
-      "type": "image/png",
-      "sizes": "512x512",
-      "purpose": "any maskable"
-    }
+    { "src": "/img/favicon-48x48.png", "type": "image/png", "sizes": "48x48", "purpose": "any" },
+    { "src": "/img/favicon-96x96.png", "type": "image/png", "sizes": "96x96", "purpose": "any" },
+    { "src": "/img/favicon-192x192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "/img/favicon-512x512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "/img/favicon-512x512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
   ]
 }

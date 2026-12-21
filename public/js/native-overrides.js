@@ -1,85 +1,75 @@
 // Native App Overrides for Dream-Analytics
-
 document.addEventListener('DOMContentLoaded', () => {
-    // Check if we are running in a native Capacitor environment
-    if (window.Capacitor && window.Capacitor.isNative) {
-        initializeNativeApp();
-    }
+  if (window.Capacitor && window.Capacitor.isNative) {
+    initializeNativeApp();
+  }
 });
 
 function initializeNativeApp() {
-    console.log("Initializing Native App Overrides...");
-    const { App, StatusBar, PushNotifications, SplashScreen } = window.Capacitor.Plugins;
+  const { App, StatusBar, PushNotifications, SplashScreen } = window.Capacitor.Plugins;
 
-    // 1. Hide Splash Screen after a short delay to ensure UI is ready
-    if (SplashScreen) {
-        setTimeout(() => {
-            SplashScreen.hide();
-        }, 1000);
-    }
+  if (SplashScreen) {
+    setTimeout(() => { SplashScreen.hide(); }, 800);
+  }
 
-    // 2. Configure Status Bar to match dark theme (#131124)
-    if (StatusBar) {
-        StatusBar.setBackgroundColor({ color: '#131124' }).catch(err => console.log('StatusBar error', err));
-        // Use DARK style for light text
-        StatusBar.setStyle({ style: 'DARK' }).catch(err => console.log('StatusBar style error', err));
-    }
+  if (StatusBar) {
+    StatusBar.setBackgroundColor({ color: '#0D0B1E' }).catch(() => {});
+    StatusBar.setStyle({ style: 'DARK' }).catch(() => {});
+  }
 
-    // 3. Handle Hardware Back Button
-    if (App) {
-        App.addListener('backButton', ({ canGoBack }) => {
-            // Check if mobile nav is open
-            const mobileMenu = document.getElementById('mobile-menu');
-            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-                // Close mobile menu
-                const closeBtn = document.getElementById('mobile-menu-btn');
-                if (closeBtn) closeBtn.click();
-                return;
-            }
+  if (App) {
+    App.addListener('backButton', ({ canGoBack }) => {
+      // Close native <dialog> mobile drawer if open
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      if (mobileDrawer && mobileDrawer.open) {
+        mobileDrawer.close();
+        return;
+      }
 
-            // Check if onboarding is open
-            const onboardingOverlay = document.getElementById('onboardingOverlay');
-            if (onboardingOverlay && !onboardingOverlay.classList.contains('hidden')) {
-                if (window.skipOnboarding) window.skipOnboarding();
-                return;
-            }
+      // Close any other open modal <dialog>
+      const openDialog = document.querySelector('dialog[open]');
+      if (openDialog) {
+        openDialog.close();
+        return;
+      }
 
-            if (canGoBack) {
-                window.history.back();
-            } else {
-                App.exitApp();
-            }
-        });
-    }
+      // Close legacy onboarding overlay if visible
+      const onboardingOverlay = document.getElementById('onboardingOverlay');
+      if (onboardingOverlay && !onboardingOverlay.classList.contains('hidden')) {
+        if (window.skipOnboarding) window.skipOnboarding();
+        return;
+      }
 
-    // 4. Setup Push Notifications
-    setupPushNotifications(PushNotifications);
+      if (canGoBack) {
+        window.history.back();
+      } else {
+        App.exitApp();
+      }
+    });
+  }
+
+  setupPushNotifications(PushNotifications);
 }
 
-// Push Notifications logic re-enabled
 function setupPushNotifications(PushNotifications) {
-    if (!PushNotifications) return;
+  if (!PushNotifications) return;
 
-    // Request permissions
-    PushNotifications.requestPermissions().then(result => {
-        if (result.receive === 'granted') {
-            PushNotifications.register();
-        }
-    });
+  PushNotifications.requestPermissions().then(result => {
+    if (result.receive === 'granted') {
+      PushNotifications.register();
+    }
+  });
 
-    PushNotifications.addListener('registration', (token) => {
-        console.log('Push registration success, token: ' + token.value);
-        window.nativeFcmToken = token.value;
-    });
+  PushNotifications.addListener('registration', (token) => {
+    window.nativeFcmToken = token.value;
+  });
 
-    PushNotifications.addListener('pushNotificationReceived', (notification) => {
-        console.log('Push received: ' + JSON.stringify(notification));
-        // Custom event to handle in app if needed, or use global showToast
-        const toastEvent = new CustomEvent('app-toast', { detail: { msg: `🔔 ${notification.title || ''} ${notification.body || ''}` } });
-        window.dispatchEvent(toastEvent);
+  PushNotifications.addListener('pushNotificationReceived', (notification) => {
+    const toastEvent = new CustomEvent('app-toast', {
+      detail: { msg: `🔔 ${notification.title || ''} ${notification.body || ''}`.trim() }
     });
+    window.dispatchEvent(toastEvent);
+  });
 
-    PushNotifications.addListener('pushNotificationActionPerformed', (notification) => {
-        console.log('Push action performed: ' + JSON.stringify(notification));
-    });
+  PushNotifications.addListener('pushNotificationActionPerformed', () => {});
 }

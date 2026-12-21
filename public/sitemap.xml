@@ -1,48 +1,175 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.dream-analytics.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/"/>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.dream-analytics.com/about.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.dream-analytics.com/he/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.dream-analytics.com/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/pricing.html"/>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.dream-analytics.com/login.html</loc>
+    <loc>https://www.dream-analytics.com/he/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/pricing.html"/>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/blog</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/blog/jungian-archetypes-shadow-anima-self</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/blog/why-we-dream-of-falling-flying-hidden-rooms</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/blog/morning-dream-recall-ritual-neuroscience</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/blog/freud-manifest-vs-latent-dream-work-explained</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://www.dream-analytics.com/jung.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/jung.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/jung.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/he/jung.html</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/jung.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/jung.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/freud.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/freud.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/freud.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/he/freud.html</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/freud.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/freud.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/about.html"/>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.dream-analytics.com/freud.html</loc>
+    <loc>https://www.dream-analytics.com/he/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/about.html"/>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.dream-analytics.com/support.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/support.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/support.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/he/support.html</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/support.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/support.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/api-docs.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/links.html</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.dream-analytics.com/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/privacy.html"/>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.35</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/he/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/privacy.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.35</priority>
   </url>
   <url>
     <loc>https://www.dream-analytics.com/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/terms.html"/>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.35</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/he/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/terms.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.35</priority>
   </url>
 </urlset>

@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /test-webhook.html
 
 Sitemap: https://www.dream-analytics.com/sitemap.xml

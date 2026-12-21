@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <script src="/js/app-router.js?v=8"></script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5QQXB6LT');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light"/>
+  <meta name="google-site-verification" content="rxlrzAGYJ8qp3rSjZ-z_YzOgJtC9WUFFjq22l1RJMqw"/>
+  <title>ספר החלומות הרבעוני והשנתי | DreamCoach Editions</title>
+  <meta name="description" content="מהדורת ספר חלומות אישית ומאוירת להדפסה או לשמירה כ-PDF מתוך יומן החלומות שלך ב-DreamCoach."/>
+  <link rel="canonical" href="https://www.dream-analytics.com/he/compendium.html"/>
+  <link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/compendium.html"/>
+  <link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/compendium.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/compendium.html"/>
+  <link rel="icon" href="/favicon.ico" sizes="48x48"/>
+  <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48x48.png"/>
+  <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96x96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192x192.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700&family=Rubik:wght@300;400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=8"/>
+  <style>
+    :root {
+      --paper-bg: #FAF8F4;
+      --paper-muted: #5C6373;
+      --paper-rule: rgba(20, 23, 34, 0.13);
+    }
+    .font-book-serif { font-family: 'Frank Ruhl Libre', Georgia, serif; }
+    .spread-pill {
+      display: inline-flex; align-items: center; gap: 0.42rem;
+      padding: 0.48rem 0.95rem; border-radius: 999px;
+      border: 1px solid rgba(17, 20, 32, 0.14);
+      background: #ffffff !important; color: #465066 !important;
+      font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.18s ease;
+    }
+    .spread-pill:hover { border-color: #111420 !important; color: #111420 !important; }
+    .spread-pill[aria-selected="true"] {
+      background: #111420 !important; border-color: #111420 !important; color: #ffffff !important;
+      box-shadow: 0 10px 24px -10px rgba(17, 20, 32, 0.35);
+    }
+    .spread-pill[aria-selected="true"] span { color: #ffffff !important; }
+    .dark-pullquote, .dark-pullquote p { color: #FAF8F4 !important; }
+    .book-cover-object {
+      position: relative; max-width: 500px; margin: 0 auto;
+      background: linear-gradient(160deg, #FCFBF8 0%, #F4F0E8 100%);
+      border: 1px solid rgba(20, 23, 34, 0.18); border-radius: 14px 6px 6px 14px;
+      padding: 2.4rem 2.2rem;
+      box-shadow: -18px 28px 54px -18px rgba(17, 20, 32, 0.28), 6px 0 0 0 #E5E0D5, 8px 0 0 0 rgba(20, 23, 34, 0.22);
+    }
+    .book-cover-object::before {
+      content: ""; position: absolute; top: 0; bottom: 0; right: 16px; width: 2px;
+      background: linear-gradient(90deg, rgba(20, 23, 34, 0.14), rgba(255, 255, 255, 0.8));
+    }
+    .book-spread-frame {
+      position: relative; background: var(--paper-bg);
+      border: 1px solid rgba(20, 23, 34, 0.18); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 32px 68px -24px rgba(17, 20, 32, 0.26), 0 4px 0 0 #EAE6DD, 0 5px 0 0 rgba(20, 23, 34, 0.2), 0 9px 0 0 #F2EFE8, 0 10px 0 0 rgba(20, 23, 34, 0.16);
+    }
+    .book-page-start {
+      background: linear-gradient(270deg, #FAF8F4 0%, #FDFCF9 90%, #EFECE4 100%);
+      border-left: 1px solid rgba(20, 23, 34, 0.14);
+    }
+    .book-page-end {
+      background: linear-gradient(90deg, #FAF8F4 0%, #FDFCF9 90%, #F1EEE7 100%);
+    }
+    .book-folio-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 0.75rem; border-bottom: 1px solid var(--paper-rule);
+      font-size: 0.69rem; letter-spacing: 0.05em; color: var(--paper-muted);
+    }
+    .book-folio-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 0.85rem; border-top: 1px solid var(--paper-rule);
+      font-size: 0.72rem; color: var(--paper-muted);
+    }
+    @media print {
+      .no-print, .dc-header, .dc-footer { display: none !important; }
+      body { background: #ffffff !important; }
+      main { max-width: 100% !important; padding: 0 !important; }
+      .book-spread-view { display: block !important; page-break-after: always; margin-bottom: 1.5rem; }
+      .book-spread-view[hidden] { display: block !important; }
+      .book-spread-frame, .book-cover-object { box-shadow: none !important; border: 1px solid #d4d0c8 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <nav aria-label="ניווט ראשי" class="dc-header no-print">
+    <div class="dc-header-inner">
+      <div></div>
+      <div class="dc-header-center">
+        <a href="/he/" class="dc-brand">
+          <img src="/img/logo-crescent.png" alt="" width="34" height="34" class="dc-brand-logo"/>
+          <span class="dc-brand-text" dir="ltr"><strong>Dream</strong><span>Coach</span></span>
+        </a>
+      </div>
+      <div></div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 space-y-7">
+
+    <!-- Header & Edition Controls -->
+    <header class="no-print flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 editorial-rule-b">
+      <div class="space-y-1.5">
+        <p class="text-xs font-semibold text-[#2E466E] m-0">DREAMCOACH EDITIONS · מהדורה מודפסת ודיגיטלית</p>
+        <h1 class="font-headline text-3xl sm:text-4xl md:text-5xl text-[#111420] font-bold m-0">
+          ספר החלומות <span class="text-[#2E466E]">האישי שלך</span>
+        </h1>
+        <p class="text-[#465066] text-sm sm:text-base m-0">
+          אנתולוגיה ספרותית ופסיכולוגית הנערכת מתוך החלומות, האיורים והסמלים שתועדו ביומן שלך, מוכנה לדפדוף ולהדפסה כ-PDF.
+        </p>
+      </div>
+
+      <!-- Pro Edition Controls -->
+      <div id="proEditionToolbar" class="hidden flex flex-wrap items-center gap-2">
+        <button type="button" data-period-btn="quarter" aria-pressed="true" class="waking-state-pill !text-xs">רבעון אחרון (90 יום)</button>
+        <button type="button" data-period-btn="year" aria-pressed="false" class="waking-state-pill !text-xs">מהדורה שנתית</button>
+        <button type="button" id="generateEditionBtn" class="btn-ghost !py-2 !px-4 !min-h-[38px] !text-xs">
+          <span>עריכה והפקה מחדש</span>
+        </button>
+        <button type="button" onclick="window.print()" class="btn-gold !py-2 !px-4 !min-h-[38px] !text-xs">
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">picture_as_pdf</span>
+          <span>הדפסה / שמירה כ-PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Free User Sample Preview Banner -->
+    <section id="freeSampleBanner" class="hidden no-print dc-card rounded-2xl p-5 border border-[#2E466E]/25 bg-[#F6F8FB] flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="space-y-1 text-center sm:text-start">
+        <span class="text-xs font-bold text-[#2E466E]">תצוגת מהדורה לדוגמה · בלעדי למנויי Pro</span>
+        <p class="text-sm text-[#111420] m-0">
+          לפניכם דוגמה מלאה לאופן שבו נראה הספר. שדרגו למסלול Pro כדי להפיק בלחיצה אחת ספר אישי ומאויר מכל החלומות שלכם.
+        </p>
+      </div>
+      <a href="/he/pricing.html" class="btn-gold whitespace-nowrap !py-2.5 !px-5 !text-xs">שדרוג להפקת הספר שלי ←</a>
+    </section>
+
+    <!-- Spread Navigation Tabs -->
+    <div id="spreadTabs" role="tablist" aria-label="עמודי הספר" class="no-print flex flex-wrap items-center justify-center gap-2"></div>
+
+    <!-- Generating State -->
+    <div id="bookGeneratingBox" class="dc-card rounded-3xl p-14 text-center space-y-3">
+      <span class="material-symbols-outlined animate-spin text-3xl text-[#2E466E] inline-block" aria-hidden="true">auto_stories</span>
+      <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] font-bold m-0">עורך ומעמד את ספר החלומות האישי שלך…</h2>
+      <p class="text-sm text-[#6C768C] max-w-md mx-auto m-0">מאגד את החלומות המכוננים, האיורים שנוצרו להם, מכתב הפתיחה הפסיכולוגי ואטלס הסמלים של התקופה</p>
+    </div>
+
+    <!-- Empty Journal State -->
+    <div id="bookEmptyDreamsBox" class="hidden dc-card rounded-3xl p-10 text-center max-w-xl mx-auto space-y-4">
+      <img src="/img/logo-crescent.png" alt="" width="44" height="44" class="w-11 h-11 mx-auto object-contain"/>
+      <h2 class="font-headline text-2xl text-[#111420] font-bold m-0">היומן שלך מחכה לחלום הראשון של המהדורה</h2>
+      <p class="text-sm text-[#465066] m-0">תעדו חלום אחד לפחות ביומן כדי שנוכל לערוך ולעמד עבורכם את ספר החלומות האישי.</p>
+      <a href="/he/" class="btn-gold">תיעוד חלום חדש ←</a>
+    </div>
+
+    <!-- Dynamic Book Stage -->
+    <div id="bookStageContainer" class="hidden"></div>
+
+    <!-- Prev / Next Page Controls -->
+    <div class="no-print flex items-center justify-between max-w-2xl mx-auto pt-1">
+      <button type="button" id="prevSpreadBtn" class="btn-ghost !py-2 !px-4 !text-xs cursor-pointer" disabled>→ העמוד הקודם</button>
+      <span id="spreadCounter" class="text-xs font-semibold text-[#5C6373]"></span>
+      <button type="button" id="nextSpreadBtn" class="btn-gold !py-2 !px-5 !text-xs cursor-pointer">פתיחת הספר ודפדוף ←</button>
+    </div>
+
+  </main>
+
+  <footer class="dc-footer no-print"></footer>
+
+  <script type="module">
+    import { initCompendiumPage } from '/js/compendium-renderer.js?v=8';
+    initCompendiumPage({ isHe: true });
+  </script>
+  <script src="/js/native-overrides.js"></script>
+</body>
+</html>

@@ -1,649 +1,1011 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-5QQXB6LT');</script>
-<!-- End Google Tag Manager -->
-<meta name="google-site-verification" content="rxlrzAGYJ8qp3rSjZ-z_YzOgJtC9WUFFjq22l1RJMqw" />
-
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>DreamCoach – AI Dream Analysis</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Manrope:wght@200..800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">tailwind.config = {darkMode:"class",theme:{extend:{colors:{"secondary-container":"#dc9000","on-secondary-container":"#4f3100",surface:"#131124","on-tertiary":"#460283",outline:"#958da1","error-container":"#93000a","on-surface-variant":"#ccc3d8","outline-variant":"#4a4455",background:"#131124","surface-container-highest":"#353247",error:"#ffb4ab","surface-container":"#1f1d31","surface-container-low":"#1b192d","surface-dim":"#131124","on-secondary":"#462b00","tertiary-fixed-dim":"#dab9ff",tertiary:"#dab9ff","surface-container-high":"#2a283c","surface-tint":"#d2bbff","on-background":"#e4dffb","secondary-fixed-dim":"#ffb957","on-primary-fixed":"#25005a","inverse-on-surface":"#302e43","tertiary-container":"#804cbe","on-primary-container":"#ede0ff","on-tertiary-container":"#f1e0ff","surface-variant":"#353247","secondary-fixed":"#ffddb5","primary-fixed-dim":"#d2bbff",secondary:"#ffb957","surface-container-lowest":"#0e0c1f","primary-fixed":"#eaddff",primary:"#7C3AED","primary-container":"#7c3aed","on-error":"#690005","on-error-container":"#ffdad6","tertiary-fixed":"#eedbff","on-surface":"#e4dffb","on-primary":"#3f008e","surface-bright":"#39374c","inverse-surface":"#e4dffb","inverse-primary":"#732ee4"},borderRadius:{DEFAULT:"0.5rem",lg:"1rem",xl:"1.5rem",full:"9999px"},fontFamily:{headline:["EB Garamond","serif"],body:["Newsreader","serif"],label:["Manrope","sans-serif"],display:["EB Garamond","serif"]}}}}</script>
-<style>
-  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-  body { background-color: #131124; color: #e4dffb; }
-  .glass-card { background: rgba(53,50,71,0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
-  .nebula-gradient { background: linear-gradient(135deg, #d2bbff 0%, #7c3aed 100%); }
-  .moon-glow { box-shadow: 0 0 80px rgba(255,185,87,0.15); }
-  .input-dream { background: rgba(30,22,64,0.6); border: 1px solid rgba(124,58,237,0.25); color: #e4dffb; }
-  .input-dream:focus { outline: none; border-color: rgba(167,139,250,0.6); box-shadow: 0 0 15px rgba(124,58,237,0.2); }
-  .input-dream::placeholder { color: rgba(204,195,216,0.35); }
-</style>
+  <script src="/js/app-router.js?v=8"></script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5QQXB6LT');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light"/>
+  <meta name="google-site-verification" content="rxlrzAGYJ8qp3rSjZ-z_YzOgJtC9WUFFjq22l1RJMqw"/>
+  <title>DreamCoach — Morning Dream Journal &amp; Psychological Reflection</title>
+  <meta name="description" content="A quiet morning dream journal to write or dictate waking memories and reflect through Jungian, Freudian, and Gestalt psychology."/>
+  <link rel="canonical" href="https://www.dream-analytics.com/"/>
+  <link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/"/>
+  <link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/"/>
+  <link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/"/>
+  <link rel="manifest" href="/manifest.webmanifest"/>
+  <link rel="icon" href="/favicon.ico" sizes="48x48"/>
+  <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48x48.png"/>
+  <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96x96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192x192.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <!-- SEO & SGO Metadata -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="DreamCoach"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:locale:alternate" content="he_IL"/>
+  <meta property="og:title" content="DreamCoach — Morning Dream Journal &amp; Psychological Reflection"/>
+  <meta property="og:description" content="A quiet morning dream journal to write or dictate waking memories and reflect through Jungian, Freudian, and Gestalt psychology."/>
+  <meta property="og:url" content="https://www.dream-analytics.com/"/>
+  <meta property="og:image" content="https://www.dream-analytics.com/img/og-lucid-dawn.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="DreamCoach — Morning Dream Journal &amp; Depth Psychology"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="DreamCoach — Morning Dream Journal &amp; Psychological Reflection"/>
+  <meta name="twitter:description" content="A quiet morning dream journal to write or dictate waking memories and reflect through Jungian, Freudian, and Gestalt psychology."/>
+  <meta name="twitter:image" content="https://www.dream-analytics.com/img/og-lucid-dawn.jpg"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.dream-analytics.com/#organization","name":"DreamCoach","url":"https://www.dream-analytics.com/","logo":{"@type":"ImageObject","url":"https://www.dream-analytics.com/img/favicon-512x512.png","width":512,"height":512},"contactPoint":{"@type":"ContactPoint","email":"service@automationbymeir.com","contactType":"customer support","availableLanguage":["English","Hebrew"]},"sameAs":["https://www.youtube.com/@DreamCoach-j3o","https://www.instagram.com/dreamcoach2026/"]},{"@type":"WebSite","@id":"https://www.dream-analytics.com/#website","url":"https://www.dream-analytics.com/","name":"DreamCoach","inLanguage":["en-US","he-IL"],"publisher":{"@id":"https://www.dream-analytics.com/#organization"}},{"@type":"SoftwareApplication","@id":"https://www.dream-analytics.com/#app","name":"DreamCoach","url":"https://www.dream-analytics.com/","applicationCategory":"LifestyleApplication","operatingSystem":"Web, iOS, Android","inLanguage":"en-US","description":"A quiet morning dream journal to write or dictate waking memories and reflect through Jungian, Freudian, and Gestalt psychology.","image":"https://www.dream-analytics.com/img/og-lucid-dawn.jpg","publisher":{"@id":"https://www.dream-analytics.com/#organization"},"offers":[{"@type":"Offer","name":"DreamCoach Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"DreamCoach Pro","price":"20.00","priceCurrency":"USD"}]}]}</script>
+  <!-- /SEO & SGO Metadata -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=8"/>
+  <link rel="expect" href="#hero-stage" blocking="render"/>
 </head>
-<body class="font-body selection:bg-primary/30">
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+<body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-<!-- Navbar -->
-<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 md:px-10 py-4 bg-[#131124]/60 backdrop-blur-xl border-b border-violet-900/20 shadow-lg">
-  <a href="/" class="text-xl md:text-2xl font-headline italic text-violet-100">🌙 DreamCoach</a>
-  <div class="hidden md:flex items-center gap-5">
-    <a id="nav-dashboard-link" href="/dashboard.html" style="display:none" class="text-violet-300/70 font-label text-sm tracking-wide hover:text-amber-300 transition-colors">Dashboard</a>
-    <a id="nav-analysis-link" href="/analysis.html" style="display:none" class="text-violet-300/70 font-label text-sm tracking-wide hover:text-amber-300 transition-colors">Analysis</a>
-    <a href="/pricing.html" class="text-violet-300/70 font-label text-sm tracking-wide hover:text-amber-300 transition-colors">Pricing</a>
-    <a id="nav-settings-link" href="/settings.html" style="display:none" class="text-violet-300/70 font-label text-sm tracking-wide hover:text-amber-300 transition-colors">Settings</a>
-    <a id="nav-login-link" href="/login.html" class="text-violet-300/70 font-label text-sm tracking-wide hover:text-amber-300 transition-colors">Sign In</a>
-    <a id="nav-logout-link" href="#" style="display:none" class="text-violet-300/70 font-label text-sm tracking-wide hover:text-amber-300 transition-colors">Sign Out</a>
-  </div>
-  <a id="nav-get-started" href="/login.html" class="hidden md:inline-block nebula-gradient px-6 py-2 rounded-full text-white font-label font-bold text-sm hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20">Get Started</a>
-</nav>
-
-<main class="relative overflow-hidden">
-
-  <!-- ═══ GUEST HERO ═══ -->
-  <div id="hero-section">
-    <section class="relative min-h-screen flex flex-col items-center justify-center px-6 text-center pt-24">
-      <div class="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] bg-primary/10 blur-[120px] rounded-full pointer-events-none"></div>
-      <div class="absolute bottom-[20%] right-[-5%] w-[400px] h-[400px] bg-secondary/5 blur-[100px] rounded-full pointer-events-none"></div>
-      <div class="relative z-10 max-w-5xl mx-auto">
-        <div class="mb-8 inline-block px-4 py-1.5 rounded-full glass-card border border-outline-variant/15 text-secondary text-xs font-label font-bold tracking-[0.2em] uppercase">
-          AI-Powered · Jungian Analysis
-        </div>
-        <h1 class="text-6xl md:text-8xl font-headline italic leading-tight mb-8 text-on-background">
-          Unlock the Secrets<br/>of Your <span class="text-primary-fixed-dim">Dreams</span>
-        </h1>
-        <p class="text-lg md:text-xl text-on-surface-variant max-w-2xl mx-auto mb-12 font-body leading-relaxed">
-          Decode the archetypes within. Our AI leverages advanced Jungian, Freudian, and Gestalt psychology to turn your nightly visions into psychological insight.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
-          <a href="/login.html" class="nebula-gradient px-10 py-4 rounded-full text-white text-lg font-label font-bold shadow-2xl shadow-primary-container/40 hover:scale-105 transition-transform">
-            Start Free
-          </a>
-          <a href="/pricing.html" class="group flex items-center gap-3 px-10 py-4 rounded-full glass-card text-on-surface hover:bg-surface-container-high transition-colors font-label font-bold">
-            <span class="material-symbols-outlined group-hover:text-secondary transition-colors">auto_awesome</span>
-            View Plans
-          </a>
-        </div>
-      </div>
-      <div class="mt-16 relative w-64 h-64 md:w-80 md:h-80">
-        <div class="absolute inset-0 rounded-full bg-secondary-fixed-dim/10 blur-3xl animate-pulse"></div>
-        <img alt="Glowing moon" class="w-full h-full object-contain relative z-10 drop-shadow-[0_0_50px_rgba(255,185,87,0.3)]"
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEtFzr-t20CD5V3_pN2BzFz23IF6E0I3fQoRjllrDyqsTR9ilfXFWIvmhS-vlM2kutnnC43VdtnqMs73GHD_SySvn5YZuCJ3hjqjEqHiGvCaUw_D1Cdyd25DDLRheMAh2PUJL_kmHNZeoIImxBcYqpoQWAnAtqC-RmhvW5qw3FYH-o5vdf3geVBhY_Ob3DJLF8Wpj7wInKFhuRD9C8-b_adD3dkEkppdqFapvZ4kS71yUIy_ixyvivo366dGWyGITzqjMg2RjF4GU"/>
-      </div>
-    </section>
-  </div>
-
-  <!-- ═══ GUEST FEATURES ═══ -->
-  <div id="features-section">
-    <section class="py-24 px-6 md:px-10">
-      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="glass-card p-10 rounded-xl hover:bg-surface-container-high transition-all duration-500">
-          <div class="w-14 h-14 nebula-gradient rounded-xl flex items-center justify-center mb-8 shadow-xl shadow-primary/20">
-            <span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings:'FILL' 1;">edit_note</span>
-          </div>
-          <h3 class="text-2xl font-headline italic text-on-surface mb-4">Record Dreams</h3>
-          <p class="text-on-surface-variant leading-relaxed font-body">Capture your subconscious visions before they fade—with a journal built for the half-awake mind.</p>
-        </div>
-        <div class="glass-card p-10 rounded-xl hover:bg-surface-container-high transition-all duration-500 md:translate-y-6">
-          <div class="w-14 h-14 bg-secondary-container rounded-xl flex items-center justify-center mb-8 shadow-xl shadow-secondary/20">
-            <span class="material-symbols-outlined text-on-secondary-container text-3xl" style="font-variation-settings:'FILL' 1;">psychology</span>
-          </div>
-          <h3 class="text-2xl font-headline italic text-on-surface mb-4">AI Analysis</h3>
-          <p class="text-on-surface-variant leading-relaxed font-body">Neural networks trained on Jungian archetypes identify symbols and recurring themes in your dreamscape.</p>
-        </div>
-        <div class="glass-card p-10 rounded-xl hover:bg-surface-container-high transition-all duration-500">
-          <div class="w-14 h-14 bg-surface-container-highest rounded-xl flex items-center justify-center mb-8 shadow-xl border border-outline-variant/20">
-            <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings:'FILL' 1;">monitoring</span>
-          </div>
-          <h3 class="text-2xl font-headline italic text-on-surface mb-4">Track Patterns</h3>
-          <p class="text-on-surface-variant leading-relaxed font-body">Visualize your emotional trajectory and recurring dream motifs over months of psychological tracking.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ PROMO VIDEO ═══ -->
-    <section class="py-20 px-6 md:px-10">
-      <div class="max-w-5xl mx-auto">
-        <div class="text-center mb-10">
-          <div class="inline-block px-4 py-1.5 rounded-full glass-card border border-outline-variant/15 text-secondary text-xs font-label font-bold tracking-[0.2em] uppercase mb-6">
-            See It In Action
-          </div>
-          <h2 class="font-headline text-4xl md:text-5xl italic text-on-background mb-4">
-            Navigate Your <span class="text-primary-fixed-dim">Subconscious</span>
-          </h2>
-          <p class="text-on-surface-variant font-body text-lg max-w-xl mx-auto leading-relaxed">
-            Discover how DreamCoach transforms your nightly visions into psychological insight.
-          </p>
-        </div>
-
-        <!-- Language toggle -->
-        <div class="flex justify-center gap-3 mb-8">
-          <button id="btn-lang-en" onclick="switchLang('en')"
-            class="px-5 py-2 rounded-full font-label font-bold text-sm transition-all nebula-gradient text-white shadow-lg shadow-primary/30">
-            🇺🇸 English
-          </button>
-          <button id="btn-lang-he" onclick="switchLang('he')"
-            class="px-5 py-2 rounded-full font-label font-bold text-sm transition-all glass-card border border-outline-variant/30 text-on-surface-variant hover:text-on-surface hover:border-primary/40">
-            🇮🇱 עברית
-          </button>
-        </div>
-
-        <!-- Video player wrapper -->
-        <div class="relative rounded-2xl overflow-hidden shadow-2xl shadow-primary/20 border border-outline-variant/20 moon-glow bg-[#0e0c1f]" style="aspect-ratio:16/9;">
-          <video id="video-en" class="w-full h-full object-cover"
-            src="/video/promo-en.mp4"
-            controls
-            preload="metadata"
-            poster="">
-          </video>
-          <video id="video-he" class="w-full h-full object-cover hidden"
-            src="/video/promo-he.mp4"
-            controls
-            preload="metadata"
-            poster="">
-          </video>
-        </div>
-
-        <!-- CTA under video -->
-        <div class="text-center mt-10">
-          <a href="/login.html" class="nebula-gradient px-10 py-4 rounded-full text-white text-lg font-label font-bold shadow-2xl shadow-primary-container/40 hover:scale-105 transition-transform inline-block">
-            Start Free →
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <script>
-      function switchLang(lang) {
-        const videoEn = document.getElementById('video-en');
-        const videoHe = document.getElementById('video-he');
-        const btnEn = document.getElementById('btn-lang-en');
-        const btnHe = document.getElementById('btn-lang-he');
-
-        if (lang === 'en') {
-          videoEn.classList.remove('hidden');
-          videoHe.classList.add('hidden');
-          videoHe.pause();
-          btnEn.classList.add('nebula-gradient', 'text-white', 'shadow-lg', 'shadow-primary/30');
-          btnEn.classList.remove('glass-card', 'border', 'border-outline-variant/30', 'text-on-surface-variant', 'hover:text-on-surface', 'hover:border-primary/40');
-          btnHe.classList.remove('nebula-gradient', 'text-white', 'shadow-lg', 'shadow-primary/30');
-          btnHe.classList.add('glass-card', 'border', 'border-outline-variant/30', 'text-on-surface-variant', 'hover:text-on-surface', 'hover:border-primary/40');
-        } else {
-          videoHe.classList.remove('hidden');
-          videoEn.classList.add('hidden');
-          videoEn.pause();
-          btnHe.classList.add('nebula-gradient', 'text-white', 'shadow-lg', 'shadow-primary/30');
-          btnHe.classList.remove('glass-card', 'border', 'border-outline-variant/30', 'text-on-surface-variant', 'hover:text-on-surface', 'hover:border-primary/40');
-          btnEn.classList.remove('nebula-gradient', 'text-white', 'shadow-lg', 'shadow-primary/30');
-          btnEn.classList.add('glass-card', 'border', 'border-outline-variant/30', 'text-on-surface-variant', 'hover:text-on-surface', 'hover:border-primary/40');
-        }
-      }
-    </script>
-
-      <!-- Analysis Methods -->
-  <section class="mt-16 mb-16 space-y-8">
-    <div class="text-center">
-      <h2 class="font-headline text-3xl md:text-4xl italic text-white mb-2">The Pioneers of Dream Analysis</h2>
-      <p class="font-body text-violet-200/60 text-sm max-w-2xl mx-auto">Discover the foundational frameworks our AI uses to map the landscapes of your subconscious mind.</p>
-    </div>
-    
-    <div class="grid md:grid-cols-2 gap-8">
-      <!-- Carl Jung -->
-      <a href="/jung.html" class="group hover:ring-2 hover:ring-amber-500/50 hover:-translate-y-1 block glass-card rounded-3xl p-6 border border-violet-500/15 shadow-2xl flex flex-col md:flex-row gap-6 items-center">
-        <img src="/img/jung.png" alt="Carl Jung" class="w-32 h-32 rounded-full border-4 border-amber-500/20 shadow-[0_0_20px_rgba(249,168,37,0.3)] object-cover flex-shrink-0" />
-        <div>
-          <h3 class="font-headline text-2xl italic text-amber-300 mb-1">Carl Jung</h3>
-          <p class="font-label text-xs uppercase tracking-widest text-violet-300/50 mb-3 block">Analytical Psychology</p>
-          <p class="font-body text-slate-300 leading-relaxed text-sm">Jung believed dreams are the window to the "collective unconscious"—a shared psychological heritage. His method focuses on universally recognized symbols, called <strong>archetypes</strong> (like The Shadow, The Hero, or The Anima). Jungian analysis treats dreams as forward-looking tools designed to help us achieve "individuation," the journey of becoming our most authentic selves.</p>
-        </div>
-      </a>
-      
-      <!-- Sigmund Freud -->
-      <a href="/freud.html" class="group hover:ring-2 hover:ring-amber-500/50 hover:-translate-y-1 block glass-card rounded-3xl p-6 border border-violet-500/15 shadow-2xl flex flex-col md:flex-row gap-6 items-center">
-        <img src="/img/freud.png" alt="Sigmund Freud" class="w-32 h-32 rounded-full border-4 border-amber-500/20 shadow-[0_0_20px_rgba(249,168,37,0.3)] object-cover flex-shrink-0" />
-        <div>
-          <h3 class="font-headline text-2xl italic text-amber-300 mb-1">Sigmund Freud</h3>
-          <p class="font-label text-xs uppercase tracking-widest text-violet-300/50 mb-3 block">Psychoanalysis</p>
-          <p class="font-body text-slate-300 leading-relaxed text-sm">Dubbed the "royal road to the unconscious," Freud saw dreams as expressions of deeply repressed wishes, desires, and unresolved childhood conflicts. His method separates the "manifest content" (what literally happens in the dream) from the "latent content" (the hidden, symbolic truth). Freudian analysis aims to dig up the past to resolve current emotional knots.</p>
-        </div>
-      </a>
-    </div>
-  </section>
-
-    <!-- Footer for guest -->
-    <footer class="w-full py-10 border-t border-white/5">
-      <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-        <div class="text-center md:text-left">
-          <div class="text-lg font-bold text-amber-200 font-headline italic">🌙 DreamCoach Analytics</div>
-          <p class="text-xs text-violet-300/40 font-label mt-1">A product of <a href="https://www.automationbymeir.com" target="_blank" class="hover:text-amber-300 transition-colors underline underline-offset-2">Automation By Meir</a></p>
-        </div>
-        <p class="text-xs text-violet-300/40 font-label">© 2024 DreamCoach. Navigate your subconscious.</p>
-        <div class="flex flex-wrap gap-4 justify-center">
-          <a href="/about.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">About</a>
-          <a href="/support.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">Support</a>
-          <a href="/privacy.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">Privacy</a>
-          <a href="/terms.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">Terms</a>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <!-- ═══ LOGGED-IN APP SECTION ═══ -->
-  <div id="app-section" class="hidden pt-24 pb-16 px-4 md:px-8 max-w-4xl mx-auto">
-    <!-- Usage Banner -->
-    <div id="usage-banner" class="hidden mb-8 glass-card rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4 border border-violet-500/20">
-      <div class="flex-1 min-w-0">
-        <p id="usage-text" class="font-label text-sm text-on-surface-variant mb-2"></p>
-        <div class="w-full bg-surface-container-lowest rounded-full h-2 overflow-hidden">
-          <div id="usage-bar" class="h-full rounded-full bg-gradient-to-r from-violet-500 to-amber-400 transition-all duration-500" style="width:0%"></div>
-        </div>
-      </div>
-      <div class="flex items-center gap-3 shrink-0">
-        <span id="pro-badge" class="hidden px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-400 font-label text-xs font-bold uppercase tracking-wider">✨ Pro</span>
-        <a id="upgrade-btn" href="/pricing.html" class="hidden px-4 py-2 rounded-full bg-amber-400 text-indigo-950 font-label text-xs font-bold uppercase tracking-wider hover:bg-amber-300 transition-colors">Upgrade</a>
-      </div>
-    </div>
-
-    <!-- Dream Form -->
-    <div id="dreamForm" class="glass-card rounded-3xl p-8 border border-violet-500/15 shadow-2xl">
-      <h2 class="font-headline text-3xl md:text-4xl italic text-on-surface mb-2">Record a Dream</h2>
-      <p class="font-body text-on-surface-variant text-sm mb-8 italic">Capture your vision while it's still fresh…</p>
-
-      <div class="space-y-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <label class="font-label text-xs uppercase tracking-wider text-on-surface-variant block mb-2">Your Name</label>
-            <input id="name" type="text" placeholder="Dream Traveler"
-              class="w-full input-dream rounded-xl px-4 py-3 font-body transition-all"/>
-          </div>
-          <div>
-            <label class="font-label text-xs uppercase tracking-wider text-on-surface-variant block mb-2">Dream Date</label>
-            <input id="dreamDate" type="date"
-              class="w-full input-dream rounded-xl px-4 py-3 font-label transition-all"/>
-          </div>
-        </div>
-        <div>
-          <label class="font-label text-xs uppercase tracking-wider text-on-surface-variant flex justify-between items-center mb-2">
-            <span>Describe Your Dream</span>
-            <div class="flex gap-4">
-              <button type="button" id="recordBtn" onclick="toggleRecording()" class="text-secondary hover:text-amber-300 transition-colors flex items-center gap-1" title="Speak your dream">
-                <span class="material-symbols-outlined text-sm" id="recordIcon">mic</span> <span class="hidden sm:inline" id="recordText">Record</span>
-              </button>
-              <button type="button" id="uploadDocBtn" onclick="document.getElementById('docInput').click()" class="text-tertiary hover:text-violet-300 transition-colors flex items-center gap-1" title="Pro Feature: Upload .docx">
-                <span class="material-symbols-outlined text-sm">upload_file</span> <span class="hidden sm:inline">Upload Doc</span>
-              </button>
-              <input type="file" id="docInput" accept=".docx" class="hidden" onchange="handleDocUpload(event)" />
-            </div>
-          </label>
-          <div class="relative">
-            <textarea id="description" rows="6" placeholder="I was in a place where the sky was the colour of memory…" class="w-full input-dream rounded-xl px-4 py-3 font-body resize-none transition-all"></textarea>
-            <div id="docLoading" class="hidden absolute inset-0 bg-surface-container-high/80 backdrop-blur-sm rounded-xl flex items-center justify-center border border-tertiary/30">
-               <span class="material-symbols-outlined animate-spin text-tertiary mr-2">autorenew</span>
-               <span class="font-label text-sm text-tertiary italic">Reading document...</span>
-            </div>
-          </div>
-          <p class="font-label text-xs text-on-surface-variant/50 mt-2 italic flex justify-between">
-            <span>At least 20 characters for a meaningful analysis.</span>
-            <span id="recordingStatus" class="hidden text-secondary animate-pulse">Listening... (Speak now)</span>
-          </p>
-        </div>
-        <button id="submitBtn" type="button" onclick="submitDream()"
-          class="w-full nebula-gradient py-4 rounded-full text-white font-label font-bold text-lg shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
-          <span class="material-symbols-outlined align-middle mr-2" style="font-variation-settings:'FILL' 1;">auto_awesome</span>
-          Analyze My Dream
-        </button>
-      </div>
-    </div>
-
-    <!-- Loading State -->
-    <div id="loadingCard" class="hidden glass-card rounded-3xl p-12 border border-violet-500/15 text-center">
-      <div class="relative w-24 h-24 mx-auto mb-6">
-        <div class="absolute inset-0 rounded-full bg-primary/20 animate-ping"></div>
-        <div class="absolute inset-2 rounded-full bg-primary/30 animate-pulse"></div>
-        <span class="material-symbols-outlined absolute inset-0 flex items-center justify-center text-4xl text-primary" style="font-variation-settings:'FILL' 1;">bedtime</span>
-      </div>
-      <h3 class="font-headline text-2xl italic text-on-surface mb-2">Entering the dreamscape…</h3>
-      <p class="font-body text-on-surface-variant italic">Our AI is consulting the collective unconscious</p>
-    </div>
-
-    <!-- Result Card -->
-    <div id="resultCard" class="hidden glass-card rounded-3xl p-8 border border-violet-500/20 shadow-2xl">
-      <div class="flex items-center gap-3 mb-6">
-        <span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings:'FILL' 1;">auto_awesome</span>
-        <h3 class="font-headline text-2xl italic text-on-surface">Dream Analysis</h3>
-      </div>
-      <div class="bg-surface-container-lowest/60 rounded-2xl p-6 border border-outline-variant/20 mb-6">
-        <p id="analysisText" class="font-body text-on-surface leading-relaxed whitespace-pre-wrap text-base"></p>
-      </div>
-      <div class="flex flex-col sm:flex-row gap-4">
-        <button id="newDreamBtn"
-          class="flex-1 py-3 px-6 rounded-full glass-card border border-violet-500/20 text-on-surface font-label font-bold hover:bg-surface-container-high transition-colors">
-          <span class="material-symbols-outlined align-middle mr-2 text-sm">add</span>
-          New Dream
-        </button>
-        <a href="/dashboard.html" class="flex-1 text-center py-3 px-6 rounded-full nebula-gradient text-white font-label font-bold hover:scale-[1.02] transition-transform">
-          View Journal
+  <!-- Hydrated by ui-shell.js (Header C + Nano Banana Silk-Glass Crescent Logo) -->
+  <nav aria-label="Primary" class="dc-header">
+    <div class="dc-header-inner">
+      <div></div>
+      <div class="dc-header-center">
+        <a href="/" class="dc-brand">
+          <img src="/img/logo-crescent.png" alt="" width="34" height="34" class="dc-brand-logo"/>
+          <span class="dc-brand-text" dir="ltr"><strong>Dream</strong><span>Coach</span></span>
         </a>
       </div>
+      <div></div>
     </div>
-  </div>
+  </nav>
 
-</main>
+  <main id="main-content" class="flex-1 relative">
 
-<!-- ═══ ONBOARDING OVERLAY ═══ -->
-<div id="onboardingOverlay" class="hidden fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-  <div style="background:rgba(15,13,31,0.95);border:1px solid rgba(167,139,250,0.25);" class="rounded-3xl p-8 max-w-md w-full shadow-2xl relative">
-    <div class="flex justify-center gap-2 mb-6" id="ob-dots">
-      <span class="ob-dot w-2 h-2 rounded-full bg-amber-400"></span>
-      <span class="ob-dot w-2 h-2 rounded-full bg-white/20"></span>
-      <span class="ob-dot w-2 h-2 rounded-full bg-white/20"></span>
-      <span class="ob-dot w-2 h-2 rounded-full bg-white/20"></span>
-    </div>
-    <div id="ob-step-0" class="ob-step space-y-4 text-center">
-      <div class="text-5xl mb-2">🌙</div>
-      <h2 class="font-headline text-3xl italic text-amber-400">Welcome to DreamCoach</h2>
-      <p class="font-body text-violet-200/70 leading-relaxed">You're about to explore the language of your subconscious. Let us quickly show you how to get started.</p>
-    </div>
-    <div id="ob-step-1" class="ob-step hidden space-y-4 text-center">
-      <span class="material-symbols-outlined text-5xl text-amber-400 block" style="font-variation-settings:'FILL' 1;">edit_note</span>
-      <h2 class="font-headline text-3xl italic text-white">Record Your Dreams</h2>
-      <p class="font-body text-violet-200/70 leading-relaxed">Use the dream entry form to describe what you remember. The more detail you give, the richer the AI analysis will be. Click <strong class="text-white">Analyze Dream</strong> to begin.</p>
-    </div>
-    <div id="ob-step-2" class="ob-step hidden space-y-4 text-center">
-      <span class="material-symbols-outlined text-5xl text-amber-400 block" style="font-variation-settings:'FILL' 1;">insights</span>
-      <h2 class="font-headline text-3xl italic text-white">Your Dream Dashboard</h2>
-      <p class="font-body text-violet-200/70 leading-relaxed">The <strong class="text-white">Dashboard</strong> holds your full dream journal, usage stats, and history. Open any entry to revisit its Jungian, Freudian, and Gestalt analysis.</p>
-    </div>
-    <div id="ob-step-3" class="ob-step hidden space-y-4 text-center">
-      <span class="material-symbols-outlined text-5xl text-amber-400 block" style="font-variation-settings:'FILL' 1;">star</span>
-      <h2 class="font-headline text-3xl italic text-white">Unlock Pro Features</h2>
-      <p class="font-body text-violet-200/70 leading-relaxed">Free users get 3 analyses per month. With <strong class="text-amber-400">Pro</strong> you get unlimited analyses, pattern trend analysis, and export. Check <a href="/pricing.html" class="underline text-amber-400">Pricing</a> — or enter a coupon code!</p>
-    </div>
-    <div class="flex gap-3 mt-8">
-      <button onclick="skipOnboarding()" class="flex-1 py-3 rounded-xl font-label text-sm text-violet-300 hover:text-white transition-colors" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1)">Skip</button>
-      <button id="ob-next-btn" onclick="nextOnboardingStep()" class="flex-1 py-3 rounded-xl bg-amber-500 text-indigo-950 font-label font-bold text-sm hover:bg-amber-400 transition-all">Next →</button>
-    </div>
-  </div>
-</div>
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         GUEST EXPERIENCE — LUCID DAWN + PHOTOREALISTIC SURREALIST HORIZON
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <div id="guest-experience">
 
-<!-- Toast Container -->
-<div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+      <!-- 1. Hero Stage: Editorial Heading + Cinema-Scale Surrealist Living Window + Overlapping Composer -->
+      <section id="hero-stage" class="pt-7 pb-14 md:pt-9 md:pb-16 px-4 sm:px-6 md:px-10 max-w-6xl mx-auto">
 
-<script type="module">
-  import { auth, db, fns } from './js/firebase-config.js';
-  import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js';
-  import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
-  import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
-  import { logout, isPro } from './js/auth.js';
+        <div class="text-center max-w-2xl mx-auto space-y-2.5 mb-6 md:mb-7">
+          <p class="font-mono-meta text-[#465066] m-0">MORNING DREAM JOURNAL · JUNG, FREUD &amp; GESTALT</p>
+          <h1 class="font-headline hero-monument text-[#111420] m-0">
+            How did you wake <em class="italic text-[#2E466E]">this morning?</em>
+          </h1>
+          <p class="text-[15px] sm:text-base text-[#465066] leading-relaxed m-0">
+            Dream memory fades within minutes of waking. Write or dictate a few lines for a grounded psychological reading that connects last night to waking life.
+          </p>
+        </div>
 
-  let currentUser = null;
-  let isUserPro = false;
+        <!-- Large Photorealistic Surrealist Living Window (60fps WebGL Physical Water & Optical Refraction) -->
+        <div class="surreal-stage-frame aspect-[16/8.6] min-h-[300px] sm:min-h-[430px] md:min-h-[500px] w-full">
+          <canvas id="surreal-horizon-canvas" class="surreal-stage-canvas" aria-label="Interactive photorealistic surrealist scene of a white limestone doorway and suspended glass crescent sphere over calm morning sea water"></canvas>
 
-  // Speech Recognition setup
-  let recognition = null;
-  let isRecording = false;
-  if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    recognition = new SpeechRecognition();
-    recognition.continuous = true;
-    recognition.interimResults = true;
-    
-    recognition.onresult = (event) => {
-      let finalTranscript = '';
-      for (let i = event.resultIndex; i < event.results.length; ++i) {
-        if (event.results[i].isFinal) {
-          finalTranscript += event.results[i][0].transcript + ' ';
-        }
+          <!-- Quiet Top Corner Scene Plates & Motion Toggle -->
+          <div class="absolute top-3.5 inset-x-3.5 sm:top-4 sm:inset-x-5 flex flex-wrap items-center justify-between gap-2 pointer-events-none z-10">
+            <div class="flex flex-wrap items-center gap-1.5 pointer-events-auto" role="group" aria-label="Surrealist dream plates">
+              <button type="button" onclick="selectSurrealScene(0)" id="scene-pill-0" aria-pressed="true" class="surreal-plate-pill">
+                <span>01 · Dawn Threshold</span>
+              </button>
+              <button type="button" onclick="selectSurrealScene(1)" id="scene-pill-1" aria-pressed="false" class="surreal-plate-pill">
+                <span>02 · Mirror Horizon</span>
+              </button>
+              <button type="button" onclick="selectSurrealScene(2)" id="scene-pill-2" aria-pressed="false" class="surreal-plate-pill">
+                <span>03 · Submerged Stairs</span>
+              </button>
+            </div>
+
+            <button type="button" id="surreal-motion-btn" onclick="toggleSurrealMotion()" aria-pressed="false"
+              class="surreal-plate-pill pointer-events-auto" title="Pause water motion">
+              <span id="surreal-motion-label">Pause motion</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tactile Dream Composer Overlapping Only the Foreground Water Edge -->
+        <div class="max-w-3xl mx-auto -mt-12 sm:-mt-16 md:-mt-20 relative z-20 px-1.5 sm:px-0">
+          <form id="guest-composer-form" onsubmit="event.preventDefault(); startWithDraft();"
+            class="dc-card dc-composer-card rounded-3xl p-4 sm:p-6 text-left border border-[#111420]/14">
+
+            <!-- Waking State Selector (Pure Typography + Natural Pigment Dots — Zero Emoji) -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#111420]/8">
+              <span class="text-xs font-medium text-[#6C768C]">Waking state:</span>
+              <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Waking mood state">
+                <button type="button" onclick="selectDreamSample(0, true)" id="sample-chip-0" aria-pressed="true" class="sample-chip waking-state-pill">
+                  <span class="waking-dot bg-[#2B5C6B]" aria-hidden="true"></span>
+                  <span>Quiet clarity</span>
+                </button>
+                <button type="button" onclick="selectDreamSample(1, true)" id="sample-chip-1" aria-pressed="false" class="sample-chip waking-state-pill">
+                  <span class="waking-dot bg-[#C4684F]" aria-hidden="true"></span>
+                  <span>Curious discovery</span>
+                </button>
+                <button type="button" onclick="selectDreamSample(2, true)" id="sample-chip-2" aria-pressed="false" class="sample-chip waking-state-pill">
+                  <span class="waking-dot bg-[#2E466E]" aria-hidden="true"></span>
+                  <span>Lucid flight</span>
+                </button>
+              </div>
+            </div>
+
+            <label for="guest-draft-input" class="visually-hidden">Describe a scene, figure, or feeling from last night's dream</label>
+            <textarea
+              id="guest-draft-input"
+              rows="3"
+              oninput="window.SurrealHorizon && window.SurrealHorizon.dropRipple()"
+              class="dc-composer-textarea p-1.5"
+              placeholder="Write a few lines about what lingered from last night's dream...">I walked along a still morning shore where a white limestone doorway stood in shallow mirror-clear sea water, and felt unexpected relief.</textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3.5 mt-1 border-t border-[#111420]/10">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="guest-record-btn" onclick="toggleGuestRecording()" aria-pressed="false"
+                  class="dc-lang-btn !min-h-[36px] !py-1.5 !px-3.5 cursor-pointer">
+                  <span class="material-symbols-outlined text-base text-[#C4684F]" id="guest-record-icon" aria-hidden="true">mic</span>
+                  <span id="guest-record-label">Voice dictation</span>
+                </button>
+                <button type="button" onclick="promptGuestDocImport()"
+                  class="dc-lang-btn !min-h-[36px] !py-1.5 !px-3.5 cursor-pointer">
+                  <span class="material-symbols-outlined text-base text-[#465066]" aria-hidden="true">upload_file</span>
+                  <span>Import .docx</span>
+                </button>
+                <span class="text-xs text-[#6C768C] px-1 hidden md:inline">Private &amp; encrypted · 3 free readings / month</span>
+              </div>
+
+              <button type="submit" class="btn-gold !min-h-[42px] !py-2 !px-6 !text-sm ml-auto">
+                <span>Reflect on dream</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </section>
+
+      <!-- 2. Real Example Output Table (#how-it-works) -->
+      <section id="how-it-works" class="px-4 sm:px-6 md:px-10 pb-16 max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+          <div>
+            <p class="font-mono-meta text-[#2E466E] m-0 mb-1">REAL READING PREVIEW</p>
+            <h2 class="font-headline text-3xl sm:text-4xl text-[#111420] m-0">Four Perspectives on Every Dream</h2>
+          </div>
+          <a href="/pricing.html" class="text-sm font-semibold text-[#2E466E] hover:underline no-underline">Compare Free &amp; Pro →</a>
+        </div>
+
+        <div class="dc-card rounded-3xl overflow-hidden border border-[#111420]/12">
+
+          <!-- Single-row 4-Tab Bar -->
+          <div id="lens-tablist" role="tablist" aria-label="Four analytical lenses"
+            class="flex md:grid md:grid-cols-4 overflow-x-auto border-b border-[#111420]/10 text-left bg-[#EBEEF5]/65">
+            <button type="button" role="tab" id="lens-tab-0" aria-selected="true" tabindex="0" onclick="selectMethodologyLens(0)"
+              class="lens-tab flex-none w-60 md:w-auto p-5 text-left bg-white border-r border-[#111420]/10 transition-colors">
+              <span class="block font-mono-meta text-[#2E466E]">01 · JUNGIAN PERSPECTIVE</span>
+              <span class="block text-xs text-[#465066] mt-1 font-normal">Archetypes, shadow &amp; growth</span>
+            </button>
+            <button type="button" role="tab" id="lens-tab-1" aria-selected="false" tabindex="-1" onclick="selectMethodologyLens(1)"
+              class="lens-tab flex-none w-60 md:w-auto p-5 text-left border-r border-[#111420]/10 hover:bg-white/60 transition-colors">
+              <span class="block font-mono-meta text-[#C4684F]">02 · FREUDIAN DREAM-WORK</span>
+              <span class="block text-xs text-[#465066] mt-1 font-normal">Manifest story vs latent wish</span>
+            </button>
+            <button type="button" role="tab" id="lens-tab-2" aria-selected="false" tabindex="-1" onclick="selectMethodologyLens(2)"
+              class="lens-tab flex-none w-60 md:w-auto p-5 text-left border-r border-[#111420]/10 hover:bg-white/60 transition-colors">
+              <span class="block font-mono-meta text-[#2B5C6B]">03 · GESTALT QUESTION</span>
+              <span class="block text-xs text-[#465066] mt-1 font-normal">Direct prompt for waking life</span>
+            </button>
+            <button type="button" role="tab" id="lens-tab-3" aria-selected="false" tabindex="-1" onclick="selectMethodologyLens(3)"
+              class="lens-tab flex-none w-60 md:w-auto p-5 text-left hover:bg-white/60 transition-colors">
+              <span class="block font-mono-meta text-[#111420]">04 · RECURRING PATTERNS</span>
+              <span class="block text-xs text-[#465066] mt-1 font-normal">Motifs tracked across months</span>
+            </button>
+          </div>
+
+          <!-- Active Reading Panel -->
+          <div id="lens-panel" role="tabpanel" aria-labelledby="lens-tab-0" tabindex="0">
+            <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center text-left">
+              <div class="lg:col-span-8 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <p id="sample-code" class="font-mono-meta text-[#6C768C] m-0">EXAMPLE ENTRY · LIMESTONE DOORWAY AT DAWN</p>
+                  <span id="sample-tone" class="font-mono-meta text-[#2B5C6B]">WAKING TONE · QUIET RELIEF</span>
+                </div>
+                <p id="sample-primary-body" class="text-base text-[#111420] leading-relaxed m-0">
+                  <strong>Jungian Perspective:</strong> Still, transparent water reflects calm contact with emotional life, while an open stone threshold marks readiness to step through change rather than brace against it.
+                  <strong>Freudian Perspective:</strong> Solid masonry resting in shallow sea condenses a wish for emotional release with reliable footing underneath.
+                </p>
+                <p id="sample-secondary-body" class="text-sm text-[#465066] leading-relaxed m-0 pt-3 border-t border-[#111420]/10">
+                  <strong>Gestalt Question:</strong> Which decision in your waking week already stands open in front of you, waiting for you to walk through calmly?
+                </p>
+              </div>
+              <div class="lg:col-span-4">
+                <img id="sample-plate-img" src="/img/surreal-dawn-horizon.jpg" alt="White limestone doorway standing in shallow mirror-calm morning sea water" width="800" height="450"
+                  class="w-full aspect-[16/10] object-cover rounded-2xl border border-[#111420]/12"/>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. Clinical Foundations & Guided Tour (#pioneers) -->
+      <section id="pioneers" class="px-4 sm:px-6 md:px-10 pb-20 max-w-6xl mx-auto space-y-6 dc-reveal">
+        <div class="flex flex-wrap items-center justify-between gap-3 editorial-rule-b pb-4">
+          <h2 class="font-headline text-3xl sm:text-4xl text-[#111420] m-0">Psychological Foundations &amp; Guided Tour</h2>
+          <div class="flex items-center gap-2">
+            <a href="/jung.html" class="dc-lang-btn">Carl Jung →</a>
+            <a href="/freud.html" class="dc-lang-btn">Sigmund Freud →</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-left">
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <a href="/jung.html" class="dc-card dc-card-interactive rounded-2xl overflow-hidden flex flex-col no-underline text-[#111420]">
+              <img src="/img/oneiric-archetype.jpg" alt="Sculpted alabaster fragment beside a quiet reflecting pool" width="640" height="384" loading="lazy" class="w-full h-44 object-cover"/>
+              <div class="p-5 space-y-2 flex-1">
+                <div class="flex items-center gap-2.5">
+                  <img src="/img/jung.png" alt="Carl Jung" width="30" height="30" loading="lazy" class="w-7 h-7 rounded-full object-cover grayscale border border-[#111420]/20"/>
+                  <span class="font-mono-meta text-[#2E466E]">CARL GUSTAV JUNG · ZÜRICH</span>
+                </div>
+                <h3 class="font-headline text-2xl text-[#111420] m-0">Archetypes &amp; Individuation</h3>
+                <p class="text-sm text-[#465066] leading-relaxed m-0">Recognizing recurring figures, shadow tensions, and creative capacities asking for room in waking life.</p>
+              </div>
+            </a>
+
+            <a href="/freud.html" class="dc-card dc-card-interactive rounded-2xl overflow-hidden flex flex-col no-underline text-[#111420]">
+              <img src="/img/oneiric-depths.jpg" alt="White stone steps descending into clear coastal water" width="640" height="384" loading="lazy" class="w-full h-44 object-cover"/>
+              <div class="p-5 space-y-2 flex-1">
+                <div class="flex items-center gap-2.5">
+                  <img src="/img/freud.png" alt="Sigmund Freud" width="30" height="30" loading="lazy" class="w-7 h-7 rounded-full object-cover grayscale border border-[#111420]/20"/>
+                  <span class="font-mono-meta text-[#C4684F]">SIGMUND FREUD · VIENNA</span>
+                </div>
+                <h3 class="font-headline text-2xl text-[#111420] m-0">Dream-Work &amp; Latent Wish</h3>
+                <p class="text-sm text-[#465066] leading-relaxed m-0">Separating the surface narrative from unspoken wishes, displacements, and tensions underneath.</p>
+              </div>
+            </a>
+          </div>
+
+          <button type="button" onclick="openStudioFilm('en')"
+            class="lg:col-span-5 chamber-noir dc-card-interactive rounded-2xl overflow-hidden flex flex-col justify-between p-6 sm:p-7 border border-[#111420] text-left cursor-pointer group">
+            <div class="space-y-3">
+              <span class="font-mono-meta text-[#9DC0DF]">GUIDED TOUR · 00:28</span>
+              <h3 class="font-headline text-3xl text-white m-0">See a 28-Second Walkthrough</h3>
+              <p class="text-sm text-[#F3F5F9]/75 leading-relaxed m-0">Watch how a brief morning voice note becomes a clear three-lens reading and monthly journal trend.</p>
+            </div>
+            <div class="pt-5 mt-6 w-full flex items-center justify-between border-t border-[#F3F5F9]/12">
+              <span class="font-mono-meta text-[#9DC0DF]">PLAY IN ENGLISH OR HEBREW</span>
+              <span class="w-11 h-11 rounded-full bg-white text-[#111420] inline-flex items-center justify-center group-hover:bg-[#9DC0DF] group-hover:scale-105 transition-all shrink-0">
+                <span class="material-symbols-outlined icon-filled ml-0.5" aria-hidden="true">play_arrow</span>
+              </span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         AUTHENTICATED DREAM WRITING DESK
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <div id="app-section" class="hidden py-10 md:py-14 px-4 sm:px-6 max-w-4xl mx-auto">
+
+      <div id="usage-banner" class="hidden mb-6 dc-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div class="flex-1 w-full">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <p id="usage-text" class="text-sm font-medium text-[#111420]"></p>
+            <span id="pro-badge" class="hidden px-3 py-0.5 rounded-full bg-[#2E466E]/10 border border-[#2E466E]/25 text-[#2E466E] font-mono-meta !text-[10px] font-bold">PRO MEMBER</span>
+          </div>
+          <div class="w-full bg-[#EBEEF5] rounded-full h-2 overflow-hidden">
+            <div id="usage-bar" class="h-full rounded-full bg-[#2E466E] transition-all duration-500" style="width:0%"></div>
+          </div>
+        </div>
+        <a id="upgrade-btn" href="/pricing.html" class="hidden btn-gold !py-2 !px-5 !min-h-[38px] !text-xs shrink-0">Upgrade to Pro</a>
+      </div>
+
+      <form id="dreamForm" onsubmit="event.preventDefault(); submitDream();" class="dc-card rounded-3xl p-6 sm:p-10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 editorial-rule-b">
+          <div>
+            <p class="font-mono-meta text-[#2E466E] mb-1">NEW MORNING ENTRY</p>
+            <h2 class="font-headline text-4xl sm:text-5xl text-[#111420]">Record a Dream</h2>
+            <p class="text-[#465066] text-sm mt-1">Note settings, figures, textures, and the waking feeling that lingered.</p>
+          </div>
+          <a href="/dashboard.html" class="btn-ghost !py-2 !px-4 !min-h-[38px] !text-xs self-start sm:self-auto">
+            <span>Open Journal →</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="name" class="font-mono-meta text-[#465066] block mb-2">Dreamer Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name (optional)"
+              class="w-full input-dream rounded-xl px-4 py-3"/>
+          </div>
+          <div>
+            <label for="dreamDate" class="font-mono-meta text-[#465066] block mb-2">Date of Dream</label>
+            <input id="dreamDate" name="dreamDate" type="date"
+              class="w-full input-dream rounded-xl px-4 py-3"/>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+            <label for="description" class="font-mono-meta text-[#465066]">Dream Narrative <span class="text-[#C4684F]" aria-hidden="true">*</span></label>
+            <div class="flex items-center gap-2">
+              <button type="button" id="recordBtn" onclick="toggleRecording()" aria-pressed="false"
+                class="px-3.5 py-1.5 rounded-full bg-[#C4684F]/10 border border-[#C4684F]/30 text-[#C4684F] hover:bg-[#C4684F]/18 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-base" id="recordIcon" aria-hidden="true">mic</span>
+                <span id="recordText">Voice dictation</span>
+              </button>
+              <button type="button" id="uploadDocBtn" onclick="document.getElementById('docInput').click()"
+                class="px-3.5 py-1.5 rounded-full bg-[#111420]/5 border border-[#111420]/15 text-[#111420] hover:bg-[#111420]/10 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">upload_file</span>
+                <span>Import .docx <span class="font-mono-meta !text-[9px] text-[#2E466E] font-bold">PRO</span></span>
+              </button>
+              <input type="file" id="docInput" accept=".docx" class="hidden" onchange="handleDocUpload(event)"/>
+            </div>
+          </div>
+
+          <div class="relative">
+            <textarea id="description" name="description" rows="6" required minlength="20" aria-describedby="desc-helper"
+              placeholder="I was walking through a familiar childhood street, except the buildings stood in calm mirror-still water…"
+              class="w-full input-dream rounded-2xl px-4 py-3.5 leading-relaxed"></textarea>
+            <div id="docLoading" class="hidden absolute inset-0 bg-white/92 backdrop-blur-sm rounded-2xl flex items-center justify-center border border-[#111420]/15">
+              <span class="material-symbols-outlined animate-spin text-[#2E466E] mr-2" aria-hidden="true">autorenew</span>
+              <span class="text-sm text-[#111420] font-medium">Extracting text from document…</span>
+            </div>
+          </div>
+
+          <div id="desc-helper" class="mt-2 flex flex-wrap justify-between items-center gap-2 text-xs text-[#6C768C]">
+            <span id="charCountHint">Minimum 20 characters for full reflection (<span id="charCount">0</span> chars)</span>
+            <span id="recordingStatus" class="hidden text-[#C4684F] font-semibold animate-pulse">Listening… speak naturally</span>
+          </div>
+        </div>
+
+        <button id="submitBtn" type="submit" class="btn-gold w-full !py-4 !text-base">
+          <span>Reflect on Dream &amp; Save</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <div id="loadingCard" class="hidden dc-card rounded-3xl p-12 text-center space-y-4" role="status" aria-live="polite">
+        <div class="w-16 h-16 mx-auto rounded-full border border-[#2E466E]/30 flex items-center justify-center">
+          <span class="material-symbols-outlined animate-spin text-3xl text-[#2E466E]" aria-hidden="true">progress_activity</span>
+        </div>
+        <h2 class="font-headline text-3xl sm:text-4xl text-[#111420]">Writing Your Reflection…</h2>
+        <p class="text-[#465066] text-sm max-w-md mx-auto">Weaving Jungian archetypes, Freudian dream-work, and Gestalt questions.</p>
+      </div>
+
+      <div id="resultCard" class="hidden dc-card rounded-3xl p-6 sm:p-10 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 editorial-rule-b">
+          <div>
+            <p class="font-mono-meta text-[#2E466E]">SAVED TO JOURNAL</p>
+            <h2 class="font-headline text-3xl sm:text-4xl text-[#111420]">Psychological Reflection</h2>
+          </div>
+          <button type="button" onclick="copyAnalysisResult()" class="btn-ghost !py-1.5 !px-3.5 !min-h-[36px] !text-xs">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">content_copy</span>
+            <span>Copy</span>
+          </button>
+        </div>
+
+        <div id="resultImageWrap" class="hidden rounded-2xl overflow-hidden border border-[#111420]/10 bg-[#EBEEF5]">
+          <img id="resultImageEl" src="" alt="Generated dream illustration" class="w-full max-h-80 object-cover block"/>
+        </div>
+
+        <div id="analysisText" class="rounded-2xl bg-[#F6F8FB] p-5 sm:p-7 border border-[#111420]/10"></div>
+
+        <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+          <button id="newDreamBtn" type="button" class="btn-ghost flex-1">
+            <span>Record Another Dream</span>
+          </button>
+          <a href="/dashboard.html" class="btn-gold flex-1 text-center">
+            <span>Open Journal &amp; Dream Art →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="dc-footer"></footer>
+
+  <dialog id="studioFilmDialog" class="dc-dialog dc-dialog-lg chamber-noir p-0" closedby="any" aria-labelledby="film-dialog-title">
+    <div class="p-5 sm:p-7 space-y-5 text-left">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#F3F5F9]/12">
+        <div>
+          <p class="font-mono-meta text-[#9DC0DF] m-0">GUIDED TOUR · 00:28</p>
+          <h2 id="film-dialog-title" class="font-headline text-3xl text-white m-0 mt-0.5">Inside DreamCoach</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-lang-en" onclick="switchVideoLang('en')" aria-pressed="true"
+            class="btn-gold !py-1.5 !px-4 !min-h-[36px] !text-xs">
+            EN · English
+          </button>
+          <button type="button" id="btn-lang-he" onclick="switchVideoLang('he')" aria-pressed="false"
+            class="btn-ghost !py-1.5 !px-4 !min-h-[36px] !text-xs">
+            HE · עברית
+          </button>
+          <button type="button" onclick="document.getElementById('studioFilmDialog').close()" aria-label="Close video"
+            class="w-9 h-9 rounded-full border border-[#F3F5F9]/25 bg-transparent text-white inline-flex items-center justify-center hover:border-[#9DC0DF] cursor-pointer">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="relative rounded-2xl overflow-hidden border border-[#F3F5F9]/16 bg-[#080A11]" style="aspect-ratio:16/9;">
+        <video id="video-en" class="w-full h-full object-cover" src="/video/promo-en.mp4?v=6" controls preload="metadata" playsinline></video>
+        <video id="video-he" class="w-full h-full object-cover hidden" src="/video/promo-he.mp4?v=6" controls preload="metadata" playsinline></video>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="onboardingOverlay" class="dc-dialog dc-dialog-sm p-0" closedby="any" aria-labelledby="ob-heading">
+    <div class="p-7 sm:p-8 space-y-6 text-center">
+      <div class="flex justify-center gap-2" id="ob-dots" aria-hidden="true">
+        <span class="ob-dot w-2.5 h-2.5 rounded-full bg-[#2E466E]"></span>
+        <span class="ob-dot w-2.5 h-2.5 rounded-full bg-[#111420]/15"></span>
+        <span class="ob-dot w-2.5 h-2.5 rounded-full bg-[#111420]/15"></span>
+        <span class="ob-dot w-2.5 h-2.5 rounded-full bg-[#111420]/15"></span>
+      </div>
+
+      <div id="ob-step-0" class="ob-step space-y-3">
+        <p class="font-mono-meta text-[#2E466E]">WELCOME TO DREAMCOACH</p>
+        <h2 id="ob-heading" class="font-headline text-3xl sm:text-4xl text-[#111420]">Your Morning Dream Journal</h2>
+        <p class="text-[#465066] text-sm leading-relaxed">A 20-second guide to capturing dreams and reading your psychological reflections.</p>
+      </div>
+      <div id="ob-step-1" class="ob-step hidden space-y-3">
+        <p class="font-mono-meta text-[#2E466E]">01 · MORNING CAPTURE</p>
+        <h3 class="font-headline text-3xl text-[#111420]">Write or Dictate Upon Waking</h3>
+        <p class="text-[#465066] text-sm leading-relaxed">Capture every fragment, emotion, and figure you recall, then press <strong>Reflect on Dream</strong>.</p>
+      </div>
+      <div id="ob-step-2" class="ob-step hidden space-y-3">
+        <p class="font-mono-meta text-[#2B5C6B]">02 · PERSONAL JOURNAL</p>
+        <h3 class="font-headline text-3xl text-[#111420]">Track Patterns Over Time</h3>
+        <p class="text-[#465066] text-sm leading-relaxed">Open your <strong>Journal</strong> anytime to revisit dream art, ask follow-up questions, and notice recurring motifs.</p>
+      </div>
+      <div id="ob-step-3" class="ob-step hidden space-y-3">
+        <p class="font-mono-meta text-[#C4684F]">03 · MEMBERSHIP</p>
+        <h3 class="font-headline text-3xl text-[#111420]">3 Free Readings Every Month</h3>
+        <p class="text-[#465066] text-sm leading-relaxed">Enjoy 3 full readings monthly, or unlock <strong>Pro</strong> for unlimited entries, pattern maps, and dream videos.</p>
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button type="button" onclick="skipOnboarding()" class="btn-ghost flex-1 !py-2.5 !text-sm">Skip</button>
+        <button type="button" id="ob-next-btn" onclick="nextOnboardingStep()" class="btn-gold flex-1 !py-2.5 !text-sm" autofocus>Next →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    const DREAM_SAMPLES = [
+      {
+        code: 'EXAMPLE ENTRY · LIMESTONE DOORWAY AT DAWN',
+        tone: 'WAKING TONE · QUIET RELIEF',
+        draft: 'I walked along a still morning shore where a white limestone doorway stood in shallow mirror-clear sea water, and felt unexpected relief.',
+        plate: '/img/surreal-dawn-horizon.jpg',
+        plateAlt: 'White limestone doorway standing in shallow mirror-calm morning sea water',
+        jung: '<strong>Jungian Perspective:</strong> Still, transparent water reflects calm contact with emotional life, while an open stone threshold marks readiness to step through change rather than brace against it.',
+        freud: '<strong>Freudian Perspective:</strong> Solid masonry resting in shallow sea condenses a wish for emotional release with reliable footing underneath.',
+        gestalt: '<strong>Gestalt Question:</strong> Which decision in your waking week already stands open in front of you, waiting for you to walk through calmly?',
+        patterns: '<strong>Recurring Patterns:</strong> Calm water and open thresholds appeared in 4 of your last 12 entries alongside steadier morning clarity.'
+      },
+      {
+        code: 'EXAMPLE ENTRY · SUNLIT ROOMS BEHIND THE WARDROBE',
+        tone: 'WAKING TONE · CURIOUS DISCOVERY',
+        draft: 'Behind the cedar wardrobe in my apartment, I found an unlatched door leading up sunlit steps into wide rooms I had forgotten belonged to me.',
+        plate: '/img/oneiric-portal.jpg',
+        plateAlt: 'Minimalist stone archway standing in mirror-still water at dawn',
+        jung: '<strong>Jungian Perspective:</strong> Architecture mirrors inner structure. Finding sunlit rooms behind everyday furniture points to creative capacities ready to take up real space.',
+        freud: '<strong>Freudian Perspective:</strong> What feels both new and already yours often signals early ambitions set aside in favor of daily routine.',
+        gestalt: '<strong>Gestalt Question:</strong> Which part of your work or life have you treated as closed storage space that now asks to have a window opened?',
+        patterns: '<strong>Recurring Patterns:</strong> New rooms and unlatched doors cluster in your journal around career and creative turning points.'
+      },
+      {
+        code: 'EXAMPLE ENTRY · LUCID FLIGHT BEFORE SUNRISE',
+        tone: 'WAKING TONE · LUCID FREEDOM',
+        draft: 'Realizing mid-step that I was dreaming, I leaned into the cool morning air and glided quietly over stone steps and clear water.',
+        plate: '/img/oneiric-depths.jpg',
+        plateAlt: 'White stone steps descending into calm sunlit coastal water',
+        jung: '<strong>Jungian Perspective:</strong> Lucid elevation reflects an ability to rise above entangling daily friction and view the whole situation in proportion.',
+        freud: '<strong>Freudian Perspective:</strong> Weightless flight fulfills a wish for breathing room from heavy obligation and strict self-monitoring.',
+        gestalt: '<strong>Gestalt Question:</strong> What knot in your current week looks complicated from street level yet straightforward when seen from above?',
+        patterns: '<strong>Recurring Patterns:</strong> Lucid flight entries concentrate on weekends and track with lower cumulative stress.'
       }
-      if (finalTranscript) {
-        const ta = document.getElementById('description');
-        ta.value = (ta.value + ' ' + finalTranscript).trim();
-      }
-    };
-    
-    recognition.onerror = (event) => {
-      console.error('Speech recognition error', event.error);
-      if(event.error === 'not-allowed') showToast('Microphone access denied.', 'error');
-      stopRecording();
-    };
-    
-    recognition.onend = () => { if (isRecording) recognition.start(); }; // Keep listening until stopped
-  }
+    ];
 
-  window.toggleRecording = function() {
-    if (!recognition) {
-      showToast('Speech recognition is not supported in this browser.', 'warning');
-      return;
+    let activeSampleIdx = 0;
+    let activeLensIdx = 0;
+
+    window.selectSurrealScene = function(idx) {
+      for (let i = 0; i < 3; i++) {
+        const pill = document.getElementById('scene-pill-' + i);
+        if (pill) pill.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      }
+      if (window.SurrealHorizon) window.SurrealHorizon.setScene(idx);
+    };
+
+    window.toggleSurrealMotion = function() {
+      if (!window.SurrealHorizon) return;
+      const isPaused = window.SurrealHorizon.togglePause();
+      const btn = document.getElementById('surreal-motion-btn');
+      const lbl = document.getElementById('surreal-motion-label');
+      if (btn) btn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
+      if (lbl) lbl.textContent = isPaused ? 'Resume motion' : 'Pause motion';
+    };
+
+    function renderActiveDossier() {
+      const s = DREAM_SAMPLES[activeSampleIdx];
+      if (!s) return;
+      document.getElementById('sample-code').textContent = s.code;
+      document.getElementById('sample-tone').textContent = s.tone;
+      const img = document.getElementById('sample-plate-img');
+      if (img) {
+        img.src = activeLensIdx === 1 ? '/img/oneiric-archetype.jpg' : activeLensIdx === 3 ? '/img/oneiric-depths.jpg' : s.plate;
+        img.alt = s.plateAlt;
+      }
+      const primary = document.getElementById('sample-primary-body');
+      const secondary = document.getElementById('sample-secondary-body');
+      if (activeLensIdx === 0) {
+        primary.innerHTML = s.jung + ' ' + s.freud;
+        secondary.innerHTML = s.gestalt;
+      } else if (activeLensIdx === 1) {
+        primary.innerHTML = s.freud;
+        secondary.innerHTML = s.jung;
+      } else if (activeLensIdx === 2) {
+        primary.innerHTML = s.gestalt;
+        secondary.innerHTML = s.jung;
+      } else {
+        primary.innerHTML = s.patterns;
+        secondary.innerHTML = s.gestalt;
+      }
     }
-    if (isRecording) stopRecording();
-    else startRecording();
-  };
 
-  function startRecording() {
-    isRecording = true;
-    document.getElementById('recordIcon').textContent = 'mic_off';
-    document.getElementById('recordIcon').style.fontVariationSettings = "'FILL' 1";
-    document.getElementById('recordText').textContent = 'Stop';
-    document.getElementById('recordBtn').classList.add('text-amber-400');
-    document.getElementById('recordingStatus').classList.remove('hidden');
-    try { recognition.start(); } catch(e){}
-  }
+    window.selectDreamSample = function(idx, fillComposer) {
+      if (!DREAM_SAMPLES[idx]) return;
+      activeSampleIdx = idx;
+      document.querySelectorAll('.sample-chip').forEach((chip, i) => {
+        chip.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      });
+      if (fillComposer) {
+        const input = document.getElementById('guest-draft-input');
+        if (input) input.value = DREAM_SAMPLES[idx].draft;
+      }
+      window.selectSurrealScene(idx);
+      renderActiveDossier();
+    };
 
-  function stopRecording() {
-    isRecording = false;
-    document.getElementById('recordIcon').textContent = 'mic';
-    document.getElementById('recordIcon').style.fontVariationSettings = "'FILL' 0";
-    document.getElementById('recordText').textContent = 'Record';
-    document.getElementById('recordBtn').classList.remove('text-amber-400');
-    document.getElementById('recordingStatus').classList.add('hidden');
-    try { recognition.stop(); } catch(e){}
-  }
+    window.selectMethodologyLens = function(lensIdx) {
+      activeLensIdx = lensIdx;
+      const tabs = document.querySelectorAll('.lens-tab');
+      tabs.forEach((tab, i) => {
+        const selected = i === lensIdx;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.setAttribute('tabindex', selected ? '0' : '-1');
+        tab.classList.toggle('bg-white', selected);
+        if (selected && typeof tab.scrollIntoView === 'function') {
+          tab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+        }
+      });
+      const panel = document.getElementById('lens-panel');
+      if (panel) panel.setAttribute('aria-labelledby', 'lens-tab-' + lensIdx);
+      renderActiveDossier();
+    };
 
-  // Handle Docx Upload
-  window.handleDocUpload = async function(event) {
-    if (!currentUser) return showToast('Please sign in to use this feature.');
-    if (!isUserPro) return showToast('Document upload is a Pro feature. <a href="/pricing.html" class="underline">Upgrade</a>', 'warning');
-    
-    const file = event.target.files[0];
-    if (!file) return;
-    event.target.value = ''; // Reset
-    
-    document.getElementById('docLoading').classList.remove('hidden');
-    try {
-      const reader = new FileReader();
-      reader.onload = async (e) => {
-        const base64 = e.target.result.split(',')[1];
-        const extractTextFromDoc = httpsCallable(fns, 'extractTextFromDoc');
-        try {
-          const result = await extractTextFromDoc({ fileBase64: base64 });
-          const ta = document.getElementById('description');
-          ta.value = result.data.text.trim();
-          showToast('Document text extracted 📄');
-        } catch(err) {
-          showToast(err.message || 'Failed to extract text. Ensure it is a valid .docx.', 'error');
-        } finally {
-          document.getElementById('docLoading').classList.add('hidden');
+    document.getElementById('lens-tablist')?.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+      e.preventDefault();
+      const total = 4;
+      let next = activeLensIdx;
+      if (e.key === 'ArrowRight') next = (activeLensIdx + 1) % total;
+      else if (e.key === 'ArrowLeft') next = (activeLensIdx - 1 + total) % total;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = total - 1;
+      window.selectMethodologyLens(next);
+      document.getElementById('lens-tab-' + next)?.focus();
+    });
+
+    (function initComposerEnterSubmit() {
+      const textarea = document.getElementById('guest-draft-input');
+      const form = document.getElementById('guest-composer-form');
+      if (!textarea || !form) return;
+      textarea.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault();
+          if (event.isComposing || event.keyCode === 229) return;
+          form.requestSubmit();
+        }
+      });
+    })();
+
+    window.startWithDraft = function() {
+      const val = document.getElementById('guest-draft-input')?.value.trim();
+      if (val) {
+        sessionStorage.setItem('pendingDreamDraft', val);
+        localStorage.setItem('pendingDreamDraft', val);
+        sessionStorage.setItem('pendingDreamAutoSubmit', '1');
+        localStorage.setItem('pendingDreamAutoSubmit', '1');
+      }
+      sessionStorage.setItem('returnUrl', '/');
+      location.href = '/login.html#signup';
+    };
+
+    window.promptGuestDocImport = function() {
+      const val = document.getElementById('guest-draft-input')?.value.trim();
+      if (val) {
+        sessionStorage.setItem('pendingDreamDraft', val);
+        localStorage.setItem('pendingDreamDraft', val);
+      }
+      sessionStorage.setItem('returnUrl', '/');
+      location.href = '/login.html#signup';
+    };
+
+    let activeVideoLang = 'en';
+    window.switchVideoLang = function(lang) {
+      activeVideoLang = lang;
+      const videoEn = document.getElementById('video-en');
+      const videoHe = document.getElementById('video-he');
+      const btnEn = document.getElementById('btn-lang-en');
+      const btnHe = document.getElementById('btn-lang-he');
+
+      if (lang === 'en') {
+        videoEn.classList.remove('hidden');
+        videoHe.classList.add('hidden');
+        videoHe.pause();
+        btnEn.className = 'btn-gold !py-1.5 !px-4 !min-h-[36px] !text-xs';
+        btnHe.className = 'btn-ghost !py-1.5 !px-4 !min-h-[36px] !text-xs';
+        btnEn.setAttribute('aria-pressed', 'true');
+        btnHe.setAttribute('aria-pressed', 'false');
+        videoEn.play().catch(() => {});
+      } else {
+        videoHe.classList.remove('hidden');
+        videoEn.classList.add('hidden');
+        videoEn.pause();
+        btnHe.className = 'btn-gold !py-1.5 !px-4 !min-h-[36px] !text-xs';
+        btnEn.className = 'btn-ghost !py-1.5 !px-4 !min-h-[36px] !text-xs';
+        btnHe.setAttribute('aria-pressed', 'true');
+        btnEn.setAttribute('aria-pressed', 'false');
+        videoHe.play().catch(() => {});
+      }
+    };
+
+    window.openStudioFilm = function(lang) {
+      const dlg = document.getElementById('studioFilmDialog');
+      if (!dlg) return;
+      dlg.showModal();
+      window.switchVideoLang(lang || 'en');
+    };
+
+    document.getElementById('studioFilmDialog')?.addEventListener('close', () => {
+      document.getElementById('video-he')?.pause();
+      document.getElementById('video-en')?.pause();
+    });
+  </script>
+
+  <script type="module">
+    import { initSurrealHorizon } from '/js/surreal-horizon.js?v=8';
+    import { auth, db, fns } from '/js/firebase-config.js';
+    import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js';
+    import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
+    import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
+    import { isPro } from '/js/auth.js';
+    import { showToast, formatAnalysisHTML } from '/js/ui-shell.js?v=8';
+    import { mountBedsideWhisperRecorder, mountDayResidueBridge } from '/js/pro-suite.js?v=8';
+
+    initSurrealHorizon('surreal-horizon-canvas');
+
+    let currentUser = null;
+    let isUserPro = false;
+    let lastRawAnalysis = '';
+
+    const descEl = document.getElementById('description');
+    const guestInputEl = document.getElementById('guest-draft-input');
+    const charCountEl = document.getElementById('charCount');
+    descEl?.addEventListener('input', () => {
+      const len = descEl.value.trim().length;
+      if (charCountEl) charCountEl.textContent = String(len);
+    });
+
+    const whisperCtrl = mountBedsideWhisperRecorder({
+      anchorBtnEl: document.getElementById('recordBtn'),
+      statusParentEl: document.getElementById('desc-helper'),
+      textareaEl: descEl,
+      fns,
+      httpsCallable,
+      showToast,
+      isHe: false,
+      getIsPro: () => isUserPro
+    });
+
+    const dayResidueCtrl = mountDayResidueBridge({
+      beforeSubmitBtnEl: document.getElementById('submitBtn'),
+      isHe: false
+    });
+
+    let recognition = null;
+    let isRecording = false;
+    let recordingTarget = 'app';
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.continuous = true;
+      recognition.interimResults = true;
+
+      recognition.onresult = (event) => {
+        let finalTranscript = '';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript + ' ';
+          }
+        }
+        if (finalTranscript) {
+          const targetEl = recordingTarget === 'guest' ? guestInputEl : descEl;
+          if (targetEl) {
+            targetEl.value = (targetEl.value + ' ' + finalTranscript).trim();
+            targetEl.dispatchEvent(new Event('input'));
+          }
         }
       };
-      reader.readAsDataURL(file);
-    } catch (error) {
-      document.getElementById('docLoading').classList.add('hidden');
+
+      recognition.onerror = (event) => {
+        if (event.error === 'not-allowed') showToast('Microphone access was denied.', 'error');
+        stopAllRecording();
+      };
+
+      recognition.onend = () => { if (isRecording) { try { recognition.start(); } catch (_) {} } };
     }
-  };
 
-  function showToast(msg, type = 'default') {
-    const c = document.getElementById('toast-container');
-    const t = document.createElement('div');
-    t.className = `pointer-events-auto px-6 py-3 rounded-full font-label text-sm font-medium shadow-xl backdrop-blur-sm transition-all duration-300 max-w-sm text-center ${
-      type === 'error' ? 'bg-red-500/90 text-white border border-red-400/30' :
-      type === 'warning' ? 'bg-amber-500/90 text-indigo-950 border border-amber-400/30' :
-      'bg-violet-700/90 text-white border border-violet-500/30'
-    }`;
-    t.innerHTML = msg;
-    c.appendChild(t);
-    setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, 5000);
-  }
-  window.showToast = showToast;
-
-  // Listen for native toast events
-  window.addEventListener('app-toast', (e) => {
-    if (e.detail && e.detail.msg) {
-        showToast(e.detail.msg);
+    function stopAllRecording() {
+      isRecording = false;
+      document.getElementById('recordIcon')?.replaceChildren('mic');
+      document.getElementById('recordText')?.replaceChildren('Voice dictation');
+      document.getElementById('recordBtn')?.setAttribute('aria-pressed', 'false');
+      document.getElementById('recordingStatus')?.classList.add('hidden');
+      document.getElementById('guest-record-icon')?.replaceChildren('mic');
+      document.getElementById('guest-record-label')?.replaceChildren('Voice dictation');
+      document.getElementById('guest-record-btn')?.setAttribute('aria-pressed', 'false');
+      try { recognition?.stop(); } catch (_) {}
     }
-  });
 
-  // ── Onboarding ────────────────────────────────────────
-  let obStep = 0;
-  const OB_STEPS = 4;
+    window.toggleGuestRecording = function() {
+      if (!recognition) {
+        showToast('Voice dictation is not supported in this browser.', 'warning');
+        return;
+      }
+      if (isRecording) {
+        stopAllRecording();
+      } else {
+        recordingTarget = 'guest';
+        isRecording = true;
+        document.getElementById('guest-record-icon').textContent = 'mic_off';
+        document.getElementById('guest-record-label').textContent = 'Stop recording';
+        document.getElementById('guest-record-btn').setAttribute('aria-pressed', 'true');
+        window.SurrealHorizon?.dropRipple(0.5, 0.68);
+        try { recognition.start(); } catch (_) {}
+      }
+    };
 
-  function showOnboarding() {
-    document.getElementById('onboardingOverlay').classList.remove('hidden');
-    document.getElementById('onboardingOverlay').classList.add('flex');
-    obStep = 0;
-    updateOnboardingStep();
-  }
+    window.toggleRecording = function() {
+      if (!recognition) {
+        showToast('Voice dictation is not supported in this browser.', 'warning');
+        return;
+      }
+      if (isRecording) {
+        stopAllRecording();
+      } else {
+        recordingTarget = 'app';
+        isRecording = true;
+        document.getElementById('recordIcon').textContent = 'mic_off';
+        document.getElementById('recordText').textContent = 'Stop';
+        document.getElementById('recordBtn').setAttribute('aria-pressed', 'true');
+        document.getElementById('recordingStatus').classList.remove('hidden');
+        try { recognition.start(); } catch (_) {}
+      }
+    };
 
-  function updateOnboardingStep() {
-    document.querySelectorAll('.ob-step').forEach((el, i) => {
-      el.classList.toggle('hidden', i !== obStep);
+    window.handleDocUpload = async function(event) {
+      if (!currentUser) return showToast('Please sign in to import documents.');
+      if (!isUserPro) {
+        return showToast('Document import is a Pro feature. <a href="/pricing.html" class="underline font-bold">Upgrade →</a>', 'warning', { trustedHTML: true });
+      }
+      const file = event.target.files[0];
+      if (!file) return;
+      event.target.value = '';
+
+      document.getElementById('docLoading').classList.remove('hidden');
+      try {
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          const base64 = e.target.result.split(',')[1];
+          const extractTextFromDoc = httpsCallable(fns, 'extractTextFromDoc');
+          try {
+            const result = await extractTextFromDoc({ fileBase64: base64 });
+            descEl.value = (result.data.text || '').trim();
+            descEl.dispatchEvent(new Event('input'));
+            showToast('Document text imported!', 'success');
+          } catch (err) {
+            showToast(err.message || 'Could not read document. Please upload a valid .docx file.', 'error');
+          } finally {
+            document.getElementById('docLoading').classList.add('hidden');
+          }
+        };
+        reader.readAsDataURL(file);
+      } catch (_) {
+        document.getElementById('docLoading').classList.add('hidden');
+      }
+    };
+
+    window.addEventListener('app-toast', (e) => {
+      if (e.detail?.msg) showToast(e.detail.msg);
     });
-    document.querySelectorAll('.ob-dot').forEach((el, i) => {
-      el.style.background = i === obStep ? '#F9A825' : 'rgba(255,255,255,0.2)';
-    });
-    document.getElementById('ob-next-btn').textContent = obStep === OB_STEPS - 1 ? "Let's Go! 🌙" : 'Next →';
-  }
 
-  window.nextOnboardingStep = function() {
-    if (obStep < OB_STEPS - 1) {
-      obStep++;
+    let obStep = 0;
+    const OB_STEPS = 4;
+    const obDialog = document.getElementById('onboardingOverlay');
+
+    function showOnboarding() {
+      if (!obDialog || obDialog.open) return;
+      obStep = 0;
       updateOnboardingStep();
-    } else {
-      skipOnboarding();
+      obDialog.showModal();
     }
-  };
 
-  window.skipOnboarding = function() {
-    document.getElementById('onboardingOverlay').classList.add('hidden');
-    document.getElementById('onboardingOverlay').classList.remove('flex');
-    localStorage.setItem('dc_onboarded', '1');
-  };
-
-  onAuthStateChanged(auth, async (user) => {
-    currentUser = user;
-    if (user) {
-      showApp(user);
-      await loadUserData(user);
-      // Show onboarding on first login
-      if (!localStorage.getItem('dc_onboarded')) {
-        setTimeout(showOnboarding, 800);
-      }
-    } else {
-      showGuest();
+    function updateOnboardingStep() {
+      document.querySelectorAll('.ob-step').forEach((el, i) => el.classList.toggle('hidden', i !== obStep));
+      document.querySelectorAll('.ob-dot').forEach((el, i) => {
+        el.style.background = i === obStep ? '#2E466E' : 'rgba(17,20,32,0.15)';
+      });
+      document.getElementById('ob-next-btn').textContent = obStep === OB_STEPS - 1 ? 'Open Journal →' : 'Next →';
     }
-  });
 
-  function showApp(user) {
-    document.getElementById('hero-section').classList.add('hidden');
-    document.getElementById('features-section').classList.add('hidden');
-    document.getElementById('app-section').classList.remove('hidden');
-    document.getElementById('nav-dashboard-link').style.display = 'inline';
-    document.getElementById('nav-analysis-link').style.display  = 'inline';
-    document.getElementById('nav-settings-link').style.display  = 'inline';
-    document.getElementById('nav-login-link').style.display     = 'none';
-    document.getElementById('nav-logout-link').style.display    = 'inline';
-    document.getElementById('nav-get-started').style.display    = 'none';
-    if (user.displayName) document.getElementById('name').value = user.displayName;
-    document.getElementById('dreamDate').valueAsDate = new Date();
-  }
-
-  function showGuest() {
-    document.getElementById('hero-section').classList.remove('hidden');
-    document.getElementById('features-section').classList.remove('hidden');
-    document.getElementById('app-section').classList.add('hidden');
-  }
-
-  async function loadUserData(user) {
-    const snap = await getDoc(doc(db, 'users', user.uid));
-    if (!snap.exists()) return;
-    const data = snap.data();
-    const usageBanner = document.getElementById('usage-banner');
-    usageBanner.classList.remove('hidden');
-      if (isPro(data)) {
-        isUserPro = true;
-        document.getElementById('pro-badge').classList.remove('hidden');
-        document.getElementById('upgrade-btn').classList.add('hidden');
-        document.getElementById('usage-text').textContent = '✨ Pro Plan — Unlimited dream analyses';
-        document.getElementById('usage-bar').style.width = '100%';
+    window.nextOnboardingStep = function() {
+      if (obStep < OB_STEPS - 1) {
+        obStep++;
+        updateOnboardingStep();
       } else {
-        isUserPro = false;
-        const used = data.monthlyUsage || 0;
-        document.getElementById('usage-bar').style.width = Math.min(100, (used / 3) * 100) + '%';
-        document.getElementById('usage-text').textContent = `Free Plan: ${used}/3 analyses used this month`;
-        if (used >= 3) document.getElementById('upgrade-btn').classList.remove('hidden');
+        skipOnboarding();
       }
-  }
+    };
 
-  window.submitDream = async function() {
-    if (!currentUser) { location.href = '/login.html'; return; }
-    const description = document.getElementById('description').value.trim();
-    const dreamDate   = document.getElementById('dreamDate').value;
-    const name        = document.getElementById('name').value.trim();
-    if (description.length < 20) {
-      showToast('Please describe your dream in a bit more detail.', 'warning');
-      return;
-    }
-    document.getElementById('dreamForm').classList.add('hidden');
-    document.getElementById('resultCard').classList.add('hidden');
-    document.getElementById('loadingCard').classList.remove('hidden');
-    try {
-      const analyzeDream = httpsCallable(fns, 'analyzeDream');
-      const result = await analyzeDream({ description, dreamDate, name });
-      const { analysis, remainingFree } = result.data;
-      document.getElementById('loadingCard').classList.add('hidden');
-      document.getElementById('resultCard').classList.remove('hidden');
-      document.getElementById('analysisText').textContent = analysis;
-      if (remainingFree !== null && remainingFree !== undefined) {
-        showToast(remainingFree > 0
-          ? `✨ Analysis complete! ${remainingFree} free ${remainingFree === 1 ? 'analysis' : 'analyses'} remaining.`
-          : '✅ Analysis complete! You have used all free analyses this month.');
+    window.skipOnboarding = function() {
+      if (obDialog?.open) obDialog.close();
+      localStorage.setItem('dc_onboarded', '1');
+    };
+    obDialog?.addEventListener('close', () => localStorage.setItem('dc_onboarded', '1'));
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (user) {
+        document.getElementById('guest-experience').classList.add('hidden');
+        document.getElementById('app-section').classList.remove('hidden');
+        if (user.displayName) document.getElementById('name').value = user.displayName;
+        document.getElementById('dreamDate').valueAsDate = new Date();
+        const savedDraft = sessionStorage.getItem('pendingDreamDraft') || localStorage.getItem('pendingDreamDraft');
+        const shouldAutoSubmit = Boolean(
+          sessionStorage.getItem('pendingDreamAutoSubmit') || localStorage.getItem('pendingDreamAutoSubmit')
+        );
+        sessionStorage.removeItem('pendingDreamDraft');
+        localStorage.removeItem('pendingDreamDraft');
+        sessionStorage.removeItem('pendingDreamAutoSubmit');
+        localStorage.removeItem('pendingDreamAutoSubmit');
+
+        if (savedDraft && descEl && !descEl.value) {
+          descEl.value = savedDraft;
+          descEl.dispatchEvent(new Event('input'));
+        }
+        await loadUserData(user);
+        if (savedDraft && shouldAutoSubmit && savedDraft.trim().length >= 20) {
+          localStorage.setItem('dc_onboarded', '1');
+          await window.submitDream();
+        } else if (!localStorage.getItem('dc_onboarded')) {
+          setTimeout(showOnboarding, 600);
+        }
       } else {
-        showToast('✅ Dream analysis complete!');
+        document.getElementById('guest-experience').classList.remove('hidden');
+        document.getElementById('app-section').classList.add('hidden');
       }
-      await loadUserData(currentUser);
-    } catch (err) {
-      document.getElementById('loadingCard').classList.add('hidden');
+    });
+
+    async function loadUserData(user) {
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (!snap.exists()) return;
+        const data = snap.data();
+        document.getElementById('usage-banner').classList.remove('hidden');
+        if (isPro(data)) {
+          isUserPro = true;
+          document.getElementById('pro-badge').classList.remove('hidden');
+          document.getElementById('upgrade-btn').classList.add('hidden');
+          document.getElementById('usage-text').textContent = 'Pro Membership: Unlimited dream reflections & pattern maps';
+          document.getElementById('usage-bar').style.width = '100%';
+        } else {
+          isUserPro = false;
+          const used = data.monthlyUsage || 0;
+          document.getElementById('pro-badge').classList.add('hidden');
+          document.getElementById('usage-bar').style.width = Math.min(100, (used / 3) * 100) + '%';
+          document.getElementById('usage-text').textContent = `Free Membership: ${used} of 3 reflections saved this month`;
+          document.getElementById('upgrade-btn').classList.toggle('hidden', used < 2);
+        }
+      } catch (_) {}
+    }
+
+    window.submitDream = async function() {
+      if (!currentUser) { location.href = '/login.html'; return; }
+      const description = descEl.value.trim();
+      const dreamDate = document.getElementById('dreamDate').value;
+      const name = document.getElementById('name').value.trim();
+      if (description.length < 20) {
+        showToast('Please enter at least 20 characters so we can write a thorough reflection.', 'warning');
+        descEl.focus();
+        return;
+      }
+      if (isRecording) stopAllRecording();
+      whisperCtrl?.stopIfActive();
+      const wakingContext = dayResidueCtrl ? dayResidueCtrl.getWakingContext() : null;
+      document.getElementById('dreamForm').classList.add('hidden');
+      document.getElementById('resultCard').classList.add('hidden');
+      document.getElementById('loadingCard').classList.remove('hidden');
+
+      try {
+        const analyzeDream = httpsCallable(fns, 'analyzeDream');
+        const result = await analyzeDream({ description, dreamDate, name, wakingContext });
+        const { analysis, imageUrl, remainingFree } = result.data;
+        lastRawAnalysis = analysis || '';
+        document.getElementById('loadingCard').classList.add('hidden');
+        document.getElementById('resultCard').classList.remove('hidden');
+        document.getElementById('analysisText').innerHTML = formatAnalysisHTML(lastRawAnalysis);
+        const resImgWrap = document.getElementById('resultImageWrap');
+        const resImgEl = document.getElementById('resultImageEl');
+        if (imageUrl && resImgWrap && resImgEl) {
+          resImgEl.src = imageUrl;
+          resImgWrap.classList.remove('hidden');
+        } else if (resImgWrap) {
+          resImgWrap.classList.add('hidden');
+        }
+        if (remainingFree !== null && remainingFree !== undefined) {
+          showToast(
+            remainingFree > 0
+              ? `Reflection saved! ${remainingFree} free ${remainingFree === 1 ? 'reading' : 'readings'} left this month.`
+              : 'Reflection saved! You have used all 3 free readings this month.',
+            'success'
+          );
+        } else {
+          showToast('Dream reflection saved!', 'success');
+        }
+        await loadUserData(currentUser);
+      } catch (err) {
+        document.getElementById('loadingCard').classList.add('hidden');
+        document.getElementById('dreamForm').classList.remove('hidden');
+        if (err.message && err.message.includes('free_limit_reached')) {
+          showToast('You have used all 3 free readings this month. <a href="/pricing.html" class="underline font-bold">Upgrade to Pro →</a>', 'warning', { trustedHTML: true });
+        } else {
+          showToast(err.message || 'Could not complete reflection right now. Please try again.', 'error');
+        }
+      }
+    };
+
+    document.getElementById('newDreamBtn')?.addEventListener('click', () => {
+      document.getElementById('resultCard').classList.add('hidden');
       document.getElementById('dreamForm').classList.remove('hidden');
-      const msg = err.message || 'Analysis failed. Please try again.';
-      if (msg.includes('limit')) {
-        showToast(`${msg} <a href="/pricing.html" style="text-decoration:underline;margin-left:6px;">Upgrade →</a>`, 'warning');
-      } else {
-        showToast(msg, 'error');
-      }
-    }
-  };
+      descEl.value = '';
+      if (charCountEl) charCountEl.textContent = '0';
+      dayResidueCtrl?.reset();
+      descEl.focus();
+    });
 
-  document.getElementById('newDreamBtn').addEventListener('click', () => {
-    document.getElementById('resultCard').classList.add('hidden');
-    document.getElementById('dreamForm').classList.remove('hidden');
-    document.getElementById('description').value = '';
-    window.scrollTo(0, 0);
-  });
-
-  document.getElementById('nav-logout-link').addEventListener('click', (e) => {
-    e.preventDefault(); logout();
-  });
-</script>
-  <script src="/js/mobile-nav.js?v=2" type="module"></script>
-<script src="/js/native-overrides.js"></script>
+    window.copyAnalysisResult = function() {
+      const text = lastRawAnalysis || document.getElementById('analysisText')?.innerText || '';
+      if (!text) return;
+      navigator.clipboard.writeText(text);
+      showToast('Reflection copied to clipboard.', 'success');
+    };
+  </script>
+  <script src="/js/native-overrides.js"></script>
 </body>
 </html>

@@ -1,791 +1,880 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-5QQXB6LT');</script>
-<!-- End Google Tag Manager -->
-<meta name="google-site-verification" content="rxlrzAGYJ8qp3rSjZ-z_YzOgJtC9WUFFjq22l1RJMqw" />
-
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>DreamCoach – Dashboard</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-  tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        colors: { indigo: { 950: "#0F0D1F" }, amber: { 400: "#FFD700", 500: "#F9A825" }, violet: { 400: "#A78BFA", 900: "#4C1D95" } },
-        borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
-        fontFamily: { "headline": ["EB Garamond", "serif"], "body": ["Newsreader", "serif"], "label": ["Manrope", "sans-serif"] }
-      }
-    }
-  }
-</script>
-<style>
-  body { background-color: #0F0D1F; background-image: radial-gradient(at 0% 0%, rgba(76,29,149,0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(249,168,37,0.05) 0px, transparent 50%); }
-  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
-  .glass-card { background: rgba(255,255,255,0.03); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(167,139,250,0.1); }
-</style>
+  <script src="/js/app-router.js?v=8"></script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5QQXB6LT');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light"/>
+  <meta name="google-site-verification" content="rxlrzAGYJ8qp3rSjZ-z_YzOgJtC9WUFFjq22l1RJMqw"/>
+  <title>Dream Journal &amp; Insights | DreamCoach</title>
+  <meta name="description" content="Explore your private DreamCoach journal, monthly dream cadence, dream illustrations, and psychological reflections."/>
+  <link rel="canonical" href="https://www.dream-analytics.com/dashboard.html"/>
+  <link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/dashboard.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/dashboard.html"/>
+  <link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/dashboard.html"/>
+  <link rel="icon" href="/favicon.ico" sizes="48x48"/>
+  <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48x48.png"/>
+  <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96x96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192x192.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <!-- SEO & SGO Metadata -->
+  <meta name="robots" content="noindex, nofollow"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="DreamCoach"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:locale:alternate" content="he_IL"/>
+  <meta property="og:title" content="Dream Journal &amp; Insights | DreamCoach"/>
+  <meta property="og:description" content="Explore your private DreamCoach journal, monthly dream cadence, dream illustrations, and psychological reflections."/>
+  <meta property="og:url" content="https://www.dream-analytics.com/dashboard.html"/>
+  <meta property="og:image" content="https://www.dream-analytics.com/img/og-lucid-dawn.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="DreamCoach — Morning Dream Journal &amp; Depth Psychology"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Dream Journal &amp; Insights | DreamCoach"/>
+  <meta name="twitter:description" content="Explore your private DreamCoach journal, monthly dream cadence, dream illustrations, and psychological reflections."/>
+  <meta name="twitter:image" content="https://www.dream-analytics.com/img/og-lucid-dawn.jpg"/>
+  <!-- /SEO & SGO Metadata -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=8"/>
+  <link rel="expect" href="#main-content" blocking="render"/>
 </head>
-<body class="font-body text-slate-200 min-h-screen">
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+<body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-<!-- Navbar -->
-<nav class="bg-slate-950/80 backdrop-blur-xl sticky top-0 z-50 border-b border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]">
-  <div class="flex justify-between items-center w-full px-6 md:px-8 py-3">
-    <div class="flex items-center gap-6 md:gap-8">
-      <a href="/" class="text-xl font-bold text-amber-500 italic font-headline">🌙 DreamCoach</a>
-      <div class="hidden md:flex items-center gap-4 font-label text-sm tracking-wide">
-        <a href="/dashboard.html" class="text-amber-400 border-b-2 border-amber-400 pb-1 font-semibold">Dashboard</a>
-        <a href="/" class="text-violet-200/70 hover:text-violet-100 hover:bg-white/5 rounded-lg px-2 py-1 transition-all">New Dream</a>
-        <a href="/analysis.html" class="text-violet-200/70 hover:text-violet-100 hover:bg-white/5 rounded-lg px-2 py-1 transition-all">Analysis</a>
-        <a href="/pricing.html" class="text-violet-200/70 hover:text-violet-100 hover:bg-white/5 rounded-lg px-2 py-1 transition-all">Pricing</a>
-        <a href="/settings.html" class="text-violet-200/70 hover:text-violet-100 hover:bg-white/5 rounded-lg px-2 py-1 transition-all">Settings</a>
+  <nav aria-label="Primary" class="dc-header">
+    <div class="dc-header-inner">
+      <div></div>
+      <div class="dc-header-center">
+        <a href="/" class="dc-brand">
+          <img src="/img/logo-crescent.png" alt="" width="34" height="34" class="dc-brand-logo"/>
+          <span class="dc-brand-text" dir="ltr"><strong>Dream</strong><span>Coach</span></span>
+        </a>
       </div>
+      <div></div>
     </div>
-    <div class="flex items-center gap-3">
-      <span class="font-label text-sm text-violet-300/60 hidden md:block" id="greetingName"></span>
-      <button id="logoutBtn" class="text-violet-200/60 hover:text-amber-400 font-label text-sm transition-colors px-3 py-1 rounded-lg hover:bg-white/5">
-        <span class="material-symbols-outlined text-base align-middle mr-1">logout</span>Sign Out
-      </button>
-    </div>
-  </div>
-</nav>
+  </nav>
 
-<main class="max-w-7xl mx-auto px-4 md:px-6 py-8 space-y-8">
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 space-y-8">
 
-  <!-- Header -->
-  <header class="space-y-1">
-    <h1 class="font-headline text-4xl md:text-5xl text-amber-400 italic">Dream Insights</h1>
-    <p class="text-violet-200/60 font-body text-lg italic">Explore the landscapes of your subconscious mind.</p>
-  </header>
+    <!-- Page Header -->
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 editorial-rule-b">
+      <div class="space-y-1.5">
+        <p class="font-mono-meta text-[#2E466E] m-0">
+          PERSONAL JOURNAL <span id="greetingWrap" class="hidden">· <span id="greetingName"></span></span>
+        </p>
+        <h1 class="font-headline text-4xl md:text-5xl text-[#111420] m-0">Dream Journal &amp; <em class="italic text-[#2E466E]">Insights</em></h1>
+        <p class="text-[#465066] text-sm sm:text-base m-0">Revisit your recorded dreams, observe monthly patterns, and continue the conversation on any entry.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a href="/compendium.html" class="btn-ghost !py-2.5 !px-4 !text-sm">
+          <span>Dream Book</span>
+        </a>
+        <a href="/analysis.html" class="btn-ghost !py-2.5 !px-4 !text-sm">
+          <span>Symbol Atlas</span>
+        </a>
+        <a href="/" class="btn-gold !py-2.5 !px-5 !text-sm">
+          <span>+ Record Dream</span>
+        </a>
+      </div>
+    </header>
 
-  <!-- Stats Row -->
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-    <div class="glass-card p-5 md:p-6 rounded-xl space-y-2">
-      <div class="flex justify-between items-start">
-        <span class="font-label text-xs uppercase tracking-widest text-violet-300/50">Total Dreams</span>
-        <span class="material-symbols-outlined text-amber-500 text-xl">auto_awesome</span>
+    <!-- Unified Architectural Ledger Strip -->
+    <section aria-label="Account statistics" class="dc-card rounded-3xl overflow-hidden grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-[#111420]/10">
+      <div class="p-5 md:p-6 space-y-1.5">
+        <span class="block font-mono-meta text-[#6C768C]">TOTAL ENTRIES</span>
+        <p id="statTotal" class="text-3xl md:text-4xl font-headline text-[#111420] m-0">0</p>
       </div>
-      <p id="statTotal" class="text-3xl font-headline text-slate-100">—</p>
-    </div>
-    <div class="glass-card p-5 md:p-6 rounded-xl space-y-2">
-      <div class="flex justify-between items-start">
-        <span class="font-label text-xs uppercase tracking-widest text-violet-300/50">This Month</span>
-        <span class="material-symbols-outlined text-amber-500 text-xl">calendar_month</span>
+
+      <div class="p-5 md:p-6 space-y-1.5">
+        <span class="block font-mono-meta text-[#6C768C]">THIS MONTH</span>
+        <p id="statMonth" class="text-3xl md:text-4xl font-headline text-[#111420] m-0">0</p>
       </div>
-      <p id="statMonth" class="text-3xl font-headline text-slate-100">—</p>
-    </div>
-    <div class="glass-card p-5 md:p-6 rounded-xl space-y-2">
-      <div class="flex justify-between items-start">
-        <span class="font-label text-xs uppercase tracking-widest text-violet-300/50">Current Plan</span>
-        <span id="planIcon" class="material-symbols-outlined text-amber-500 text-xl">verified</span>
-      </div>
-      <p id="statPlan" class="text-2xl font-headline text-slate-100 italic">—</p>
-    </div>
-    <div class="glass-card p-5 md:p-6 rounded-xl border-amber-500/20 bg-amber-500/5 space-y-2">
-      <div class="flex justify-between items-start">
-        <span class="font-label text-xs uppercase tracking-widest text-amber-500/60">Usage</span>
-        <span class="material-symbols-outlined text-amber-500 text-xl">hourglass_empty</span>
-      </div>
-      <div id="usageBanner" class="hidden space-y-2">
-        <p id="usageText" class="font-label text-xs text-violet-200/70"></p>
-        <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-white/5">
-          <div id="usageBar" class="bg-gradient-to-r from-violet-500 to-amber-400 h-full rounded-full transition-all duration-500" style="width:0%"></div>
+
+      <div class="p-5 md:p-6 space-y-1.5">
+        <span class="block font-mono-meta text-[#6C768C]">ACTIVE TIER</span>
+        <div class="flex items-center gap-2">
+          <p id="statPlan" class="text-2xl md:text-3xl font-headline text-[#2E466E] m-0">Free</p>
+          <span id="planIcon" class="hidden" aria-hidden="true"></span>
         </div>
-        <a id="upgradeBtn" href="/pricing.html" class="hidden inline-block mt-2 px-3 py-1 bg-amber-500 text-indigo-950 font-label text-xs font-bold rounded-full hover:bg-amber-400 transition-all">Upgrade ↗</a>
       </div>
-    </div>
-  </div>
 
-  <!-- Monthly Trends Chart -->
-  <div class="glass-card p-5 md:p-6 rounded-xl space-y-4">
-    <div class="flex items-center justify-between">
-      <h2 class="font-headline text-2xl text-slate-100 italic">Monthly Trends</h2>
-      <span class="material-symbols-outlined text-amber-500">monitoring</span>
-    </div>
-    <div class="w-full h-64">
-      <canvas id="monthlyTrendsChart"></canvas>
-    </div>
-  </div>
-
-  <!-- Upgrade CTA (shown when limit reached) -->
-  <div id="upgradeCta" class="hidden glass-card rounded-2xl p-6 border border-amber-500/20 bg-amber-500/5 flex flex-col sm:flex-row items-center gap-4">
-    <span class="material-symbols-outlined text-amber-400 text-3xl" style="font-variation-settings:'FILL' 1;">star</span>
-    <div class="flex-1 text-center sm:text-left">
-      <p class="font-headline text-lg text-amber-300 italic">You've reached your free limit this month</p>
-      <p class="font-label text-sm text-violet-200/60">Upgrade to Pro for unlimited dreams and trend analysis</p>
-    </div>
-    <a href="/pricing.html" class="px-6 py-3 bg-amber-500 text-indigo-950 font-label font-bold rounded-full hover:bg-amber-400 transition-all shadow-lg shadow-amber-500/20 whitespace-nowrap">
-      View Plans
-    </a>
-  </div>
-
-  <!-- Google Calendar Reminder -->
-  <div class="glass-card rounded-2xl p-6 border border-violet-500/15 flex flex-col sm:flex-row items-start sm:items-center gap-5">
-    <div class="w-12 h-12 flex-shrink-0 rounded-xl bg-violet-600/20 border border-violet-500/20 flex items-center justify-center">
-      <span class="material-symbols-outlined text-amber-400 text-2xl" style="font-variation-settings:'FILL' 1;">event_repeat</span>
-    </div>
-    <div class="flex-1 min-w-0">
-      <h3 class="font-headline text-xl italic text-slate-100 mb-1">Set a Dream Reminder</h3>
-      <p class="font-body text-violet-200/50 text-sm">Add a recurring reminder to your Google Calendar to journal your dreams each morning.</p>
-    </div>
-    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
-      <div class="flex items-center gap-2">
-        <label class="font-label text-xs text-violet-300/50 uppercase tracking-wider whitespace-nowrap">Time</label>
-        <input id="reminderTime" type="time" value="07:00"
-          class="bg-black/30 border border-violet-500/20 text-white font-label text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-violet-400/60"/>
-      </div>
-      <button onclick="addReminder('daily')"
-        class="px-4 py-2 rounded-xl bg-violet-600/30 border border-violet-500/20 text-violet-200 font-label text-sm hover:bg-violet-600/50 hover:text-white transition-all">
-        Daily
-      </button>
-      <button onclick="addReminder('weekly')"
-        class="px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 font-label text-sm hover:bg-amber-500/20 hover:text-white transition-all">
-        Weekly
-      </button>
-    </div>
-  </div>
-
-  <!-- Dreams List -->
-  <div class="space-y-4">
-    <div class="flex items-center justify-between">
-      <h2 class="font-headline text-3xl text-slate-100 italic">Dream Journal</h2>
-      <a href="/" class="text-sm font-label text-violet-400 hover:text-amber-400 transition-colors uppercase tracking-widest">+ New Dream</a>
-    </div>
-
-    <!-- Loading -->
-    <div id="dreamsLoading" class="hidden glass-card rounded-2xl p-12 text-center">
-      <div class="w-12 h-12 mx-auto mb-4 relative">
-        <div class="absolute inset-0 rounded-full bg-violet-500/20 animate-ping"></div>
-        <span class="material-symbols-outlined absolute inset-0 flex items-center justify-center text-2xl text-violet-400">bedtime</span>
-      </div>
-      <p class="font-body italic text-violet-200/60">Loading your dreamscape…</p>
-    </div>
-
-    <!-- Empty state -->
-    <div id="dreamsEmpty" class="hidden glass-card rounded-2xl p-12 text-center">
-      <span class="material-symbols-outlined text-5xl text-violet-400/40 mb-4 block" style="font-variation-settings:'FILL' 1;">bedtime</span>
-      <h3 class="font-headline text-2xl italic text-slate-300 mb-2">Your dream journal is empty</h3>
-      <p class="font-body text-violet-200/50 mb-6">Record your first dream to begin your journey into the subconscious.</p>
-      <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-violet-600 to-purple-700 text-white font-label font-bold hover:scale-105 transition-transform shadow-lg shadow-violet-500/20">
-        <span class="material-symbols-outlined text-sm">add</span>Record First Dream
-      </a>
-    </div>
-
-    <!-- Dream cards -->
-    <div id="dreamsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-
-    <!-- Pagination -->
-    <div id="paginationRow" class="hidden flex items-center justify-center gap-4 pt-4">
-      <button id="prevBtn" class="px-5 py-2 glass-card rounded-full font-label text-sm text-violet-300 hover:text-amber-400 disabled:opacity-30 disabled:cursor-not-allowed transition-colors border border-violet-500/20">← Prev</button>
-      <span id="pageInfo" class="font-label text-sm text-violet-300/60"></span>
-      <button id="nextBtn" class="px-5 py-2 glass-card rounded-full font-label text-sm text-violet-300 hover:text-amber-400 disabled:opacity-30 disabled:cursor-not-allowed transition-colors border border-violet-500/20">Next →</button>
-    </div>
-  </div>
-</main>
-
-<!-- FAB -->
-<a href="/" class="fixed bottom-8 right-8 w-16 h-16 bg-amber-500 hover:bg-amber-400 text-indigo-950 rounded-full shadow-[0_10px_40px_rgba(249,168,37,0.4)] flex items-center justify-center transition-all hover:scale-110 active:scale-95 group z-50">
-  <span class="material-symbols-outlined text-3xl font-bold group-hover:rotate-90 transition-transform duration-300">add</span>
-  <span class="absolute right-20 bg-indigo-950 border border-amber-500/30 text-amber-400 font-label text-xs py-2 px-4 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none uppercase tracking-widest">New Dream</span>
-</a>
-
-<!-- Dream Detail Modal -->
-<div id="analysisModal" class="hidden fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm items-center justify-center p-4">
-  <div class="glass-card rounded-3xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-violet-500/20 shadow-2xl relative">
-    <button onclick="closeModal()" class="absolute top-4 right-4 text-violet-400 hover:text-amber-400 transition-colors">
-      <span class="material-symbols-outlined">close</span>
-    </button>
-    <h3 id="modalTitle" class="font-headline text-2xl italic text-amber-300 mb-1"></h3>
-    <p id="modalDate" class="font-label text-xs text-violet-300/50 uppercase tracking-wider mb-6"></p>
-    <div class="mb-6">
-      <p class="font-label text-xs uppercase tracking-widest text-violet-300/50 mb-3">Dream Description</p>
-      <div class="bg-slate-900/60 rounded-xl p-4 border border-white/5">
-        <p id="modalDescription" dir="auto" class="font-body text-start italic text-slate-300 leading-relaxed"></p>
-      </div>
-    </div>
-    <div>
-      <p class="font-label text-xs uppercase tracking-widest text-violet-300/50 mb-3">
-        <span class="material-symbols-outlined text-secondary text-sm align-middle mr-1" style="font-variation-settings:'FILL' 1;">auto_awesome</span>
-        AI Analysis
-      </p>
-      <div class="bg-violet-900/20 rounded-xl p-4 border border-violet-500/15 relative group">
-        <button onclick="copyElementText('modalAnalysis')" class="absolute top-2 right-2 rtl:left-2 rtl:right-auto opacity-0 group-hover:opacity-100 p-1.5 bg-black/40 rounded-lg transition-all hover:bg-white/20 text-white flex items-center justify-center" aria-label="Copy">
-          <span class="material-symbols-outlined text-[16px]">content_copy</span>
-        </button>
-        <p id="modalAnalysis" dir="auto" class="font-body text-start text-slate-200 leading-relaxed whitespace-pre-wrap"></p>
-      </div>
-    </div>
-        <!-- Follow up UI -->
-    <div class="mt-6 border-t border-violet-500/20 pt-6">
-      <p class="font-label text-xs uppercase tracking-widest text-violet-300/50 mb-3">
-        <span class="material-symbols-outlined text-secondary text-sm align-middle mr-1" style="font-variation-settings:'FILL' 1;">forum</span>
-        Ask the AI
-      </p>
-      <div id="modalFollowUps" class="mb-4 flex flex-col gap-2 max-h-[300px] overflow-y-auto pr-2"></div>
-      <div class="flex gap-2">
-        <input type="text" id="followUpInput" dir="auto" class="flex-1 bg-slate-900/60 border border-violet-500/20 rounded-xl px-4 py-2 font-body text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500/50 transition-colors" placeholder="Ask a follow-up question...">
-        <button id="followUpBtn" onclick="askFollowUp()" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-indigo-950 font-label text-sm uppercase tracking-wider rounded-xl transition-colors disabled:opacity-50">Send</button>
-      </div>
-    </div>
-    <!-- Dream Video Section (Pro only) -->
-    <div id="modalVideoSection" class="hidden mt-6 border-t border-violet-500/20 pt-6">
-      <p class="font-label text-xs uppercase tracking-widest text-violet-300/50 mb-3">
-        <span class="material-symbols-outlined text-secondary text-sm align-middle mr-1" style="font-variation-settings:'FILL' 1;">movie</span>
-        Dream Illustration Video
-      </p>
-      <!-- Generating state -->
-      <div id="modalVideoGenerating" class="hidden flex items-center gap-3 bg-violet-900/20 rounded-xl p-4 border border-violet-500/15 text-violet-300 font-label text-sm">
-        <div class="w-4 h-4 rounded-full border-2 border-violet-400/30 border-t-violet-400 animate-spin flex-shrink-0"></div>
-        Generating your dream video… this takes about 2 minutes.
-      </div>
-      <!-- Ready state -->
-      <div id="modalVideoReady" class="hidden space-y-3">
-        <div class="relative w-full mx-auto" style="max-width:320px;aspect-ratio:9/16;">
-          <video id="modalVideoPlayer" controls playsinline class="absolute inset-0 w-full h-full rounded-xl border border-violet-500/20 bg-black object-contain"></video>
-        </div>
-        <div class="flex flex-wrap gap-3">
-          <button onclick="shareVideo()" class="flex items-center gap-2 px-4 py-2 bg-violet-700/40 hover:bg-violet-700/60 rounded-xl text-white border border-violet-500/30 transition-all text-sm font-label">
-            <span class="material-symbols-outlined text-base">share</span> Share Video
-          </button>
-          <a id="modalVideoDownloadLink" href="#" download class="flex items-center gap-2 px-4 py-2 bg-slate-900/50 hover:bg-slate-800 rounded-xl text-violet-300 border border-violet-500/20 transition-all text-sm font-label">
-            <span class="material-symbols-outlined text-base">download</span> Download Video
+      <div class="p-5 md:p-6 space-y-1.5">
+        <span class="block font-mono-meta text-[#6C768C]">MONTHLY ALLOWANCE</span>
+        <p id="proUnlimitedLabel" class="hidden text-sm text-[#2B5C6B] font-semibold pt-1 m-0">Unlimited readings active</p>
+        <div id="usageBanner" class="hidden space-y-2 pt-0.5">
+          <p id="usageText" class="text-xs font-medium text-[#465066] m-0"></p>
+          <div class="w-full bg-[#EBEEF5] rounded-full h-1.5 overflow-hidden">
+            <div id="usageBar" class="bg-[#2E466E] h-full rounded-full transition-all duration-500" style="width:0%"></div>
+          </div>
+          <a id="upgradeBtn" href="/pricing.html" class="hidden inline-flex items-center gap-1 mt-1 px-3 py-1 bg-[#111420] text-white text-xs font-semibold rounded-full hover:bg-[#2E466E] transition no-underline">
+            <span>Upgrade →</span>
           </a>
         </div>
       </div>
+    </section>
+
+    <!-- Upgrade CTA -->
+    <section id="upgradeCta" class="hidden dc-card rounded-2xl p-6 border border-[#2E466E]/25 bg-[#F6F8FB] flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex-1 text-center sm:text-start">
+        <h2 class="font-headline text-2xl text-[#111420] m-0">You have used all 3 free readings this month</h2>
+        <p class="text-sm text-[#465066] mt-1 m-0">Upgrade to Pro for unlimited reflections, dream videos, and multi-month pattern tracking.</p>
+      </div>
+      <a href="/pricing.html" class="btn-gold whitespace-nowrap">View Pro Plans</a>
+    </section>
+
+    <!-- Monthly Wave & Morning Ritual Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Monthly Spline Wave Chart -->
+      <section class="lg:col-span-8 dc-card p-6 sm:p-7 rounded-3xl space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <p class="font-mono-meta text-[#2E466E] m-0 mb-0.5">6-MONTH CADENCE</p>
+            <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] m-0">Dreams Recorded Over Time</h2>
+          </div>
+          <span class="text-xs text-[#6C768C]">Entries captured per month</span>
+        </div>
+        <div class="w-full h-56 sm:h-64">
+          <canvas id="monthlyTrendsChart" aria-label="Monthly recorded dreams chart"></canvas>
+        </div>
+      </section>
+
+      <!-- Google Calendar Morning Ritual -->
+      <section class="lg:col-span-4 dc-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+        <div class="space-y-2.5">
+          <p class="font-mono-meta text-[#C4684F] m-0">MORNING HABIT</p>
+          <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] m-0">Waking Recall Prompt</h2>
+          <p class="text-[#465066] text-sm leading-relaxed m-0">
+            Dream details fade within minutes of waking. Add a quiet Google Calendar reminder timed to your morning alarm.
+          </p>
+        </div>
+
+        <div class="space-y-3 pt-4 border-t border-[#111420]/10">
+          <div>
+            <label for="reminderTime" class="block font-mono-meta text-[#6C768C] mb-1.5">WAKE-UP TIME</label>
+            <input id="reminderTime" type="time" value="07:00" class="w-full input-dream rounded-xl px-3.5 py-2.5 text-sm"/>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="addReminder('daily')" class="btn-ghost !py-2.5 !px-3 !text-xs w-full">
+              <span>Daily</span>
+            </button>
+            <button type="button" onclick="addReminder('weekly')" class="btn-ghost !py-2.5 !px-3 !text-xs w-full !border-[#2E466E]/30 !text-[#2E466E]">
+              <span>Weekly</span>
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
-    <div class="mt-6 flex flex-wrap gap-4 border-t border-violet-500/20 pt-6">
-      <button onclick="downloadDreamDoc()" class="flex items-center gap-2 px-4 py-2 bg-slate-900/50 hover:bg-slate-800 rounded-xl text-violet-300 border border-violet-500/20 transition-all text-sm font-label group">
-        <span class="material-symbols-outlined text-base group-hover:-translate-y-0.5 transition-transform">download</span> Download (.doc)
-      </button>
-      <button onclick="emailDreamSummary(event)" class="flex items-center gap-2 px-4 py-2 bg-slate-900/50 hover:bg-slate-800 rounded-xl text-violet-300 border border-violet-500/20 transition-all text-sm font-label group">
-        <span class="material-symbols-outlined text-base group-hover:translate-x-0.5 transition-transform">mail</span> Email Summary
-      </button>
+
+    <!-- Dream Journal Entries -->
+    <section class="space-y-5" aria-labelledby="journalHeading">
+      <div class="flex items-center justify-between gap-4">
+        <h2 id="journalHeading" class="font-headline text-3xl text-[#111420] m-0">Journal Entries</h2>
+        <a href="/" class="text-sm font-semibold text-[#2E466E] hover:underline no-underline">
+          <span>+ New Entry</span>
+        </a>
+      </div>
+
+      <!-- Loading State -->
+      <div id="dreamsLoading" class="hidden dc-card rounded-3xl p-12 text-center">
+        <span class="material-symbols-outlined animate-spin text-2xl text-[#2E466E] mb-3 inline-block" aria-hidden="true">progress_activity</span>
+        <p class="text-[#465066] text-sm m-0">Opening your dream journal…</p>
+      </div>
+
+      <!-- Empty State -->
+      <div id="dreamsEmpty" class="hidden dc-card rounded-3xl p-10 sm:p-12 text-center max-w-xl mx-auto space-y-4">
+        <img src="/img/logo-crescent.png" alt="" width="48" height="48" class="w-12 h-12 mx-auto object-contain"/>
+        <h3 class="font-headline text-3xl text-[#111420] m-0">Your journal awaits its first entry</h3>
+        <p class="text-[#465066] text-sm leading-relaxed m-0">Write or dictate a dream from last night to save your Jungian, Freudian, and Gestalt reflection.</p>
+        <div class="pt-2">
+          <a href="/" class="btn-gold">
+            <span>Record Your First Dream →</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Dream Cards Grid -->
+      <div id="dreamsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Pagination -->
+      <div id="paginationRow" class="hidden flex items-center justify-center gap-4 pt-4">
+        <button type="button" id="prevBtn" class="btn-ghost !py-2 !px-4 !min-h-[40px] !text-sm disabled:opacity-35 disabled:cursor-not-allowed">
+          <span>← Previous</span>
+        </button>
+        <span id="pageInfo" class="text-sm text-[#465066] font-medium"></span>
+        <button type="button" id="nextBtn" class="btn-ghost !py-2 !px-4 !min-h-[40px] !text-sm disabled:opacity-35 disabled:cursor-not-allowed">
+          <span>Next →</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native <dialog> Dream Detail Modal -->
+  <dialog id="analysisModal" class="dc-dialog" closedby="any" aria-labelledby="modalTitle">
+    <div class="p-6 sm:p-8 space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b border-[#111420]/10 pb-4">
+        <div>
+          <h2 id="modalTitle" class="font-headline text-2xl sm:text-3xl text-[#111420] m-0"></h2>
+          <p id="modalDate" class="text-xs text-[#6C768C] mt-1 m-0"></p>
+        </div>
+        <button type="button" onclick="closeModal()" class="dc-mobile-toggle !inline-flex shrink-0" aria-label="Close dream details">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Dream Artwork Preview -->
+      <div id="modalImageWrap" class="hidden rounded-2xl overflow-hidden border border-[#111420]/10 bg-[#EBEEF5]">
+        <img id="modalImageEl" src="" alt="" class="w-full max-h-72 object-cover block"/>
+      </div>
+
+      <!-- Dream Narrative -->
+      <section class="space-y-2">
+        <h3 class="font-mono-meta text-[#6C768C] m-0">DREAM NARRATIVE</h3>
+        <div class="rounded-2xl p-4 sm:p-5 bg-[#F6F8FB] border border-[#111420]/10">
+          <p id="modalDescription" dir="auto" class="text-[#111420] leading-relaxed text-start whitespace-pre-wrap m-0"></p>
+        </div>
+      </section>
+
+      <!-- Psychological Interpretation -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-mono-meta text-[#2E466E] m-0">PSYCHOLOGICAL REFLECTION</h3>
+          <button type="button" onclick="copyElementText('modalAnalysis')" class="dc-lang-btn !min-h-[32px] !py-1 !px-2.5 !text-xs cursor-pointer">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">content_copy</span>
+            <span>Copy</span>
+          </button>
+        </div>
+        <div class="rounded-2xl p-5 sm:p-6 bg-[#F6F8FB] border border-[#111420]/10">
+          <div id="modalAnalysis" dir="auto" class="text-start"></div>
+        </div>
+      </section>
+
+      <!-- Follow-Up Conversation -->
+      <section id="modalFollowUpSection" class="border-t border-[#111420]/10 pt-6 space-y-3">
+        <h3 class="font-mono-meta text-[#2B5C6B] m-0">CONTINUE REFLECTION</h3>
+        <div id="modalFollowUps" class="flex flex-col gap-2.5 max-h-[280px] overflow-y-auto pr-1"></div>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <label for="followUpInput" class="visually-hidden">Ask a follow-up question</label>
+          <input type="text" id="followUpInput" dir="auto" class="flex-1 input-dream rounded-xl px-4 py-2.5 text-sm" placeholder="Ask about a specific symbol, figure, or feeling…"/>
+          <button type="button" id="followUpBtn" onclick="askFollowUp()" class="btn-gold !py-2.5 !px-5 !text-sm shrink-0">Send</button>
+        </div>
+      </section>
+
+      <!-- Dream Video Section (Pro) -->
+      <section id="modalVideoSection" class="hidden border-t border-[#111420]/10 pt-6 space-y-3">
+        <h3 class="font-mono-meta text-[#2E466E] m-0">DREAM REEL</h3>
+        <div id="modalVideoGenerating" class="hidden flex items-center gap-3 bg-[#F6F8FB] rounded-2xl p-4 border border-[#111420]/10 text-[#2E466E] text-sm">
+          <div class="w-4 h-4 rounded-full border-2 border-[#111420]/15 border-t-[#2E466E] animate-spin shrink-0"></div>
+          <span>Generating your dream video… this takes around 2 minutes.</span>
+        </div>
+        <div id="modalVideoReady" class="hidden space-y-3">
+          <div class="relative w-full mx-auto" style="max-width:300px;aspect-ratio:9/16;">
+            <video id="modalVideoPlayer" controls playsinline class="absolute inset-0 w-full h-full rounded-2xl border border-[#111420]/15 bg-black object-contain"></video>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button type="button" onclick="shareVideo()" class="btn-ghost !py-2 !px-4 !min-h-[40px] !text-xs">
+              <span>Share Reel</span>
+            </button>
+            <a id="modalVideoDownloadLink" href="#" download class="btn-ghost !py-2 !px-4 !min-h-[40px] !text-xs">
+              <span>Download MP4</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Export & Email Footer -->
+      <div class="border-t border-[#111420]/10 pt-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="downloadDreamDoc()" class="btn-ghost !py-2 !px-4 !min-h-[40px] !text-xs">
+            <span>Export (.doc)</span>
+          </button>
+          <button type="button" onclick="emailDreamSummary(event)" class="btn-ghost !py-2 !px-4 !min-h-[40px] !text-xs">
+            <span>Email Summary</span>
+          </button>
+        </div>
+        <button type="button" onclick="closeModal()" class="text-xs font-semibold text-[#6C768C] hover:text-[#111420] px-3 py-2 cursor-pointer">Close</button>
+      </div>
     </div>
-  </div>
-</div>
+  </dialog>
 
-<!-- Toast -->
-<div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+  <footer class="dc-footer"></footer>
 
-<script type="module">
-  import { auth, db, fns } from './js/firebase-config.js';
-  import { initAuthGuard, logout, isPro, getUserData } from './js/auth.js';
-  import {
-    collection, query, where, orderBy, limit,
-    startAfter, getDocs, doc, getDoc, getCountFromServer
-  } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
-  import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
+  <script type="module">
+    import { db, fns } from '/js/firebase-config.js';
+    import { initAuthGuard, isPro, getUserData } from '/js/auth.js';
+    import { showToast, formatAnalysisHTML, escapeHTML, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=8';
+    import { mountDreamModalProTools } from '/js/pro-suite.js?v=8';
+    import {
+      collection, query, where, orderBy, limit,
+      startAfter, getDocs, getCountFromServer
+    } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
+    import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
 
-  const PAGE_SIZE = 10;
-  let lastVisible = null;
-  let pageStack = [];
-  let currentPage = 1;
-  let totalDreams = 0;
-  let currentUser = null;
-  let currentUserProfile = null;
-  let currentDream = null;
+    const PAGE_SIZE = 9;
+    let lastVisible = null;
+    let pageStack = [];
+    let currentPage = 1;
+    let totalDreams = 0;
+    let currentUser = null;
+    let currentUserProfile = null;
+    let currentDream = null;
+    const loadedDreamsById = new Map();
 
-  function showToast(msg, type = 'default') {
-    const c = document.getElementById('toast-container');
-    const t = document.createElement('div');
-    t.className = `pointer-events-auto px-6 py-3 rounded-full font-label text-sm font-medium shadow-xl backdrop-blur-sm transition-all duration-300 max-w-sm text-center ${
-      type === 'error' ? 'bg-red-500/90 text-white' : 'bg-violet-700/90 text-white border border-violet-500/30'
-    }`;
-    t.innerHTML = msg;
-    c.appendChild(t);
-    setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, 4000);
-  }
-
-  initAuthGuard(async (user) => {
-    if (!user) return;
-    currentUser = user;
-    const name = user.displayName || user.email.split('@')[0];
-    document.getElementById('greetingName').textContent = name;
-    await loadUserStats(user.uid);
-    await loadMonthlyTrends(user.uid);
-    await loadDreams(user.uid);
-  });
-
-  async function loadUserStats(uid) {
-    const userData = await getUserData(uid);
-    if (!userData) return;
-    currentUserProfile = userData;
-    const countSnap = await getCountFromServer(query(collection(db, 'dreams'), where('userId', '==', uid)));
-    totalDreams = countSnap.data().count;
-    document.getElementById('statTotal').textContent = totalDreams;
-    const now = new Date();
-    const monthStart = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-01`;
-    const monthSnap = await getCountFromServer(query(collection(db,'dreams'), where('userId','==',uid), where('dreamDate','>=',monthStart)));
-    document.getElementById('statMonth').textContent = monthSnap.data().count;
-    if (isPro(userData)) {
-      document.getElementById('statPlan').textContent = userData.subscriptionStatus === 'pro_yearly' ? 'Pro (Yearly)' : 'Pro (Monthly)';
-      document.getElementById('planIcon').textContent = 'star';
-    } else {
-      document.getElementById('statPlan').textContent = 'Free';
-      const used = userData.monthlyUsage || 0;
-      document.getElementById('usageBanner').classList.remove('hidden');
-      document.getElementById('usageText').textContent = `Free Plan: ${used}/3 this month`;
-      document.getElementById('usageBar').style.width = Math.min(100, (used/3)*100) + '%';
-      if (used >= 3) {
-        document.getElementById('upgradeBtn').classList.remove('hidden');
-        document.getElementById('upgradeCta').classList.remove('hidden');
+    const modal = document.getElementById('analysisModal');
+    const modalProCtrl = mountDreamModalProTools({
+      beforeFollowUpSectionEl: document.getElementById('modalFollowUpSection'),
+      fns,
+      httpsCallable,
+      showToast,
+      escapeHTML,
+      isHe: false,
+      getIsPro: () => Boolean(currentUserProfile && isPro(currentUserProfile)),
+      getCurrentDream: () => currentDream,
+      onDreamPatched: (dreamId, patch) => {
+        const prev = loadedDreamsById.get(dreamId);
+        if (prev) Object.assign(prev, patch);
       }
-    }
-  }
+    });
+    enhanceDialogLightDismiss(modal);
+    modal.addEventListener('close', () => {
+      const vp = document.getElementById('modalVideoPlayer');
+      if (vp) vp.pause();
+    });
 
-  async function loadDreams(uid, cursor = null) {
-    document.getElementById('dreamsLoading').classList.remove('hidden');
-    document.getElementById('dreamsList').innerHTML = '';
-    document.getElementById('dreamsEmpty').classList.add('hidden');
-    let q = query(collection(db,'dreams'), where('userId','==',uid), orderBy('timestamp','desc'), limit(PAGE_SIZE));
-    if (cursor) q = query(collection(db,'dreams'), where('userId','==',uid), orderBy('timestamp','desc'), startAfter(cursor), limit(PAGE_SIZE));
-    const snap = await getDocs(q);
-    document.getElementById('dreamsLoading').classList.add('hidden');
-    if (snap.empty && currentPage === 1) { document.getElementById('dreamsEmpty').classList.remove('hidden'); return; }
-    lastVisible = snap.docs[snap.docs.length-1] || null;
-    renderDreams(snap.docs);
-    const totalPages = Math.ceil(totalDreams / PAGE_SIZE);
-    if (totalPages > 1) {
-      document.getElementById('paginationRow').classList.remove('hidden');
-      document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages}`;
-      document.getElementById('prevBtn').disabled = currentPage <= 1;
-      document.getElementById('nextBtn').disabled = currentPage >= totalPages;
-    }
-  }
-
-  async function loadMonthlyTrends(uid) {
-    const now = new Date();
-    const sixMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 5, 1);
-    const qStr = `${sixMonthsAgo.getFullYear()}-${String(sixMonthsAgo.getMonth()+1).padStart(2,'0')}-01`;
-    
-    // We fetch dreams from the last 6 months
-    const q = query(collection(db, 'dreams'), where('userId', '==', uid), where('dreamDate', '>=', qStr));
-    const snap = await getDocs(q);
-    
-    const counts = {};
-    for (let i = 0; i < 6; i++) {
-      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-      const key = d.toLocaleString('default', { month: 'short', year: '2-digit' });
-      counts[key] = 0;
-    }
-    
-    snap.forEach(doc => {
-      const data = doc.data();
-      const dateStr = data.dreamDate;
-      if (dateStr) {
-        const d = new Date(dateStr);
-        const key = d.toLocaleString('default', { month: 'short', year: '2-digit' });
-        if (counts[key] !== undefined) counts[key]++;
-      } else if (data.timestamp) {
-        const d = data.timestamp.toDate();
-        const key = d.toLocaleString('default', { month: 'short', year: '2-digit' });
-        if (counts[key] !== undefined) counts[key]++;
+    document.getElementById('followUpInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.isComposing) {
+        e.preventDefault();
+        window.askFollowUp();
       }
     });
 
-    const labels = Object.keys(counts).reverse();
-    const data = Object.values(counts).reverse();
-    
-    const ctx = document.getElementById('monthlyTrendsChart');
-    if (window.trendsChart) window.trendsChart.destroy();
-    
-    window.trendsChart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: labels,
-        datasets: [{
-          label: 'Dreams Recorded',
-          data: data,
-          borderColor: '#A78BFA',
-          backgroundColor: 'rgba(167, 139, 250, 0.2)',
-          tension: 0.4,
-          fill: true,
-          pointBackgroundColor: '#F9A825',
-          pointBorderColor: '#0F0D1F',
-          pointBorderWidth: 2,
-          pointRadius: 4
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          y: {
-            beginAtZero: true,
-            ticks: { color: 'rgba(255, 255, 255, 0.5)', stepSize: 1 },
-            grid: { color: 'rgba(255, 255, 255, 0.05)' },
-            border: { display: false }
-          },
-          x: {
-            ticks: { color: 'rgba(255, 255, 255, 0.5)' },
-            grid: { display: false },
-            border: { display: false }
-          }
-        },
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: 'rgba(15, 13, 31, 0.9)',
-            titleColor: '#A78BFA',
-            bodyColor: '#fff',
-            borderColor: 'rgba(167, 139, 250, 0.3)',
-            borderWidth: 1,
-            padding: 10,
-            displayColors: false
-          }
+    initAuthGuard(async (user) => {
+      if (!user) return;
+      currentUser = user;
+      const name = user.displayName || (user.email ? user.email.split('@')[0] : '');
+      const greetingEl = document.getElementById('greetingName');
+      const greetingWrap = document.getElementById('greetingWrap');
+      if (greetingEl && name) {
+        greetingEl.textContent = name;
+        greetingWrap?.classList.remove('hidden');
+      }
+      await loadUserStats(user.uid);
+      await loadMonthlyTrends(user.uid);
+      await loadDreams(user.uid);
+    });
+
+    async function loadUserStats(uid) {
+      const userData = await getUserData(uid);
+      if (!userData) return;
+      currentUserProfile = userData;
+      const countSnap = await getCountFromServer(query(collection(db, 'dreams'), where('userId', '==', uid)));
+      totalDreams = countSnap.data().count;
+      document.getElementById('statTotal').textContent = totalDreams;
+
+      const now = new Date();
+      const monthStart = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
+      const monthSnap = await getCountFromServer(
+        query(collection(db, 'dreams'), where('userId', '==', uid), where('dreamDate', '>=', monthStart))
+      );
+      document.getElementById('statMonth').textContent = monthSnap.data().count;
+
+      if (isPro(userData)) {
+        document.getElementById('statPlan').textContent =
+          userData.subscriptionStatus === 'pro_yearly' ? 'Pro Yearly' : 'Pro Monthly';
+        document.getElementById('proUnlimitedLabel').classList.remove('hidden');
+      } else {
+        document.getElementById('statPlan').textContent = 'Free';
+        const used = userData.monthlyUsage || 0;
+        document.getElementById('usageBanner').classList.remove('hidden');
+        document.getElementById('usageText').textContent = `${used} of 3 readings used this month`;
+        document.getElementById('usageBar').style.width = Math.min(100, (used / 3) * 100) + '%';
+        if (used >= 3) {
+          document.getElementById('upgradeBtn').classList.remove('hidden');
+          document.getElementById('upgradeCta').classList.remove('hidden');
         }
       }
-    });
-  }
+    }
 
-  function renderDreams(docs) {
-    const list = document.getElementById('dreamsList');
-    list.innerHTML = '';
-    docs.forEach(docSnap => {
-      const d = docSnap.data();
-      d.id = docSnap.id;
-      const dateStr = d.dreamDate || (d.timestamp?.toDate().toLocaleDateString()) || '—';
-      const preview = (d.description || '').substring(0, 140) + ((d.description?.length||0) > 140 ? '…' : '');
-      const el = document.createElement('div');
-      el.className = 'glass-card rounded-2xl hover:bg-white/5 transition-all group cursor-pointer overflow-hidden';
-      const imgHtml = d.imageUrl
-        ? `<div class="w-full h-40 overflow-hidden flex-shrink-0">
-             <img src="${d.imageUrl}" alt="Dream illustration" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
-           </div>`
-        : `<div class="w-full h-40 flex-shrink-0 flex items-center justify-center" style="background:linear-gradient(135deg,rgba(76,29,149,0.3) 0%,rgba(124,58,237,0.15) 50%,rgba(249,168,37,0.08) 100%);">
-             <span class="material-symbols-outlined text-4xl text-violet-400/30" style="font-variation-settings:'FILL' 1;">bedtime</span>
-           </div>`;
-      const videoBadge = d.videoUrl
-        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-violet-700/40 border border-violet-500/30 text-violet-300 font-label text-[10px] uppercase tracking-wider">
-             <span class="material-symbols-outlined text-[11px]" style="font-variation-settings:'FILL' 1;">movie</span>Video
-           </span>`
-        : d.videoStatus === 'generating'
-          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-violet-900/30 border border-violet-500/20 text-violet-400/60 font-label text-[10px] uppercase tracking-wider">
-               <span class="w-2 h-2 rounded-full border border-violet-400/40 border-t-violet-400 animate-spin"></span>Video…
+    async function loadDreams(uid, cursor = null) {
+      document.getElementById('dreamsLoading').classList.remove('hidden');
+      document.getElementById('dreamsList').innerHTML = '';
+      document.getElementById('dreamsEmpty').classList.add('hidden');
+
+      let q = query(collection(db, 'dreams'), where('userId', '==', uid), orderBy('timestamp', 'desc'), limit(PAGE_SIZE));
+      if (cursor) {
+        q = query(collection(db, 'dreams'), where('userId', '==', uid), orderBy('timestamp', 'desc'), startAfter(cursor), limit(PAGE_SIZE));
+      }
+      const snap = await getDocs(q);
+      document.getElementById('dreamsLoading').classList.add('hidden');
+
+      if (snap.empty && currentPage === 1) {
+        document.getElementById('dreamsEmpty').classList.remove('hidden');
+        return;
+      }
+      lastVisible = snap.docs[snap.docs.length - 1] || null;
+      renderDreams(snap.docs);
+
+      const totalPages = Math.ceil(totalDreams / PAGE_SIZE);
+      if (totalPages > 1) {
+        document.getElementById('paginationRow').classList.remove('hidden');
+        document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages}`;
+        document.getElementById('prevBtn').disabled = currentPage <= 1;
+        document.getElementById('nextBtn').disabled = currentPage >= totalPages;
+      }
+    }
+
+    async function loadMonthlyTrends(uid) {
+      const now = new Date();
+      const sixMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 5, 1);
+      const qStr = `${sixMonthsAgo.getFullYear()}-${String(sixMonthsAgo.getMonth() + 1).padStart(2, '0')}-01`;
+      const q = query(collection(db, 'dreams'), where('userId', '==', uid), where('dreamDate', '>=', qStr));
+      const snap = await getDocs(q);
+
+      const counts = {};
+      for (let i = 0; i < 6; i++) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const key = d.toLocaleString('en-US', { month: 'short', year: '2-digit' });
+        counts[key] = 0;
+      }
+
+      snap.forEach((docSnap) => {
+        const data = docSnap.data();
+        const d = data.dreamDate ? new Date(data.dreamDate) : data.timestamp?.toDate?.();
+        if (d && !isNaN(d)) {
+          const key = d.toLocaleString('en-US', { month: 'short', year: '2-digit' });
+          if (counts[key] !== undefined) counts[key]++;
+        }
+      });
+
+      const labels = Object.keys(counts).reverse();
+      const data = Object.values(counts).reverse();
+      const canvas = document.getElementById('monthlyTrendsChart');
+      const ctx2d = canvas.getContext('2d');
+      const grad = ctx2d.createLinearGradient(0, 0, 0, 230);
+      grad.addColorStop(0, 'rgba(46, 70, 110, 0.18)');
+      grad.addColorStop(1, 'rgba(46, 70, 110, 0.0)');
+
+      if (window.trendsChart) window.trendsChart.destroy();
+
+      window.trendsChart = new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Dreams Recorded',
+            data,
+            borderColor: '#2E466E',
+            borderWidth: 2.2,
+            backgroundColor: grad,
+            tension: 0.42,
+            fill: true,
+            pointBackgroundColor: '#FFFFFF',
+            pointBorderColor: '#2E466E',
+            pointBorderWidth: 2,
+            pointRadius: 3.5,
+            pointHoverRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { color: '#6C768C', stepSize: 1, font: { family: 'Plus Jakarta Sans, sans-serif', size: 11 } },
+              grid: { color: 'rgba(17, 20, 32, 0.06)' },
+              border: { display: false }
+            },
+            x: {
+              ticks: { color: '#6C768C', font: { family: 'Plus Jakarta Sans, sans-serif', size: 11 } },
+              grid: { display: false },
+              border: { display: false }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#111420',
+              titleColor: '#9DC0DF',
+              bodyColor: '#FFFFFF',
+              borderColor: 'rgba(255, 255, 255, 0.12)',
+              borderWidth: 1,
+              padding: 10,
+              displayColors: false
+            }
+          }
+        }
+      });
+    }
+
+    function renderDreams(docs) {
+      const list = document.getElementById('dreamsList');
+      list.innerHTML = '';
+      docs.forEach((docSnap) => {
+        const d = { ...docSnap.data(), id: docSnap.id };
+        loadedDreamsById.set(d.id, d);
+        const dateStr = d.dreamDate || d.timestamp?.toDate?.().toLocaleDateString('en-US') || '';
+        const rawDesc = d.description || '';
+        const preview = rawDesc.substring(0, 145) + (rawDesc.length > 145 ? '…' : '');
+
+        const card = document.createElement('article');
+        card.className = 'dc-card dc-card-interactive rounded-2xl overflow-hidden flex flex-col';
+
+        const imgHtml = d.imageUrl
+          ? `<div class="w-full h-44 overflow-hidden bg-[#EBEEF5]" data-img-slot="${escapeHTML(d.id)}">
+               <img src="${escapeHTML(d.imageUrl)}" alt="Dream illustration from ${escapeHTML(dateStr)}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+             </div>`
+          : `<div class="w-full h-44 flex flex-col items-center justify-center gap-2 bg-[#F2F5FA] border-b border-[#111420]/6" data-img-slot="${escapeHTML(d.id)}">
+               <img src="/img/logo-crescent.png" alt="" width="34" height="34" class="w-8 h-8 object-contain opacity-70 animate-pulse"/>
+               <span class="text-[11px] font-medium text-[#6C768C]" data-img-status="${escapeHTML(d.id)}">Painting dream art…</span>
+             </div>`;
+
+        const videoBadge = d.videoUrl
+          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#2B5C6B]/10 border border-[#2B5C6B]/25 text-[#2B5C6B] text-[10px] font-semibold uppercase tracking-wider">Video</span>`
+          : d.videoStatus === 'generating'
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#2E466E]/10 border border-[#2E466E]/25 text-[#2E466E] text-[10px] font-semibold uppercase tracking-wider">
+               <span class="w-2 h-2 rounded-full border border-[#2E466E]/35 border-t-[#2E466E] animate-spin"></span>Reel…
              </span>`
           : '';
-      el.innerHTML = `
-        ${imgHtml}
-        <div class="p-5">
-          <div class="flex justify-between items-center gap-2 mb-2">
-            <div class="flex items-center gap-2">
-              <span class="font-label text-xs text-violet-300/50 uppercase tracking-wider">${dateStr}</span>
-              ${videoBadge}
+
+        card.innerHTML = `
+          <button type="button" class="w-full flex-1 flex flex-col text-start group cursor-pointer bg-transparent border-0 p-0 text-inherit">
+            ${imgHtml}
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3 w-full">
+              <div class="space-y-2">
+                <div class="flex justify-between items-center gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono-meta text-[#6C768C]">${escapeHTML(dateStr)}</span>
+                    ${videoBadge}
+                  </div>
+                  <span class="text-xs text-[#6C768C] group-hover:text-[#2E466E] transition-colors" aria-hidden="true">→</span>
+                </div>
+                <p dir="auto" class="text-[#111420] leading-relaxed text-sm line-clamp-3 m-0">${escapeHTML(preview)}</p>
+              </div>
+              <span class="text-xs font-semibold text-[#2E466E] group-hover:underline">Read full reflection</span>
             </div>
-            <span class="material-symbols-outlined text-violet-500 group-hover:translate-x-1 transition-transform text-base">chevron_right</span>
-          </div>
-          <p dir="auto" class="font-body text-slate-300 leading-relaxed text-start text-sm line-clamp-2">${preview}</p>
-        </div>
-      `;
-      el.addEventListener('click', () => openModal(d, dateStr));
-      list.appendChild(el);
-    });
-  }
-
-  
-  
-  window.copyElementText = function(id) {
-    const el = document.getElementById(id);
-    if(el) {
-      navigator.clipboard.writeText(el.textContent);
-      showToast('Copied!', 'success');
-    }
-  };
-  
-  window.copyRawText = function(text, event) {
-    if(event) event.stopPropagation();
-    navigator.clipboard.writeText(text);
-    showToast('Copied!', 'success');
-  };
-
-  window.askFollowUp = async function() {
-    const input = document.getElementById('followUpInput');
-    const btn = document.getElementById('followUpBtn');
-    const val = input.value.trim();
-    if (!val) return;
-
-    btn.disabled = true;
-    input.disabled = true;
-    btn.textContent = '...';
-
-    const container = document.getElementById('modalFollowUps');
-    
-    const qDiv = document.createElement('div');
-    qDiv.className = 'group relative self-end bg-amber-500/20 text-amber-100 rounded-xl rounded-tr-none px-4 py-2 text-sm font-body border border-amber-500/30 max-w-[85%] text-start';
-    qDiv.setAttribute('dir', 'auto');
-    if (document.documentElement.lang === 'he') {
-      qDiv.classList.replace('rounded-tr-none', 'rounded-tl-none');
-    }
-    const qSpan = document.createElement('span'); qSpan.textContent = val; qDiv.appendChild(qSpan);
-    const qBtn = document.createElement('button'); qBtn.className = 'absolute top-1 right-1 rtl:left-1 rtl:right-auto opacity-0 group-hover:opacity-100 p-1 bg-black/40 rounded hover:bg-black/60 text-white flex transition-all'; qBtn.innerHTML = '<span class="material-symbols-outlined text-[12px]">content_copy</span>'; qBtn.onclick = (e) => copyRawText(val, e); qDiv.appendChild(qBtn);
-    container.appendChild(qDiv);
-    container.scrollTop = container.scrollHeight;
-    
-    const loadDiv = document.createElement('div');
-    loadDiv.className = 'self-start bg-violet-900/20 text-slate-300 rounded-xl rounded-tl-none px-4 py-2 text-sm font-body border border-violet-500/30 w-12 h-8 flex items-center justify-center animate-pulse';
-    if (document.documentElement.lang === 'he') loadDiv.classList.replace('rounded-tl-none', 'rounded-tr-none');
-    loadDiv.innerHTML = '<span class="material-symbols-outlined text-sm">more_horiz</span>';
-    container.appendChild(loadDiv);
-    container.scrollTop = container.scrollHeight;
-
-    try {
-      const ask = httpsCallable(fns, 'askFollowUpQuestion');
-      const res = await ask({ dreamId: currentDream.id, question: val });
-      
-      loadDiv.remove();
-      const aDiv = document.createElement('div');
-      aDiv.className = 'group relative self-start bg-violet-900/40 text-slate-200 rounded-xl rounded-tl-none px-4 py-2 text-sm font-body border border-violet-500/30 max-w-[90%] whitespace-pre-wrap text-start';
-      aDiv.setAttribute('dir', 'auto');
-      if (document.documentElement.lang === 'he') {
-        aDiv.classList.replace('rounded-tl-none', 'rounded-tr-none');
-      }
-      const aSpan = document.createElement('span'); aSpan.textContent = res.data.answer; aDiv.appendChild(aSpan);
-      const aBtn = document.createElement('button'); aBtn.className = 'absolute top-1 right-1 rtl:left-1 rtl:right-auto opacity-0 group-hover:opacity-100 p-1 bg-black/40 rounded hover:bg-black/60 text-white flex transition-all'; aBtn.innerHTML = '<span class="material-symbols-outlined text-[12px]">content_copy</span>'; aBtn.onclick = (e) => copyRawText(res.data.answer, e); aDiv.appendChild(aBtn);
-      container.appendChild(aDiv);
-      container.scrollTop = container.scrollHeight;
-      
-      input.value = '';
-      
-      if (!currentDream.followUps) currentDream.followUps = [];
-      currentDream.followUps.push(res.data.followUp);
-      
-    } catch(err) {
-      loadDiv.remove();
-      if (err.message && err.message.includes('upgrade_required')) {
-        const errorDiv = document.createElement('div');
-        errorDiv.className = 'self-start bg-amber-500/10 text-amber-200 rounded-xl rounded-tl-none px-4 py-3 text-sm font-body border border-amber-500/30 max-w-[90%] text-start mt-2';
-        if (document.documentElement.lang === 'he') {
-          errorDiv.classList.replace('rounded-tl-none', 'rounded-tr-none');
+          </button>
+        `;
+        card.querySelector('button').addEventListener('click', () => window.openModal(d, dateStr));
+        list.appendChild(card);
+        if (!d.imageUrl) {
+          backfillDreamIllustration(d.id, dateStr);
         }
-        errorDiv.setAttribute('dir', 'auto');
-        errorDiv.innerHTML = '<span class="material-symbols-outlined text-amber-400 text-sm align-middle rtl:ml-1 ltr:mr-1">workspace_premium</span> ' + 
-          'You have reached the limit of 2 follow-up questions on the Free plan. <a href="/pricing.html" class="underline font-bold text-amber-400 hover:text-amber-300">Upgrade to Pro</a> to ask unlimited questions.';
-        container.appendChild(errorDiv);
-        container.scrollTop = container.scrollHeight;
-        input.value = val; // restore their input gracefully
-      } else {
-        showToast(err.message || 'Failed to get an answer.', 'error');
-      }
-    } finally {
-      btn.disabled = false;
-      input.disabled = false;
-      btn.textContent = document.documentElement.lang === 'he' ? 'שלח' : 'Send';
-      input.focus();
-    }
-  };
-
-  window.openModal = function(d, dateStr) {
-    currentDream = { ...d, dateStr };
-    document.getElementById('modalTitle').textContent = `Dream — ${dateStr}`;
-    document.getElementById('modalDate').textContent = `Recorded by ${d.name || 'you'} on ${dateStr}`;
-    document.getElementById('modalDescription').textContent = d.description || '';
-    document.getElementById('modalAnalysis').textContent = d.analysis || 'No analysis available.';
-
-    // Video section (Pro feature)
-    const videoSection = document.getElementById('modalVideoSection');
-    const videoGenerating = document.getElementById('modalVideoGenerating');
-    const videoReady = document.getElementById('modalVideoReady');
-    const videoPlayer = document.getElementById('modalVideoPlayer');
-    const videoDownload = document.getElementById('modalVideoDownloadLink');
-    videoGenerating.classList.add('hidden');
-    videoReady.classList.add('hidden');
-    if (currentUserProfile && isPro(currentUserProfile)) {
-      videoSection.classList.remove('hidden');
-      if (d.videoUrl) {
-        videoPlayer.src = d.videoUrl;
-        videoDownload.href = d.videoUrl;
-        videoReady.classList.remove('hidden');
-      } else if (d.videoStatus === 'generating') {
-        videoGenerating.classList.remove('hidden');
-      }
-    } else {
-      videoSection.classList.add('hidden');
+      });
     }
 
-    const modal = document.getElementById('analysisModal');
-    
-    const container = document.getElementById('modalFollowUps');
-    if (container) {
-      container.innerHTML = '';
-      if (d.followUps && d.followUps.length > 0) {
-        d.followUps.forEach(f => {
-          const qDiv = document.createElement('div');
-          qDiv.className = 'group relative self-end bg-amber-500/20 text-amber-100 rounded-xl rounded-tr-none px-4 py-2 text-sm font-body border border-amber-500/30 max-w-[85%] mt-2 text-start';
-          qDiv.setAttribute('dir', 'auto');
-          if (document.documentElement.lang === 'he') {
-            qDiv.classList.replace('rounded-tr-none', 'rounded-tl-none');
+    const pendingBackfills = new Set();
+    async function backfillDreamIllustration(dreamId, dateStr) {
+      if (!dreamId || pendingBackfills.has(dreamId)) return;
+      pendingBackfills.add(dreamId);
+      try {
+        const ensureImg = httpsCallable(fns, 'ensureDreamImage');
+        const res = await ensureImg({ dreamId });
+        const url = res.data?.imageUrl;
+        if (url) {
+          const cached = loadedDreamsById.get(dreamId);
+          if (cached) cached.imageUrl = url;
+          const slot = document.querySelector(`[data-img-slot="${CSS.escape(dreamId)}"]`);
+          if (slot) {
+            slot.className = 'w-full h-44 overflow-hidden bg-[#EBEEF5]';
+            slot.innerHTML = `<img src="${escapeHTML(url)}" alt="Dream illustration from ${escapeHTML(dateStr)}" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>`;
           }
-          const qSpan = document.createElement('span'); qSpan.textContent = f.question; qDiv.appendChild(qSpan);
-          const qBtn = document.createElement('button'); qBtn.className = 'absolute top-1 right-1 rtl:left-1 rtl:right-auto opacity-0 group-hover:opacity-100 p-1 bg-black/40 rounded hover:bg-black/60 text-white flex transition-all'; qBtn.innerHTML = '<span class="material-symbols-outlined text-[12px]">content_copy</span>'; qBtn.onclick = (e) => copyRawText(f.question, e); qDiv.appendChild(qBtn);
-          container.appendChild(qDiv);
-          
-          const aDiv = document.createElement('div');
-          aDiv.className = 'group relative self-start bg-violet-900/40 text-slate-200 rounded-xl rounded-tl-none px-4 py-2 text-sm font-body border border-violet-500/30 max-w-[90%] whitespace-pre-wrap mt-2 text-start';
-          aDiv.setAttribute('dir', 'auto');
-          if (document.documentElement.lang === 'he') {
-            aDiv.classList.replace('rounded-tl-none', 'rounded-tr-none');
+          if (currentDream && currentDream.id === dreamId) {
+            currentDream.imageUrl = url;
+            const mw = document.getElementById('modalImageWrap');
+            const mi = document.getElementById('modalImageEl');
+            if (mw && mi) {
+              mi.src = url;
+              mw.classList.remove('hidden');
+            }
           }
-          const aSpan = document.createElement('span'); aSpan.textContent = f.answer; aDiv.appendChild(aSpan);
-          const aBtn = document.createElement('button'); aBtn.className = 'absolute top-1 right-1 rtl:left-1 rtl:right-auto opacity-0 group-hover:opacity-100 p-1 bg-black/40 rounded hover:bg-black/60 text-white flex transition-all'; aBtn.innerHTML = '<span class="material-symbols-outlined text-[12px]">content_copy</span>'; aBtn.onclick = (e) => copyRawText(f.answer, e); aDiv.appendChild(aBtn);
-          container.appendChild(aDiv);
-        });
-        container.scrollTop = container.scrollHeight;
+        }
+      } catch (_) {
+        const st = document.querySelector(`[data-img-status="${CSS.escape(dreamId)}"]`);
+        if (st) st.remove();
+      } finally {
+        pendingBackfills.delete(dreamId);
       }
     }
 
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-  };
+    function appendFollowUpPair(container, question, answer) {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'group relative self-end bg-[#111420] text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm max-w-[85%] text-start';
+      qDiv.setAttribute('dir', 'auto');
+      qDiv.textContent = question;
+      container.appendChild(qDiv);
 
-  window.downloadDreamDoc = function() {
-    if (!currentUser || !currentDream) return;
-    if (!currentUserProfile || !isPro(currentUserProfile)) {
-      return showToast('Downloading dreams is a Pro feature. <a href="/pricing.html" class="underline ml-1">Upgrade</a>', 'warning');
+      if (answer !== null) {
+        const aDiv = document.createElement('div');
+        aDiv.className = 'group relative self-start bg-[#F6F8FB] text-[#111420] rounded-2xl rounded-tl-sm px-4 py-3 text-sm border border-[#111420]/10 max-w-[92%] text-start';
+        aDiv.setAttribute('dir', 'auto');
+        aDiv.innerHTML = formatAnalysisHTML(answer);
+        container.appendChild(aDiv);
+      }
     }
-    const content = `Dream Date: ${currentDream.dateStr}\n\nDescription:\n${currentDream.description}\n\nAnalysis:\n${currentDream.analysis}`;
-    
-    if (currentDream.followUps && currentDream.followUps.length > 0) {
-      content += '\n\nFollow-Up Questions:\n' + currentDream.followUps.map(f => `Q: ${f.question}\nA: ${f.answer}`).join('\n\n');
-    }
 
-    const blob = new Blob([content], { type: 'application/msword' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `Dream_${currentDream.dateStr.replace(/\\s+/g,'_')}.doc`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  window.emailDreamSummary = async function(event) {
-    if (!currentUser || !currentDream) return;
-    if (!currentUserProfile || !isPro(currentUserProfile)) {
-      return showToast('Emailing summaries is a Pro feature. <a href="/pricing.html" class="underline ml-1">Upgrade</a>', 'warning');
-    }
-    const btn = event.currentTarget;
-    const oldText = btn.innerHTML;
-    btn.disabled = true;
-    btn.innerHTML = '<span class="material-symbols-outlined text-base animate-spin">autorenew</span> Sending...';
-    try {
-      const emailFn = httpsCallable(fns, 'emailDreamSummary');
-      await emailFn({ description: currentDream.description, analysis: currentDream.analysis, date: currentDream.dateStr });
-      showToast('Email sent successfully! 📧');
-    } catch(err) {
-      showToast(err.message || 'Failed to send email.', 'error');
-    } finally {
-      btn.innerHTML = oldText;
-      btn.disabled = false;
-    }
-  };
-
-  window.closeModal = function() {
-    const modal = document.getElementById('analysisModal');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-    // Pause video if playing
-    const vp = document.getElementById('modalVideoPlayer');
-    if (vp) vp.pause();
-  };
-
-  window.shareVideo = async function() {
-    if (!currentDream?.videoUrl) return;
-    const shareData = {
-      title: 'My Dream — DreamCoach',
-      text: 'Check out this AI-illustrated video of my dream! 🌙',
-      url: currentDream.videoUrl,
+    window.copyElementText = function () {
+      const raw = currentDream?.analysis || document.getElementById('modalAnalysis')?.innerText || '';
+      if (raw) {
+        navigator.clipboard.writeText(raw);
+        showToast('Reflection copied to clipboard.', 'success');
+      }
     };
-    try {
-      if (navigator.canShare && navigator.canShare(shareData)) {
-        await navigator.share(shareData);
+
+    window.askFollowUp = async function () {
+      const input = document.getElementById('followUpInput');
+      const btn = document.getElementById('followUpBtn');
+      const val = input.value.trim();
+      if (!val || !currentDream) return;
+
+      btn.disabled = true;
+      input.disabled = true;
+      btn.textContent = 'Thinking…';
+
+      const container = document.getElementById('modalFollowUps');
+      appendFollowUpPair(container, val, null);
+
+      const loadDiv = document.createElement('div');
+      loadDiv.className = 'self-start bg-[#F6F8FB] text-[#465066] rounded-2xl px-4 py-2 text-sm border border-[#111420]/10 flex items-center gap-2 animate-pulse';
+      loadDiv.innerHTML = '<span>Reflecting…</span>';
+      container.appendChild(loadDiv);
+      container.scrollTop = container.scrollHeight;
+
+      try {
+        const ask = httpsCallable(fns, 'askFollowUpQuestion');
+        const res = await ask({ dreamId: currentDream.id, question: val });
+        loadDiv.remove();
+
+        const aDiv = document.createElement('div');
+        aDiv.className = 'self-start bg-[#F6F8FB] text-[#111420] rounded-2xl rounded-tl-sm px-4 py-3 text-sm border border-[#111420]/10 max-w-[92%] text-start';
+        aDiv.setAttribute('dir', 'auto');
+        aDiv.innerHTML = formatAnalysisHTML(res.data.answer);
+        container.appendChild(aDiv);
+        container.scrollTop = container.scrollHeight;
+
+        input.value = '';
+        if (!currentDream.followUps) currentDream.followUps = [];
+        currentDream.followUps.push(res.data.followUp);
+      } catch (err) {
+        loadDiv.remove();
+        if (err.message && err.message.includes('upgrade_required')) {
+          const errorDiv = document.createElement('div');
+          errorDiv.className = 'self-start bg-[#F6F8FB] text-[#111420] rounded-2xl px-4 py-3 text-sm border border-[#2E466E]/25 max-w-[92%] text-start';
+          errorDiv.innerHTML =
+            'You have used both follow-up questions included on the Free tier. <a href="/pricing.html" class="underline font-bold text-[#2E466E]">Upgrade to Pro</a> for unlimited dialogue.';
+          container.appendChild(errorDiv);
+          container.scrollTop = container.scrollHeight;
+          input.value = val;
+        } else {
+          showToast(err.message || 'Could not retrieve a response. Please try again.', 'error');
+        }
+      } finally {
+        btn.disabled = false;
+        input.disabled = false;
+        btn.textContent = 'Send';
+        input.focus();
+      }
+    };
+
+    window.openModal = function (d, dateStr) {
+      const latest = loadedDreamsById.get(d.id) || d;
+      currentDream = { ...latest, dateStr };
+      modalProCtrl?.syncForDream(currentDream);
+      document.getElementById('modalTitle').textContent = `Dream · ${dateStr}`;
+      document.getElementById('modalDate').textContent = `Recorded by ${d.name || 'you'} on ${dateStr}`;
+      document.getElementById('modalDescription').textContent = currentDream.description || '';
+      document.getElementById('modalAnalysis').innerHTML = formatAnalysisHTML(currentDream.analysis || 'No reflection available.');
+      const modalImgWrap = document.getElementById('modalImageWrap');
+      const modalImgEl = document.getElementById('modalImageEl');
+      if (currentDream.imageUrl) {
+        modalImgEl.src = currentDream.imageUrl;
+        modalImgEl.alt = `Dream illustration from ${dateStr}`;
+        modalImgWrap.classList.remove('hidden');
       } else {
-        await navigator.clipboard.writeText(currentDream.videoUrl);
-        showToast('Video link copied to clipboard! 📋');
+        modalImgEl.src = '';
+        modalImgWrap.classList.add('hidden');
       }
-    } catch (err) {
-      if (err.name !== 'AbortError') {
-        await navigator.clipboard.writeText(currentDream.videoUrl).catch(() => {});
-        showToast('Video link copied to clipboard! 📋');
+
+      const videoSection = document.getElementById('modalVideoSection');
+      const videoGenerating = document.getElementById('modalVideoGenerating');
+      const videoReady = document.getElementById('modalVideoReady');
+      const videoPlayer = document.getElementById('modalVideoPlayer');
+      const videoDownload = document.getElementById('modalVideoDownloadLink');
+      videoGenerating.classList.add('hidden');
+      videoReady.classList.add('hidden');
+
+      if (currentUserProfile && isPro(currentUserProfile) && (d.videoUrl || d.videoStatus === 'generating')) {
+        videoSection.classList.remove('hidden');
+        if (d.videoUrl) {
+          videoPlayer.src = d.videoUrl;
+          videoDownload.href = d.videoUrl;
+          videoReady.classList.remove('hidden');
+        } else {
+          videoGenerating.classList.remove('hidden');
+        }
+      } else {
+        videoSection.classList.add('hidden');
       }
-    }
-  };
 
-  document.getElementById('analysisModal').addEventListener('click', (e) => {
-    if (e.target === document.getElementById('analysisModal')) closeModal();
-  });
+      const container = document.getElementById('modalFollowUps');
+      container.innerHTML = '';
+      if (Array.isArray(d.followUps)) {
+        d.followUps.forEach((f) => appendFollowUpPair(container, f.question, f.answer));
+      }
 
-  document.getElementById('nextBtn').addEventListener('click', () => {
-    pageStack.push(lastVisible);
-    currentPage++;
-    loadDreams(currentUser.uid, lastVisible);
-  });
-  document.getElementById('prevBtn').addEventListener('click', () => {
-    pageStack.pop();
-    currentPage--;
-    const cursor = pageStack.length > 0 ? pageStack[pageStack.length-1] : null;
-    loadDreams(currentUser.uid, cursor);
-  });
+      if (!modal.open) modal.showModal();
+    };
 
-  document.getElementById('logoutBtn').addEventListener('click', (e) => { e.preventDefault(); logout(); });
+    window.closeModal = function () {
+      if (modal.open) modal.close();
+    };
 
-  window.addReminder = function(freq) {
-    const timeVal = document.getElementById('reminderTime').value || '07:00';
-    const [hh, mm] = timeVal.split(':').map(Number);
-    const now = new Date();
-    // Set start date to tomorrow at chosen time
-    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, hh, mm, 0);
-    const end   = new Date(start.getTime() + 30 * 60 * 1000); // 30 min event
-    const fmt = d => d.getFullYear().toString()
-      + String(d.getMonth()+1).padStart(2,'0')
-      + String(d.getDate()).padStart(2,'0')
-      + 'T' + String(d.getHours()).padStart(2,'0')
-      + String(d.getMinutes()).padStart(2,'0') + '00';
-    const rrule = freq === 'daily'
-      ? 'RRULE:FREQ=DAILY'
-      : 'RRULE:FREQ=WEEKLY;BYDAY=' + ['SU','MO','TU','WE','TH','FR','SA'][start.getDay()];
-    const params = new URLSearchParams({
-      action: 'TEMPLATE',
-      text: '🌙 Record Your Dream – DreamCoach',
-      details: 'Open DreamCoach and journal the dreams you remember from last night.',
-      dates: `${fmt(start)}/${fmt(end)}`,
-      recur: rrule,
-      sf: 'true',
-      output: 'xml'
+    window.downloadDreamDoc = function () {
+      if (!currentUser || !currentDream) return;
+      if (!currentUserProfile || !isPro(currentUserProfile)) {
+        return showToast(
+          'Exporting dreams is a Pro feature. <a href="/pricing.html" class="underline font-bold ml-1">Upgrade</a>',
+          'warning',
+          { trustedHTML: true }
+        );
+      }
+      const followUpsHtml = Array.isArray(currentDream.followUps) && currentDream.followUps.length > 0
+        ? `<h2 style="font-size:15pt;color:#2E466E;border-bottom:1px solid #E2E7F0;padding-bottom:4pt;margin-top:18pt;">Follow-Up Dialogue</h2>` +
+          currentDream.followUps.map((f) =>
+            `<p style="margin:8pt 0 3pt;color:#111420;"><strong>Question:</strong> ${escapeHTML(f.question)}</p>` +
+            `<p style="margin:0 0 10pt;color:#465066;">${escapeHTML(f.answer)}</p>`
+          ).join('')
+        : '';
+
+      const docHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><title>DreamCoach Reflection — ${escapeHTML(currentDream.dateStr)}</title></head>
+        <body style="font-family:Calibri,Arial,sans-serif;color:#111420;line-height:1.65;max-width:680px;margin:0 auto;padding:24pt;">
+          <p style="font-size:9pt;color:#2E466E;letter-spacing:1pt;text-transform:uppercase;margin:0;">DREAMCOACH · MORNING DREAM JOURNAL</p>
+          <h1 style="font-size:20pt;color:#111420;margin:4pt 0 16pt;">Dream Reflection · ${escapeHTML(currentDream.dateStr)}</h1>
+          <div style="background:#F6F8FB;border:1px solid #E2E7F0;padding:12pt 14pt;margin-bottom:16pt;">
+            <p style="font-size:9pt;color:#6C768C;text-transform:uppercase;margin:0 0 6pt;"><strong>Dream Narrative</strong></p>
+            <p style="margin:0;white-space:pre-wrap;">${escapeHTML(currentDream.description || '')}</p>
+          </div>
+          <h2 style="font-size:15pt;color:#2E466E;border-bottom:1px solid #E2E7F0;padding-bottom:4pt;">Psychological Reflection</h2>
+          <div>${formatAnalysisHTML(currentDream.analysis || '')}</div>
+          ${followUpsHtml}
+          <p style="font-size:8.5pt;color:#6C768C;border-top:1px solid #E2E7F0;padding-top:10pt;margin-top:24pt;">Exported from DreamCoach (www.dream-analytics.com)</p>
+        </body></html>`;
+
+      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `DreamCoach_${String(currentDream.dateStr).replace(/\s+/g, '_')}.doc`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Dream exported.', 'success');
+    };
+
+    window.emailDreamSummary = async function (event) {
+      if (!currentUser || !currentDream) return;
+      if (!currentUserProfile || !isPro(currentUserProfile)) {
+        return showToast(
+          'Emailing summaries is a Pro feature. <a href="/pricing.html" class="underline font-bold ml-1">Upgrade</a>',
+          'warning',
+          { trustedHTML: true }
+        );
+      }
+      const btn = event.currentTarget;
+      const oldHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>Sending…</span>';
+      try {
+        const emailFn = httpsCallable(fns, 'emailDreamSummary');
+        await emailFn({
+          description: currentDream.description,
+          analysis: currentDream.analysis,
+          date: currentDream.dateStr
+        });
+        showToast('Summary sent to your email.', 'success');
+      } catch (err) {
+        showToast(err.message || 'Failed to send email.', 'error');
+      } finally {
+        btn.innerHTML = oldHTML;
+        btn.disabled = false;
+      }
+    };
+
+    window.shareVideo = async function () {
+      if (!currentDream?.videoUrl) return;
+      const shareData = {
+        title: 'My Dream Reel · DreamCoach',
+        text: 'Watch this cinematic dream reel on DreamCoach.',
+        url: currentDream.videoUrl
+      };
+      try {
+        if (navigator.canShare && navigator.canShare(shareData)) {
+          await navigator.share(shareData);
+        } else {
+          await navigator.clipboard.writeText(currentDream.videoUrl);
+          showToast('Video link copied to clipboard.', 'success');
+        }
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          await navigator.clipboard.writeText(currentDream.videoUrl).catch(() => {});
+          showToast('Video link copied to clipboard.', 'success');
+        }
+      }
+    };
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      pageStack.push(lastVisible);
+      currentPage++;
+      loadDreams(currentUser.uid, lastVisible);
     });
-    window.open('https://calendar.google.com/calendar/render?' + params.toString(), '_blank');
-    showToast('Opening Google Calendar to create your reminder…');
-  };
-</script>
 
-<!-- Footer -->
-<footer class="w-full py-10 border-t border-white/5 mt-4">
-  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-    <div class="text-center md:text-left">
-      <div class="text-lg font-bold text-amber-200 font-headline italic">🌙 DreamCoach Analytics</div>
-      <p class="text-xs text-violet-300/40 font-label mt-1">A product of <a href="https://www.automationbymeir.com" target="_blank" class="hover:text-amber-300 transition-colors underline underline-offset-2">Automation By Meir</a></p>
-    </div>
-    <p class="text-xs text-violet-300/40 font-label">© 2024 DreamCoach. Navigate your subconscious.</p>
-    <div class="flex flex-wrap gap-4 justify-center">
-      <a href="/about.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">About</a>
-      <a href="/support.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">Support</a>
-      <a href="/privacy.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">Privacy</a>
-      <a href="/terms.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">Terms</a>
-    </div>
-  </div>
-</footer>
-  <script src="/js/mobile-nav.js?v=2" type="module"></script>
-<script src="/js/native-overrides.js"></script>
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      pageStack.pop();
+      currentPage--;
+      const cursor = pageStack.length > 0 ? pageStack[pageStack.length - 1] : null;
+      loadDreams(currentUser.uid, cursor);
+    });
+
+    window.addReminder = function (freq) {
+      const timeVal = document.getElementById('reminderTime').value || '07:00';
+      const [hh, mm] = timeVal.split(':').map(Number);
+      const now = new Date();
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, hh, mm, 0);
+      const end = new Date(start.getTime() + 20 * 60 * 1000);
+      const fmt = (d) =>
+        d.getFullYear().toString() +
+        String(d.getMonth() + 1).padStart(2, '0') +
+        String(d.getDate()).padStart(2, '0') +
+        'T' +
+        String(d.getHours()).padStart(2, '0') +
+        String(d.getMinutes()).padStart(2, '0') +
+        '00';
+      const rrule =
+        freq === 'daily'
+          ? 'RRULE:FREQ=DAILY'
+          : 'RRULE:FREQ=WEEKLY;BYDAY=' + ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'][start.getDay()];
+      const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: 'Morning Dream Journal · DreamCoach',
+        details: 'Open DreamCoach (https://www.dream-analytics.com/) and record the dreams you remember from last night.',
+        dates: `${fmt(start)}/${fmt(end)}`,
+        recur: rrule,
+        sf: 'true',
+        output: 'xml'
+      });
+      window.open('https://calendar.google.com/calendar/render?' + params.toString(), '_blank', 'noopener');
+      showToast('Opening Google Calendar to save your reminder…', 'success');
+    };
+  </script>
 </body>
 </html>

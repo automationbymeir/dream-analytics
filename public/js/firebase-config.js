@@ -2,7 +2,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js';
 import { getAnalytics } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-analytics.js';
 import { getAuth, connectAuthEmulator } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js';
-import { getFirestore, connectFirestoreEmulator } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
+import { connectFirestoreEmulator, initializeFirestore } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
 import { getFunctions, connectFunctionsEmulator } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
 
 const firebaseConfig = {
@@ -17,16 +17,25 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db = getFirestore(app);
+const db = initializeFirestore(app, {
+  experimentalForceLongPolling: true
+});
 const fns = getFunctions(app);
 
 let analytics = null;
-if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+if (!isLocalhost) {
   try { analytics = getAnalytics(app); } catch (_) {}
 }
 
-// Connect to local emulators when developing locally
-if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+// Connect to local Firebase emulators only when explicitly opted in (?emulator=1 or localStorage.dc_emulators='1')
+// so static local dev previews never hang on unstarted emulator ports.
+const useEmulators = isLocalhost && (
+  new URLSearchParams(location.search).get('emulator') === '1' ||
+  localStorage.getItem('dc_emulators') === '1'
+);
+
+if (useEmulators) {
   try {
     connectAuthEmulator(auth, 'http://localhost:9099', { disableWarnings: true });
     connectFirestoreEmulator(db, 'localhost', 8080);

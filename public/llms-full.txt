@@ -1,0 +1,41 @@
+# DreamCoach — Complete Product, Methodology & FAQ Reference (llms-full.txt)
+
+> Authoritative generative-search (SGO / GEO) reference for DreamCoach (https://www.dream-analytics.com/ and https://www.dream-analytics.com/he/).
+
+## 1. What DreamCoach Is
+DreamCoach is a bilingual (English and Hebrew) digital dream journal and psychological reflection platform located at https://www.dream-analytics.com/. Unlike generic dream dictionaries that assign rigid one-word superstitions to symbols, DreamCoach treats dreams as personal psychological narratives. Every recorded dream is examined through three established clinical traditions:
+1. **Carl Gustav Jung (Analytical Psychology):** Explores how dream figures and landscapes personify parts of the psyche—including The Shadow, Persona, Anima/Animus, and The Self—supporting conscious individuation.
+2. **Sigmund Freud (Psychoanalytic Dream-Work):** Examines the interplay between the manifest dream plot and latent emotional wishes or tensions shaped by condensation, displacement, and symbolization.
+3. **Gestalt Dream Inquiry:** Invites the dreamer to step into key elements of the dream (e.g., an open threshold, a glass wall, a quiet sea) and answer a grounded question relevant to their current waking week.
+
+## 2. Frequently Asked Questions (English & Hebrew)
+
+### How do I record and reflect on a dream?
+Open https://www.dream-analytics.com/ (or https://www.dream-analytics.com/he/ in Hebrew) right upon waking. Write at least 20 characters—or tap Voice Dictation to speak naturally—and submit. DreamCoach generates a structured three-lens psychological reflection alongside a custom visual dream illustration and saves both to your private journal.
+
+### What is included in the Free plan vs. DreamCoach Pro?
+- **Free Plan ($0/month):** 3 complete dream reflections every calendar month, bespoke dream illustrations, up to 2 follow-up dialogue questions per dream, Google Calendar morning recall reminders, and full archive access.
+- **Pro Plan ($20.00/month or $192.00/year — $16/month):** Unlimited monthly dream reflections, unlimited follow-up dialogue, Multi-Dream Pattern Map across up to 50 dreams, `.docx` manuscript import and formatted `.doc` export, email summaries, downloadable PDF receipts, and 9:16 cinematic dream videos.
+
+### Are recorded dreams private?
+Yes. Dream entries are stored in an authenticated, user-scoped cloud database protected by strict per-user access rules. Dreams are never published publicly or shared with other users. Users can export their journal or delete their account and entries at any time from Settings.
+
+### איך מתעדים ומפרשים חלום בעברית?
+נכנסים ל-https://www.dream-analytics.com/he/ מיד בבוקר, מקליטים בקול או כותבים כמה משפטים על מה שהופיע בחלום והתחושה שנשארה ביקיצה, ומקבלים דף עיון פסיכולוגי בעברית טבעית המשלב את הגישות של יונג, פרויד וגשטאלט יחד עם איור אישי.
+
+### האם DreamCoach מחליף טיפול פסיכולוגי?
+לא. DreamCoach הוא כלי להתבוננות עצמית, כתיבת יומן בוקר והעמקת המודעות האישית בהשראת ספרות הפסיכולוגיה הקלינית, ואינו מהווה אבחון רפואי או תחליף לטיפול פסיכולוגי מקצועי.
+
+## 3. Canonical URLs
+- English Home: https://www.dream-analytics.com/
+- Hebrew Home: https://www.dream-analytics.com/he/
+- English Pricing: https://www.dream-analytics.com/pricing.html
+- Hebrew Pricing: https://www.dream-analytics.com/he/pricing.html
+- Jung Monograph (EN / HE): https://www.dream-analytics.com/jung.html | https://www.dream-analytics.com/he/jung.html
+- Freud Monograph (EN / HE): https://www.dream-analytics.com/freud.html | https://www.dream-analytics.com/he/freud.html
+- About (EN / HE): https://www.dream-analytics.com/about.html | https://www.dream-analytics.com/he/about.html
+- Support & FAQ (EN / HE): https://www.dream-analytics.com/support.html | https://www.dream-analytics.com/he/support.html
+- Essays & Blog: https://www.dream-analytics.com/blog
+- Developer API: https://www.dream-analytics.com/api-docs.html
+- Privacy Policy: https://www.dream-analytics.com/privacy.html | https://www.dream-analytics.com/he/privacy.html
+- Terms of Use: https://www.dream-analytics.com/terms.html | https://www.dream-analytics.com/he/terms.html

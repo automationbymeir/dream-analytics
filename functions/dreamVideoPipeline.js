@@ -79,9 +79,18 @@ Output only the tagline.`,
   };
 
   const prompt = prompts[videoType] || prompts.fact;
+  // gemini-2.5-flash is a thinking model — internal reasoning tokens count
+  // against maxOutputTokens. With a low cap the model burns its budget on
+  // reasoning and the visible answer gets truncated (e.g. "You never dream of"
+  // instead of a full 1-2 sentence fact). Bump the cap AND disable the
+  // thinking budget so the entire output budget goes to the actual answer.
   const body = {
     contents: [{ parts: [{ text: prompt }] }],
-    generationConfig: { maxOutputTokens: 150, temperature: 0.9 },
+    generationConfig: {
+      maxOutputTokens: 800,
+      temperature: 0.9,
+      thinkingConfig: { thinkingBudget: 0 },
+    },
   };
 
   // Available models for Google AI Studio (generativelanguage.googleapis.com)
@@ -703,7 +712,7 @@ async function generateDreamAudio(dreamTitle, language = "en", audioType = "illu
 // us-central1). Cross-cloud download from Lambda is slow and hits the 15-min
 // Lambda timeout. Copying first to the Remotion S3 bucket eliminates that delay.
 const REMOTION_S3_BUCKET = "remotionlambda-useast1-di0xuqpokc";
-const serveUrl = process.env.DREAM_REMOTION_SERVE_URL || "https://remotionlambda-useast1-di0xuqpokc.s3.us-east-1.amazonaws.com/sites/dreamcoach-videos-v4/index.html";
+const serveUrl = process.env.DREAM_REMOTION_SERVE_URL || "https://remotionlambda-useast1-di0xuqpokc.s3.us-east-1.amazonaws.com/sites/dreamcoach-videos-v5/index.html";
 
 async function copyVideoToS3(publicUrl, s3Key) {
   try {

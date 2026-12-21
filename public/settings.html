@@ -1,420 +1,551 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-5QQXB6LT');</script>
-<!-- End Google Tag Manager -->
-<meta name="google-site-verification" content="rxlrzAGYJ8qp3rSjZ-z_YzOgJtC9WUFFjq22l1RJMqw" />
-
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>DreamCoach – Settings</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Manrope:wght@200..800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-  tailwind.config = {
-    darkMode: "class",
-    theme: { extend: {
-      colors: { indigo: { 950: "#0F0D1F" }, amber: { 400: "#FFD700", 500: "#F9A825" }, violet: { 400: "#A78BFA", 900: "#4C1D95" } },
-      borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
-      fontFamily: { "headline": ["EB Garamond", "serif"], "body": ["Newsreader", "serif"], "label": ["Manrope", "sans-serif"] }
-    }}
-  }
-</script>
-<style>
-  body { background-color: #0F0D1F; background-image: radial-gradient(at 0% 0%, rgba(76,29,149,0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(249,168,37,0.05) 0px, transparent 50%); }
-  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
-  .glass-card { background: rgba(255,255,255,0.03); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(167,139,250,0.1); }
-  .input-dream { background: rgba(15,13,31,0.8); border: 1px solid rgba(167,139,250,0.15); color: #e2e8f0; }
-  .input-dream:focus { outline: none; border-color: rgba(167,139,250,0.5); box-shadow: 0 0 12px rgba(124,58,237,0.15); }
-  .input-dream::placeholder { color: rgba(167,139,250,0.3); }
-  .input-dream:disabled { opacity: 0.4; cursor: not-allowed; }
-  .tab-active { color: #F9A825; border-bottom: 2px solid #F9A825; }
-  .tab-inactive { color: rgba(167,139,250,0.5); border-bottom: 2px solid transparent; }
-</style>
+  <script src="/js/app-router.js?v=8"></script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5QQXB6LT');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light"/>
+  <meta name="google-site-verification" content="rxlrzAGYJ8qp3rSjZ-z_YzOgJtC9WUFFjq22l1RJMqw"/>
+  <title>Account Settings | DreamCoach</title>
+  <meta name="description" content="Manage your DreamCoach profile, subscription tier, notifications, and developer API keys."/>
+  <link rel="canonical" href="https://www.dream-analytics.com/settings.html"/>
+  <link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/settings.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/settings.html"/>
+  <link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/settings.html"/>
+  <link rel="icon" href="/favicon.ico" sizes="48x48"/>
+  <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48x48.png"/>
+  <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96x96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192x192.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <!-- SEO & SGO Metadata -->
+  <meta name="robots" content="noindex, nofollow"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="DreamCoach"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:locale:alternate" content="he_IL"/>
+  <meta property="og:title" content="Account Settings | DreamCoach"/>
+  <meta property="og:description" content="Manage your DreamCoach profile, subscription tier, notifications, and developer API keys."/>
+  <meta property="og:url" content="https://www.dream-analytics.com/settings.html"/>
+  <meta property="og:image" content="https://www.dream-analytics.com/img/og-lucid-dawn.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="DreamCoach — Morning Dream Journal &amp; Depth Psychology"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Account Settings | DreamCoach"/>
+  <meta name="twitter:description" content="Manage your DreamCoach profile, subscription tier, notifications, and developer API keys."/>
+  <meta name="twitter:image" content="https://www.dream-analytics.com/img/og-lucid-dawn.jpg"/>
+  <!-- /SEO & SGO Metadata -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=8"/>
+  <link rel="expect" href="#main-content" blocking="render"/>
 </head>
-<body class="font-body text-slate-200 min-h-screen">
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+<body class="min-h-screen flex flex-col selection:bg-[#C4684F]/20">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-<!-- Navbar -->
-<nav class="bg-slate-950/80 backdrop-blur-xl sticky top-0 z-50 border-b border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]">
-  <div class="flex justify-between items-center w-full px-6 md:px-8 py-3">
-    <div class="flex items-center gap-6 md:gap-8">
-      <a href="/" class="text-xl font-bold text-amber-500 italic font-headline">🌙 DreamCoach</a>
-      <div class="hidden md:flex items-center gap-4 font-label text-sm tracking-wide">
-        <a href="/dashboard.html" class="text-violet-200/70 hover:text-violet-100 hover:bg-white/5 rounded-lg px-2 py-1 transition-all">Dashboard</a>
-        <a href="/" class="text-violet-200/70 hover:text-violet-100 hover:bg-white/5 rounded-lg px-2 py-1 transition-all">New Dream</a>
-        <a href="/analysis.html" class="text-violet-200/70 hover:text-violet-100 hover:bg-white/5 rounded-lg px-2 py-1 transition-all">Analysis</a>
-        <a href="/settings.html" class="text-amber-400 border-b-2 border-amber-400 pb-1 font-semibold">Settings</a>
-      </div>
+  <nav aria-label="Primary" class="dc-header">
+    <div class="dc-header-inner">
+      <a href="/" class="dc-brand"><span class="dc-brand-text">DreamCoach</span></a>
     </div>
-    <button id="logoutBtn" class="text-violet-200/60 hover:text-amber-400 font-label text-sm transition-colors px-3 py-1 rounded-lg hover:bg-white/5">
-      <span class="material-symbols-outlined text-base mr-1">logout</span>Sign Out
-    </button>
-  </div>
-</nav>
+  </nav>
 
-<main class="max-w-3xl mx-auto px-4 md:px-6 py-10 space-y-8">
+  <main id="main-content" class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8">
 
-  <header>
-    <h1 class="font-headline text-4xl md:text-5xl text-amber-400 italic">Settings</h1>
-    <p class="text-violet-200/50 font-body italic mt-1">Manage your account and subscription</p>
-  </header>
+    <header class="space-y-1.5">
+      <h1 class="font-headline text-4xl sm:text-5xl text-[#111420] font-semibold">Account <span class="italic text-[#C4684F]">Settings</span></h1>
+      <p class="text-[#465066] text-base">Manage your profile preferences, subscription billing, and personal developer API key.</p>
+    </header>
 
-  <!-- Tabs -->
-  <div class="flex border-b border-white/10">
-    <button onclick="switchTab('profile')" id="tab-profile" class="px-6 py-3 font-label text-sm uppercase tracking-widest transition-colors tab-active">Profile</button>
-    <button onclick="switchTab('subscription')" id="tab-subscription" class="px-6 py-3 font-label text-sm uppercase tracking-widest transition-colors tab-inactive">Subscription</button>
-    <button onclick="switchTab('account')" id="tab-account" class="px-6 py-3 font-label text-sm uppercase tracking-widest transition-colors tab-inactive">Account</button>
-  </div>
-
-  <!-- ═══ PROFILE TAB ═══ -->
-  <div id="panel-profile" class="space-y-6">
-    <div class="glass-card rounded-2xl p-6 md:p-8 space-y-6">
-      <h2 class="font-headline text-2xl italic text-slate-100">Profile Information</h2>
-      <div>
-        <label class="font-label text-xs uppercase tracking-wider text-violet-300/50 block mb-2">Display Name</label>
-        <input id="displayName" type="text" placeholder="Dream Traveler"
-          class="w-full input-dream rounded-xl px-4 py-3 font-body transition-all"/>
-      </div>
-      <div>
-        <label class="font-label text-xs uppercase tracking-wider text-violet-300/50 block mb-2">Email Address</label>
-        <input id="profileEmail" type="email" disabled
-          class="w-full input-dream rounded-xl px-4 py-3 font-body transition-all"/>
-        <p class="font-label text-xs text-violet-300/30 mt-1 italic">Email cannot be changed here.</p>
-      </div>
-      <div class="glass-card rounded-xl p-4 border border-violet-500/10 space-y-1">
-        <p class="font-label text-xs text-violet-300/50 uppercase tracking-wider">Account Stats</p>
-        <p class="font-body text-sm text-slate-300">Member since: <span id="createdAt" class="text-amber-400/80">—</span></p>
-        <p class="font-body text-sm text-slate-300">Dreams analyzed: <span id="totalDreams" class="text-amber-400/80">—</span></p>
-      </div>
-      <div class="glass-card rounded-xl p-4 border border-violet-500/10 flex items-center justify-between">
-        <div>
-          <p class="font-label text-xs text-violet-300/50 uppercase tracking-wider">Push Notifications</p>
-          <p class="font-body text-sm text-slate-300 mt-1">Receive updates about your dreams and new features.</p>
-        </div>
-        <label class="relative inline-flex items-center cursor-pointer">
-          <input type="checkbox" id="pushToggle" class="sr-only peer">
-          <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
-        </label>
-      </div>
-      <button id="saveProfileBtn"
-        class="px-8 py-3 rounded-full bg-gradient-to-r from-violet-600 to-purple-700 text-white font-label font-bold hover:scale-[1.02] active:scale-95 transition-all shadow-lg shadow-violet-500/20">
-        <span class="material-symbols-outlined text-sm mr-1">save</span>Save Profile
+    <!-- Accessible Tablist -->
+    <div role="tablist" aria-label="Settings sections" id="settingsTablist" class="flex border-b border-[#111420]/14 overflow-x-auto">
+      <button type="button" role="tab" id="tab-profile" aria-selected="true" aria-controls="panel-profile" tabindex="0" onclick="switchTab('profile')"
+        class="px-5 sm:px-6 py-3.5 text-sm font-semibold tracking-wide text-[#465066] hover:text-[#111420] whitespace-nowrap transition-colors">
+        Profile &amp; API
       </button>
-      <div id="profileStatus" class="hidden rounded-xl p-3 font-label text-sm"></div>
+      <button type="button" role="tab" id="tab-subscription" aria-selected="false" aria-controls="panel-subscription" tabindex="-1" onclick="switchTab('subscription')"
+        class="px-5 sm:px-6 py-3.5 text-sm font-semibold tracking-wide text-[#465066] hover:text-[#111420] whitespace-nowrap transition-colors">
+        Subscription
+      </button>
+      <button type="button" role="tab" id="tab-account" aria-selected="false" aria-controls="panel-account" tabindex="-1" onclick="switchTab('account')"
+        class="px-5 sm:px-6 py-3.5 text-sm font-semibold tracking-wide text-[#465066] hover:text-[#111420] whitespace-nowrap transition-colors">
+        Privacy &amp; Data
+      </button>
     </div>
-  </div>
 
-  <!-- ═══ SUBSCRIPTION TAB ═══ -->
-  <div id="panel-subscription" class="hidden space-y-6">
-    <div class="glass-card rounded-2xl p-6 md:p-8 space-y-6">
-      <h2 class="font-headline text-2xl italic text-slate-100">Subscription</h2>
+    <!-- ═══ PROFILE TAB ═══ -->
+    <section role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" class="space-y-6">
+      <div class="dc-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] font-semibold">Personal Profile</h2>
 
-      <!-- Plan panel -->
-      <div id="planPanel" class="rounded-xl p-5 border border-violet-500/20 bg-violet-900/10 flex items-center justify-between gap-4">
-        <div>
-          <p id="planName" class="font-label font-semibold text-slate-100 text-sm">Loading…</p>
-          <p id="planDetail" class="font-body text-xs text-violet-200/60 mt-0.5 italic"></p>
-        </div>
-        <span id="planBadge"></span>
-      </div>
-
-      <!-- Free usage panel -->
-      <div id="freeUsagePanel" class="hidden space-y-3">
-        <div class="flex justify-between font-label text-sm">
-          <span class="text-violet-200/70">Monthly Usage</span>
-          <span id="usageText" class="text-amber-400 font-bold"></span>
-        </div>
-        <div class="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden border border-white/5">
-          <div id="usageBar" class="bg-gradient-to-r from-violet-500 to-amber-400 h-full rounded-full transition-all duration-500" style="width:0%"></div>
-        </div>
-        <a href="/pricing.html"
-          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-amber-500 text-indigo-950 font-label font-bold text-sm hover:bg-amber-400 transition-all shadow-lg shadow-amber-500/20 mt-2">
-          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
-          Upgrade to Pro
-        </a>
-      </div>
-
-      <!-- Pro panel -->
-      <div id="proPanel" class="hidden space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="glass-card rounded-xl p-4 border border-violet-500/10">
-            <p class="font-label text-xs text-violet-300/50 uppercase tracking-wider mb-1">Subscription ID</p>
-            <p id="subId" class="font-body text-sm text-slate-300 break-all">—</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="displayName" class="block text-xs font-semibold uppercase tracking-wider text-[#465066] mb-2">Display Name</label>
+            <input id="displayName" type="text" autocomplete="name" placeholder="Dream Traveler"
+              class="w-full input-dream rounded-xl px-4 py-3 text-sm"/>
           </div>
-          <div class="glass-card rounded-xl p-4 border border-violet-500/10">
-            <p class="font-label text-xs text-violet-300/50 uppercase tracking-wider mb-1">Next Billing / Expires</p>
-            <p id="subExpiry" class="font-body text-sm text-slate-300">—</p>
+          <div>
+            <label for="profileEmail" class="block text-xs font-semibold uppercase tracking-wider text-[#465066] mb-2">Email Address</label>
+            <input id="profileEmail" type="email" disabled
+              class="w-full input-dream rounded-xl px-4 py-3 text-sm opacity-60 cursor-not-allowed"/>
+            <p class="text-xs text-[#6C768C] mt-1.5">Linked to your authentication provider.</p>
           </div>
         </div>
-        <p class="font-body text-sm text-violet-200/50 italic">
-          To cancel, click below. You'll keep Pro access until the end of your current billing period.
-        </p>
-        <button id="cancelSubBtn"
-          class="px-6 py-3 rounded-full border border-red-500/30 text-red-400 font-label text-sm font-bold hover:bg-red-500/10 transition-all">
-          <span class="material-symbols-outlined text-sm mr-1">cancel</span>Cancel Subscription
+
+        <div class="rounded-2xl p-4 sm:p-5 bg-[#EBEEF5]/55 border border-[#111420]/14 grid grid-cols-2 gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#6C768C]">Member Since</p>
+            <p id="createdAt" class="text-base font-medium text-[#2E466E] mt-1">—</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#6C768C]">Recorded Dreams</p>
+            <p id="totalDreams" class="text-base font-medium text-[#2E466E] mt-1">—</p>
+          </div>
+        </div>
+
+        <!-- Push Notifications Switch -->
+        <div class="rounded-2xl p-4 sm:p-5 bg-[#EBEEF5]/55 border border-[#111420]/14 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-semibold text-[#111420]">Push Notifications</p>
+            <p class="text-xs text-[#6C768C] mt-0.5">Receive gentle reminders and alerts when dream reels finish rendering.</p>
+          </div>
+          <label for="pushToggle" class="relative inline-flex items-center cursor-pointer shrink-0">
+            <span class="visually-hidden">Enable push notifications</span>
+            <input type="checkbox" id="pushToggle" class="sr-only peer"/>
+            <div class="w-12 h-7 bg-[#CFC5B4] rounded-full peer peer-focus-visible:ring-2 peer-focus-visible:ring-[#C4684F] peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5 after:content-[''] after:absolute after:top-[3px] after:start-[3px] after:bg-white after:rounded-full after:h-[22px] after:w-[22px] after:transition-transform peer-checked:bg-[#2B5C6B]"></div>
+          </label>
+        </div>
+
+        <!-- Developer API Key -->
+        <div class="rounded-2xl p-4 sm:p-5 bg-[#EBEEF5]/55 border border-[#111420]/14 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#C4684F]">Developer REST API</p>
+              <p class="text-xs text-[#465066] mt-0.5">Integrate DreamCoach interpretations into your own workflows.</p>
+            </div>
+            <a href="/api-docs.html" class="text-xs font-semibold text-[#C4684F] hover:underline">View API Docs →</a>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <label for="apiKeyValue" class="visually-hidden">Personal API Key</label>
+            <input id="apiKeyValue" type="text" readonly placeholder="No API key generated yet"
+              class="flex-1 input-dream rounded-xl px-4 py-2.5 font-mono text-xs text-[#2B5C6B] select-all"/>
+            <div class="flex gap-2">
+              <button id="copyApiBtn" type="button" class="btn-ghost !py-2 !px-3.5 !min-h-[42px] !text-xs flex-1 sm:flex-initial">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">content_copy</span>
+                <span>Copy</span>
+              </button>
+              <button id="generateApiBtn" type="button" class="btn-ghost !py-2 !px-4 !min-h-[42px] !text-xs !border-[#2B5C6B]/35 !text-[#2B5C6B] flex-1 sm:flex-initial">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">key</span>
+                <span>Generate Key</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <button type="button" id="saveProfileBtn" class="btn-gold">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">check</span>
+            <span>Save Changes</span>
+          </button>
+          <div id="profileStatus" role="status" aria-live="polite" class="hidden text-sm font-medium"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SUBSCRIPTION TAB ═══ -->
+    <section role="tabpanel" id="panel-subscription" aria-labelledby="tab-subscription" hidden class="space-y-6">
+      <div class="dc-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] font-semibold">Plan &amp; Billing</h2>
+
+        <div id="planPanel" class="rounded-2xl p-5 border border-[#111420]/16 bg-[#EBEEF5]/50 flex items-center justify-between gap-4">
+          <div>
+            <p id="planName" class="font-semibold text-[#111420] text-base">Loading plan…</p>
+            <p id="planDetail" class="text-xs text-[#465066] mt-1"></p>
+          </div>
+          <span id="planBadge"></span>
+        </div>
+
+        <!-- Free Usage Panel -->
+        <div id="freeUsagePanel" class="hidden space-y-4">
+          <div class="flex justify-between text-sm">
+            <span class="text-[#465066]">Monthly Free Allowance</span>
+            <span id="usageText" class="text-[#C4684F] font-semibold"></span>
+          </div>
+          <div class="w-full bg-[#EBEEF5] rounded-full h-2.5 overflow-hidden border border-[#111420]/14">
+            <div id="usageBar" class="bg-gradient-to-r from-[#C4684F] to-[#2E466E] h-full rounded-full transition-all duration-500" style="width:0%"></div>
+          </div>
+          <div class="pt-1">
+            <a href="/pricing.html" class="btn-gold">
+              <span class="material-symbols-outlined text-lg icon-filled" aria-hidden="true">workspace_premium</span>
+              <span>Upgrade to Pro</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Pro Panel -->
+        <div id="proPanel" class="hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl p-4 bg-[#EBEEF5]/55 border border-[#111420]/14">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#6C768C] mb-1">Subscription ID</p>
+              <p id="subId" class="text-sm font-mono text-[#111420] break-all">—</p>
+            </div>
+            <div class="rounded-2xl p-4 bg-[#EBEEF5]/55 border border-[#111420]/14">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#6C768C] mb-1">Next Renewal / Access Until</p>
+              <p id="subExpiry" class="text-sm text-[#111420]">—</p>
+            </div>
+          </div>
+          <p class="text-xs text-[#6C768C] leading-relaxed">
+            If you cancel, your Pro features remain active through the end of your current billing period.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" id="downloadReceiptBtn" class="btn-ghost !text-sm">
+              <span class="material-symbols-outlined text-base text-[#2E466E]" aria-hidden="true">receipt_long</span>
+              <span>Download Receipt (PDF)</span>
+            </button>
+            <button type="button" id="cancelSubBtn" class="btn-ghost !border-rose-500/35 !text-[#9E2A1B] hover:!bg-rose-500/10 !text-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">cancel</span>
+              <span>Cancel Subscription</span>
+            </button>
+          </div>
+          <div id="cancelStatus" role="status" aria-live="polite" class="hidden rounded-xl p-3 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ ACCOUNT TAB ═══ -->
+    <section role="tabpanel" id="panel-account" aria-labelledby="tab-account" hidden class="space-y-6">
+      <div class="dc-card rounded-3xl p-6 sm:p-8 space-y-6 border border-rose-500/20">
+        <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] font-semibold">Privacy &amp; Account Deletion</h2>
+        <div class="rounded-2xl p-4 sm:p-5 border border-[#2E466E]/25 bg-[#C4684F]/5 flex items-start gap-3">
+          <span class="material-symbols-outlined text-[#C4684F] text-xl mt-0.5 shrink-0 icon-filled" aria-hidden="true">warning</span>
+          <p class="text-sm text-[#111420] leading-relaxed">
+            Deleting your account is <strong>permanent and irreversible</strong>. Every recorded dream, AI illustration, and longitudinal analysis tied to your account will be erased immediately.
+          </p>
+        </div>
+        <button type="button" id="deleteAccountBtn" class="btn-ghost !border-rose-500/45 !text-[#9E2A1B] hover:!bg-rose-500/10 !text-sm">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">delete_forever</span>
+          <span>Delete My Account Permanently</span>
         </button>
-        <div id="cancelStatus" class="hidden rounded-xl p-3 font-label text-sm"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Native <dialog> Regenerate API Key Modal -->
+  <dialog id="regenApiModal" class="dc-dialog dc-dialog-sm" closedby="any" aria-labelledby="regenModalTitle">
+    <div class="p-6 sm:p-7 space-y-4">
+      <h3 id="regenModalTitle" class="font-headline text-2xl text-[#111420] font-semibold">Generate a New API Key?</h3>
+      <p class="text-[#465066] text-sm leading-relaxed">
+        Creating a new key immediately invalidates any previous key connected to external scripts or integrations.
+      </p>
+      <div class="flex gap-3 pt-2">
+        <button type="button" onclick="document.getElementById('regenApiModal').close()" class="btn-ghost flex-1 !text-sm">Cancel</button>
+        <button type="button" id="confirmRegenApiBtn" class="btn-gold flex-1 !text-sm">Generate Key</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- ═══ ACCOUNT TAB ═══ -->
-  <div id="panel-account" class="hidden space-y-6">
-    <div class="glass-card rounded-2xl p-6 md:p-8 space-y-6">
-      <h2 class="font-headline text-2xl italic text-slate-100">Account</h2>
-      <div class="rounded-xl p-4 border border-orange-500/20 bg-orange-500/5 flex items-start gap-3">
-        <span class="material-symbols-outlined text-orange-400 text-xl mt-0.5 shrink-0" style="font-variation-settings:'FILL' 1;">warning</span>
-        <p class="font-body text-sm text-orange-200/80 leading-relaxed">
-          Deleting your account is <strong>permanent and cannot be undone</strong>. All your dreams and analysis data will be permanently deleted.
-        </p>
+  <!-- Native <dialog> Cancel Subscription Modal -->
+  <dialog id="cancelModal" class="dc-dialog dc-dialog-sm" closedby="any" aria-labelledby="cancelModalTitle">
+    <div class="p-6 sm:p-7 space-y-4">
+      <h3 id="cancelModalTitle" class="font-headline text-2xl text-[#111420] font-semibold">Cancel Pro Subscription?</h3>
+      <p class="text-[#465066] text-sm leading-relaxed">
+        You will retain full Pro access until the end of your current billing cycle, after which your account returns to the Free tier.
+      </p>
+      <div class="flex gap-3 pt-2">
+        <button type="button" onclick="document.getElementById('cancelModal').close()" class="btn-ghost flex-1 !text-sm">Keep Pro</button>
+        <button type="button" id="confirmCancelBtn" class="flex-1 py-3 px-4 rounded-full bg-[#9E2A1B] hover:bg-[#7F2014] text-[#FFFFFF] text-sm font-bold transition-colors cursor-pointer border-0">Yes, Cancel</button>
       </div>
-      <button id="deleteAccountBtn"
-        class="px-6 py-3 rounded-full border border-red-600/40 text-red-400 font-label text-sm font-bold hover:bg-red-600/10 transition-all">
-        <span class="material-symbols-outlined text-sm mr-1">delete_forever</span>Delete My Account
-      </button>
     </div>
-  </div>
+  </dialog>
 
-</main>
-
-<!-- Cancel Modal -->
-<div id="cancelModal" class="hidden fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="glass-card rounded-2xl p-8 max-w-sm w-full border border-violet-500/20 shadow-2xl">
-    <h3 class="font-headline text-2xl italic text-white mb-3">Cancel Subscription?</h3>
-    <p class="font-body text-violet-200/70 text-sm leading-relaxed mb-6">
-      You'll keep Pro access until the end of your current billing period. After that your account reverts to the Free plan.
-    </p>
-    <div class="flex gap-3">
-      <button onclick="document.getElementById('cancelModal').classList.add('hidden')"
-        class="flex-1 py-3 rounded-xl glass-card border border-white/10 font-label text-sm text-violet-300 hover:text-white transition-colors">
-        Keep Subscription
-      </button>
-      <button id="confirmCancelBtn"
-        class="flex-1 py-3 rounded-xl bg-red-600/80 text-white font-label text-sm font-bold hover:bg-red-600 transition-colors">
-        Yes, Cancel
-      </button>
+  <!-- Native <dialog> Delete Account Modal -->
+  <dialog id="deleteModal" class="dc-dialog dc-dialog-sm" closedby="any" aria-labelledby="deleteModalTitle">
+    <div class="p-6 sm:p-7 space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center">
+        <span class="material-symbols-outlined text-2xl text-[#9E2A1B] icon-filled" aria-hidden="true">delete_forever</span>
+      </div>
+      <h3 id="deleteModalTitle" class="font-headline text-2xl text-[#9E2A1B] font-semibold">Delete Account Forever?</h3>
+      <p class="text-[#465066] text-sm leading-relaxed">
+        This permanently erases your account and dream archive. Type <strong class="text-[#9E2A1B] font-mono">DELETE</strong> below to confirm:
+      </p>
+      <div>
+        <label for="deleteConfirmInput" class="visually-hidden">Type DELETE to confirm</label>
+        <input id="deleteConfirmInput" type="text" placeholder="DELETE" autocomplete="off"
+          class="w-full input-dream rounded-xl px-4 py-3 text-sm font-mono"/>
+      </div>
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="document.getElementById('deleteModal').close()" class="btn-ghost flex-1 !text-sm">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="flex-1 py-3 px-4 rounded-full bg-[#9E2A1B] hover:bg-[#7F2014] text-[#FFFFFF] text-sm font-bold transition-colors cursor-pointer border-0">Delete Forever</button>
+      </div>
     </div>
-  </div>
-</div>
+  </dialog>
 
-<!-- Delete Modal -->
-<div id="deleteModal" class="hidden fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="glass-card rounded-2xl p-8 max-w-sm w-full border border-red-500/20 shadow-2xl">
-    <span class="material-symbols-outlined text-4xl text-red-400 block mb-3" style="font-variation-settings:'FILL' 1;">delete_forever</span>
-    <h3 class="font-headline text-2xl italic text-red-300 mb-2">Delete Account?</h3>
-    <p class="font-body text-violet-200/60 text-sm mb-4 leading-relaxed">This will permanently delete your account and all dream data. This cannot be undone.</p>
-    <p class="font-label text-xs text-violet-300/50 uppercase tracking-wider mb-2">Type <strong class="text-red-400">DELETE</strong> to confirm:</p>
-    <input id="deleteConfirmInput" type="text" placeholder="DELETE"
-      class="w-full input-dream rounded-xl px-4 py-3 font-label text-sm mb-4 transition-all"/>
-    <div class="flex gap-3">
-      <button onclick="document.getElementById('deleteModal').classList.add('hidden')"
-        class="flex-1 py-3 rounded-xl glass-card border border-white/10 font-label text-sm text-violet-300 hover:text-white transition-colors">
-        Cancel
-      </button>
-      <button id="confirmDeleteBtn"
-        class="flex-1 py-3 rounded-xl bg-red-700/80 text-white font-label text-sm font-bold hover:bg-red-700 transition-colors">
-        Delete Forever
-      </button>
-    </div>
-  </div>
-</div>
+  <footer class="dc-footer"></footer>
 
-<!-- Toast -->
-<div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+  <script type="module">
+    import { db, fns } from '/js/firebase-config.js';
+    import { initAuthGuard, isPro } from '/js/auth.js';
+    import { showToast, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=8';
+    import {
+      doc, getDoc, updateDoc, getDocs, collection,
+      query, where, deleteDoc, getCountFromServer
+    } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
+    import { deleteUser, updateProfile } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js';
+    import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
 
-<script type="module">
-  import { auth, db, fns } from './js/firebase-config.js';
-  import { initAuthGuard, logout, isPro } from './js/auth.js';
-  import {
-    doc, getDoc, updateDoc, getDocs, collection,
-    query, where, deleteDoc, getCountFromServer
-  } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
-  import { deleteUser, updateProfile } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js';
-  import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
+    let currentUser = null;
+    let userData = null;
 
-  let currentUser = null;
-  let userData    = null;
+    const cancelModal = document.getElementById('cancelModal');
+    const deleteModal = document.getElementById('deleteModal');
+    const regenApiModal = document.getElementById('regenApiModal');
+    [cancelModal, deleteModal, regenApiModal].forEach(enhanceDialogLightDismiss);
 
-  function showToast(msg, type = 'default') {
-    const c = document.getElementById('toast-container');
-    const t = document.createElement('div');
-    t.className = `pointer-events-auto px-6 py-3 rounded-full font-label text-sm font-medium shadow-xl backdrop-blur-sm transition-all duration-300 max-w-sm text-center ${
-      type === 'error'   ? 'bg-red-500/90 text-white' :
-      type === 'success' ? 'bg-emerald-600/90 text-white' :
-      type === 'warning' ? 'bg-amber-500/90 text-indigo-950' :
-      'bg-violet-700/90 text-white border border-violet-500/30'
-    }`;
-    t.innerHTML = msg;
-    c.appendChild(t);
-    setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, 5000);
-  }
+    const TABS = ['profile', 'subscription', 'account'];
+    window.switchTab = function (tab, moveFocus = false) {
+      TABS.forEach((t) => {
+        const btn = document.getElementById(`tab-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        const active = t === tab;
+        btn.setAttribute('aria-selected', String(active));
+        btn.tabIndex = active ? 0 : -1;
+        panel.hidden = !active;
+        if (active && moveFocus) btn.focus();
+      });
+    };
 
-  window.switchTab = function(tab) {
-    const tabs   = ['profile', 'subscription', 'account'];
-    const panels = { profile: 'panel-profile', subscription: 'panel-subscription', account: 'panel-account' };
-    tabs.forEach(t => {
-      document.getElementById(`tab-${t}`).className = `px-6 py-3 font-label text-sm uppercase tracking-widest transition-colors ${t === tab ? 'tab-active' : 'tab-inactive'}`;
-      document.getElementById(panels[t]).classList[t === tab ? 'remove' : 'add']('hidden');
+    document.getElementById('settingsTablist').addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const currentIdx = TABS.findIndex((t) => document.getElementById(`tab-${t}`).getAttribute('aria-selected') === 'true');
+      const delta = e.key === 'ArrowRight' ? 1 : -1;
+      const nextIdx = (currentIdx + delta + TABS.length) % TABS.length;
+      window.switchTab(TABS[nextIdx], true);
     });
-  };
 
-  initAuthGuard(async (user) => {
-    if (!user) return;
-    currentUser = user;
-    await loadSettings(user);
-  });
+    initAuthGuard(async (user) => {
+      if (!user) return;
+      currentUser = user;
+      await loadSettings(user);
+    });
 
-  async function loadSettings(user) {
-    document.getElementById('displayName').value  = user.displayName || '';
-    document.getElementById('profileEmail').value = user.email || '';
+    async function loadSettings(user) {
+      document.getElementById('displayName').value = user.displayName || '';
+      document.getElementById('profileEmail').value = user.email || '';
 
-    const snap = await getDoc(doc(db, 'users', user.uid));
-    if (!snap.exists()) return;
-    userData = snap.data();
-
-    const created = userData.createdAt?.toDate?.() || new Date();
-    document.getElementById('createdAt').textContent = created.toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
-
-    const countSnap = await getCountFromServer(query(collection(db, 'dreams'), where('userId', '==', user.uid)));
-    document.getElementById('totalDreams').textContent = countSnap.data().count;
-
-    const proStatus = isPro(userData);
-    if (proStatus) {
-      document.getElementById('planBadge').innerHTML = `<span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-400 font-label text-xs font-bold uppercase tracking-wider">PRO</span>`;
-      document.getElementById('planName').textContent   = userData.subscriptionStatus === 'pro_yearly' ? 'Pro Yearly ($192/year)' : 'Pro Monthly ($20/month)';
-      document.getElementById('planDetail').textContent = 'Unlimited dream analyses and trend analysis.';
-      document.getElementById('proPanel').classList.remove('hidden');
-      document.getElementById('subId').textContent = userData.subscriptionId || '—';
-      if (userData.subscriptionExpiry) {
-        const expDate = userData.subscriptionExpiry.toDate();
-        document.getElementById('subExpiry').textContent = expDate.toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+      let snap;
+      try {
+        snap = await getDoc(doc(db, 'users', user.uid));
+      } catch (e) {
+        console.error('Error fetching user doc:', e);
+        return;
       }
-    } else {
-      document.getElementById('planBadge').innerHTML = `<span class="px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 font-label text-xs font-bold uppercase tracking-wider">FREE</span>`;
-      document.getElementById('planName').textContent   = 'Free Plan';
-      document.getElementById('planDetail').textContent = '3 dream analyses per month.';
-      document.getElementById('freeUsagePanel').classList.remove('hidden');
-      const used = userData.monthlyUsage || 0;
-      document.getElementById('usageText').textContent = `${used}/3 used this month`;
-      document.getElementById('usageBar').style.width  = Math.min(100, (used / 3) * 100) + '%';
-    }
+      if (!snap.exists()) return;
+      userData = snap.data();
 
-    const pushToggle = document.getElementById('pushToggle');
-    if (pushToggle) {
-      pushToggle.checked = userData.notificationsEnabled !== false;
-    }
-  }
+      const created = userData.createdAt?.toDate?.() || new Date();
+      document.getElementById('createdAt').textContent = created.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
 
-  document.getElementById('pushToggle')?.addEventListener('change', async (e) => {
-    if (!currentUser) return;
-    const isEnabled = e.target.checked;
-    try {
-      await updateDoc(doc(db, 'users', currentUser.uid), { notificationsEnabled: isEnabled });
-      showToast(`Notifications ${isEnabled ? 'enabled' : 'disabled'} successfully.`, 'success');
-      if (isEnabled && window.Capacitor?.Plugins?.PushNotifications) {
-        window.Capacitor.Plugins.PushNotifications.requestPermissions().then(res => {
-          if (res.receive === 'granted') window.Capacitor.Plugins.PushNotifications.register();
-        });
+      try {
+        const countSnap = await getCountFromServer(query(collection(db, 'dreams'), where('userId', '==', user.uid)));
+        document.getElementById('totalDreams').textContent = countSnap.data().count;
+      } catch (_) {
+        document.getElementById('totalDreams').textContent = '—';
       }
-    } catch (err) {
-      showToast('Error updating notification settings', 'error');
-      e.target.checked = !isEnabled;
-    }
-  });
 
-  document.getElementById('saveProfileBtn').addEventListener('click', async () => {
-    if (!currentUser) return;
-    const name = document.getElementById('displayName').value.trim();
-    const statusEl = document.getElementById('profileStatus');
-    try {
-      await updateProfile(currentUser, { displayName: name });
-      await updateDoc(doc(db, 'users', currentUser.uid), { displayName: name });
-      statusEl.className = 'rounded-xl p-3 font-label text-sm bg-emerald-500/10 border border-emerald-500/20 text-emerald-400';
-      statusEl.textContent = '✓ Profile saved successfully.';
+      if (isPro(userData)) {
+        document.getElementById('planBadge').innerHTML =
+          '<span class="px-3 py-1 rounded-full bg-[#C4684F]/20 border border-[#2E466E]/40 text-[#C4684F] text-xs font-bold uppercase tracking-wider">PRO</span>';
+        document.getElementById('planName').textContent =
+          userData.subscriptionStatus === 'pro_yearly' ? 'Architect — Yearly ($192/yr)' : 'Voyager — Monthly ($20/mo)';
+        document.getElementById('planDetail').textContent = 'Unlimited dream interpretations, cinematic reels & longitudinal pattern lab.';
+        document.getElementById('proPanel').classList.remove('hidden');
+        document.getElementById('freeUsagePanel').classList.add('hidden');
+        document.getElementById('subId').textContent = userData.subscriptionId || '—';
+        if (userData.subscriptionExpiry?.toDate) {
+          document.getElementById('subExpiry').textContent = userData.subscriptionExpiry
+            .toDate()
+            .toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+        const cancelBtnEl = document.getElementById('cancelSubBtn');
+        if (userData.subscriptionCancelled && cancelBtnEl) {
+          cancelBtnEl.disabled = true;
+          cancelBtnEl.classList.add('opacity-50', 'cursor-not-allowed');
+          cancelBtnEl.querySelector('span:last-child').textContent = 'Cancelled (Active Until Expiry)';
+        }
+      } else {
+        document.getElementById('planBadge').innerHTML =
+          '<span class="px-3 py-1 rounded-full bg-[#EBEEF5]/55 border border-[#111420]/20 text-[#465066] text-xs font-bold uppercase tracking-wider">SEEKER</span>';
+        document.getElementById('planName').textContent = 'Seeker (Free Tier)';
+        document.getElementById('planDetail').textContent = 'Includes 3 full dream analyses each month.';
+        document.getElementById('freeUsagePanel').classList.remove('hidden');
+        document.getElementById('proPanel').classList.add('hidden');
+        const used = userData.monthlyUsage || 0;
+        document.getElementById('usageText').textContent = `${used} of 3 used this month`;
+        document.getElementById('usageBar').style.width = Math.min(100, (used / 3) * 100) + '%';
+      }
+
+      document.getElementById('pushToggle').checked = userData.notificationsEnabled !== false;
+      document.getElementById('apiKeyValue').value = userData.apiKey || '';
+    }
+
+    document.getElementById('pushToggle').addEventListener('change', async (e) => {
+      if (!currentUser) return;
+      const isEnabled = e.target.checked;
+      try {
+        await updateDoc(doc(db, 'users', currentUser.uid), { notificationsEnabled: isEnabled });
+        showToast(`Notifications ${isEnabled ? 'enabled' : 'disabled'}.`, 'success');
+        if (isEnabled && window.Capacitor?.Plugins?.PushNotifications) {
+          window.Capacitor.Plugins.PushNotifications.requestPermissions().then((res) => {
+            if (res.receive === 'granted') window.Capacitor.Plugins.PushNotifications.register();
+          });
+        }
+      } catch (_) {
+        showToast('Could not update notification preferences.', 'error');
+        e.target.checked = !isEnabled;
+      }
+    });
+
+    document.getElementById('copyApiBtn').addEventListener('click', () => {
+      const val = document.getElementById('apiKeyValue').value.trim();
+      if (!val) {
+        showToast('Generate an API key first.', 'warning');
+        return;
+      }
+      navigator.clipboard.writeText(val);
+      showToast('API key copied to clipboard.', 'success');
+    });
+
+    async function performGenerateKey() {
+      const newKey = 'dc_live_' + crypto.randomUUID().replace(/-/g, '') + Math.random().toString(36).substring(2, 8);
+      try {
+        await updateDoc(doc(db, 'users', currentUser.uid), { apiKey: newKey });
+        document.getElementById('apiKeyValue').value = newKey;
+        showToast('New personal API key generated.', 'success');
+      } catch (err) {
+        showToast('Failed to generate API key: ' + err.message, 'error');
+      }
+    }
+
+    document.getElementById('generateApiBtn').addEventListener('click', () => {
+      if (!currentUser) return;
+      if (document.getElementById('apiKeyValue').value) {
+        regenApiModal.showModal();
+      } else {
+        performGenerateKey();
+      }
+    });
+
+    document.getElementById('confirmRegenApiBtn').addEventListener('click', async () => {
+      regenApiModal.close();
+      await performGenerateKey();
+    });
+
+    document.getElementById('saveProfileBtn').addEventListener('click', async () => {
+      if (!currentUser) return;
+      const name = document.getElementById('displayName').value.trim();
+      const statusEl = document.getElementById('profileStatus');
+      try {
+        await updateProfile(currentUser, { displayName: name });
+        await updateDoc(doc(db, 'users', currentUser.uid), { displayName: name });
+        statusEl.className = 'text-sm font-medium text-[#2B5C6B]';
+        statusEl.textContent = '✓ Profile saved.';
+        statusEl.classList.remove('hidden');
+        showToast('Profile updated!', 'success');
+        setTimeout(() => statusEl.classList.add('hidden'), 3500);
+      } catch (err) {
+        statusEl.className = 'text-sm font-medium text-[#9E2A1B]';
+        statusEl.textContent = 'Error: ' + err.message;
+        statusEl.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('downloadReceiptBtn')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      const oldHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>Generating PDF…</span>';
+      try {
+        const fn = httpsCallable(fns, 'downloadInvoicePdf');
+        const res = await fn({});
+        const byteChars = atob(res.data.pdfBase64);
+        const bytes = new Uint8Array(byteChars.length);
+        for (let i = 0; i < byteChars.length; i++) bytes[i] = byteChars.charCodeAt(i);
+        const blob = new Blob([bytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = res.data.filename || 'DreamCoach_Invoice.pdf';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('PDF receipt downloaded.', 'success');
+      } catch (err) {
+        showToast(err.message || 'Could not download receipt right now.', 'error');
+      } finally {
+        btn.innerHTML = oldHtml;
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('cancelSubBtn').addEventListener('click', () => {
+      cancelModal.showModal();
+    });
+
+    document.getElementById('confirmCancelBtn').addEventListener('click', async () => {
+      cancelModal.close();
+      const statusEl = document.getElementById('cancelStatus');
+      statusEl.className = 'rounded-xl p-3 text-sm bg-[#C4684F]/10 border border-[#2E466E]/25 text-[#2E466E]';
+      statusEl.textContent = 'Cancelling subscription…';
       statusEl.classList.remove('hidden');
-      setTimeout(() => statusEl.classList.add('hidden'), 3000);
-    } catch (err) {
-      statusEl.className = 'rounded-xl p-3 font-label text-sm bg-red-500/10 border border-red-500/20 text-red-400';
-      statusEl.textContent = 'Error: ' + err.message;
-      statusEl.classList.remove('hidden');
-    }
-  });
+      try {
+        const cancelSubscription = httpsCallable(fns, 'cancelSubscription');
+        await cancelSubscription({});
+        statusEl.className = 'rounded-xl p-3 text-sm bg-[#2B5C6B]/8 border border-emerald-500/25 text-[#2B5C6B]';
+        statusEl.textContent = '✓ Subscription cancelled. Your Pro access remains active through the end of the billing cycle.';
+        document.getElementById('cancelSubBtn').disabled = true;
+        await loadSettings(currentUser);
+      } catch (err) {
+        statusEl.className = 'rounded-xl p-3 text-sm bg-rose-500/10 border border-rose-500/25 text-[#9E2A1B]';
+        statusEl.textContent = 'Error: ' + (err.message || 'Cancellation failed.');
+      }
+    });
 
-  document.getElementById('cancelSubBtn').addEventListener('click', () => {
-    document.getElementById('cancelModal').classList.remove('hidden');
-  });
+    document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+      document.getElementById('deleteConfirmInput').value = '';
+      deleteModal.showModal();
+    });
 
-  document.getElementById('confirmCancelBtn').addEventListener('click', async () => {
-    document.getElementById('cancelModal').classList.add('hidden');
-    const statusEl = document.getElementById('cancelStatus');
-    statusEl.className = 'rounded-xl p-3 font-label text-sm bg-amber-500/10 border border-amber-500/20 text-amber-400';
-    statusEl.textContent = 'Cancelling subscription…';
-    statusEl.classList.remove('hidden');
-    try {
-      const cancelSubscription = httpsCallable(fns, 'cancelSubscription');
-      await cancelSubscription({});
-      statusEl.className = 'rounded-xl p-3 font-label text-sm bg-emerald-500/10 border border-emerald-500/20 text-emerald-400';
-      statusEl.textContent = '✓ Subscription cancelled. You keep Pro access until the billing period ends.';
-      document.getElementById('cancelSubBtn').disabled = true;
-      await loadSettings(currentUser);
-    } catch (err) {
-      statusEl.className = 'rounded-xl p-3 font-label text-sm bg-red-500/10 border border-red-500/20 text-red-400';
-      statusEl.textContent = 'Error: ' + (err.message || 'Cancellation failed.');
-    }
-  });
-
-  document.getElementById('deleteAccountBtn').addEventListener('click', () => {
-    document.getElementById('deleteConfirmInput').value = '';
-    document.getElementById('deleteModal').classList.remove('hidden');
-  });
-
-  document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
-    if (document.getElementById('deleteConfirmInput').value !== 'DELETE') {
-      showToast('Please type DELETE to confirm.', 'warning'); return;
-    }
-    document.getElementById('deleteModal').classList.add('hidden');
-    showToast('Deleting account…');
-    try {
-      const dreamsSnap = await getDocs(query(collection(db, 'dreams'), where('userId', '==', currentUser.uid)));
-      await Promise.all(dreamsSnap.docs.map(d => deleteDoc(d.ref)));
-      await deleteDoc(doc(db, 'users', currentUser.uid));
-      await deleteUser(currentUser);
-      location.href = '/?deleted=true';
-    } catch (err) {
-      showToast('Error: ' + err.message + '. Please sign in again and try.', 'error');
-    }
-  });
-
-  document.getElementById('logoutBtn').addEventListener('click', (e) => { e.preventDefault(); logout(); });
-</script>
-
-<!-- Footer -->
-<footer class="w-full py-10 border-t border-white/5 mt-10">
-  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-    <div class="text-center md:text-left">
-      <div class="text-lg font-bold text-amber-200 font-headline italic">🌙 DreamCoach Analytics</div>
-      <p class="text-xs text-violet-300/40 font-label mt-1">A product of <a href="https://www.automationbymeir.com" target="_blank" class="hover:text-amber-300 transition-colors underline underline-offset-2">Automation By Meir</a></p>
-    </div>
-    <p class="text-xs text-violet-300/40 font-label">© 2024 DreamCoach. Navigate your subconscious.</p>
-    <div class="flex flex-wrap gap-4 justify-center">
-      <a href="/about.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">About</a>
-      <a href="/support.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">Support</a>
-      <a href="/privacy.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">Privacy</a>
-      <a href="/terms.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">Terms</a>
-    </div>
-  </div>
-</footer>
-  <script src="/js/mobile-nav.js?v=2" type="module"></script>
-<script src="/js/native-overrides.js"></script>
+    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+      if (document.getElementById('deleteConfirmInput').value.trim() !== 'DELETE') {
+        showToast('Please type DELETE in uppercase to confirm.', 'warning');
+        return;
+      }
+      deleteModal.close();
+      showToast('Deleting your account…');
+      try {
+        const dreamsSnap = await getDocs(query(collection(db, 'dreams'), where('userId', '==', currentUser.uid)));
+        await Promise.all(dreamsSnap.docs.map((d) => deleteDoc(d.ref)));
+        await deleteDoc(doc(db, 'users', currentUser.uid));
+        await deleteUser(currentUser);
+        location.href = '/?deleted=true';
+      } catch (err) {
+        showToast('Security check required: please sign out, sign back in, and try again.', 'error');
+      }
+    });
+  </script>
+  <script src="/js/native-overrides.js"></script>
 </body>
 </html>

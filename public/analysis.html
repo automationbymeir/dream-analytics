@@ -1,408 +1,606 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-5QQXB6LT');</script>
-<!-- End Google Tag Manager -->
-<meta name="google-site-verification" content="rxlrzAGYJ8qp3rSjZ-z_YzOgJtC9WUFFjq22l1RJMqw" />
-
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>DreamCoach – Pattern Analysis</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Manrope:wght@200..800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container-low":"#1b192d","on-surface-variant":"#ccc3d8","primary-fixed":"#eaddff","surface-dim":"#131124",primary:"#7C3AED","on-surface":"#e4dffb","outline-variant":"#4a4455","surface-container-high":"#2a283c","on-background":"#e4dffb","secondary-container":"#af8d11","primary-fixed-dim":"#d2bbff","tertiary-container":"#844abe",tertiary:"#ddb8ff","surface-tint":"#d2bbff","on-primary-fixed":"#25005a","surface-container":"#1f1d31","on-secondary":"#3c2f00","surface-bright":"#39374c","on-secondary-container":"#342800","inverse-primary":"#732ee4","error-container":"#93000a",outline:"#958da1",surface:"#131124","primary-container":"#7c3aed",background:"#131124","tertiary-fixed":"#f0dbff","secondary-fixed-dim":"#e9c349","surface-container-highest":"#353247","on-primary-container":"#ede0ff","inverse-on-surface":"#302e43","on-tertiary-container":"#f2e0ff",error:"#ffb4ab","on-primary-fixed-variant":"#5a00c6","surface-container-lowest":"#0e0c1f","on-error":"#690005","surface-variant":"#353247","inverse-surface":"#e4dffb","on-primary":"#3f008e","on-error-container":"#ffdad6",secondary:"#e9c349","secondary-fixed":"#ffe088"},borderRadius:{DEFAULT:"0.5rem",lg:"1rem",xl:"1.5rem",full:"9999px"},fontFamily:{headline:["EB Garamond","serif"],body:["Newsreader","serif"],label:["Manrope","sans-serif"],display:["EB Garamond","serif"]}}}}</script>
-<style>
-  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-  .glass-card { background: rgba(53,50,71,0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
-  .ghost-border { border: 1px solid rgba(74,68,85,0.35); }
-  .celestial-bg { background: radial-gradient(circle at 50% 50%, #1b192d 0%, #131124 100%); }
-  .input-dream { background: rgba(14,12,31,0.7); border: 1px solid rgba(74,68,85,0.4); color: #e4dffb; }
-  .input-dream:focus { outline: none; border-color: rgba(124,58,237,0.5); box-shadow: 0 0 12px rgba(124,58,237,0.15); }
-  .input-dream::placeholder { color: rgba(149,141,161,0.5); }
-</style>
+  <script src="/js/app-router.js?v=8"></script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5QQXB6LT');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light"/>
+  <meta name="google-site-verification" content="rxlrzAGYJ8qp3rSjZ-z_YzOgJtC9WUFFjq22l1RJMqw"/>
+  <title>Personal Symbol Atlas &amp; Pattern Studio | DreamCoach</title>
+  <meta name="description" content="Explore your auto-built Personal Symbol Atlas, personal Lucid Dream Sign, and longitudinal pattern synthesis across your DreamCoach journal."/>
+  <link rel="canonical" href="https://www.dream-analytics.com/analysis.html"/>
+  <link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/analysis.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/analysis.html"/>
+  <link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/analysis.html"/>
+  <link rel="icon" href="/favicon.ico" sizes="48x48"/>
+  <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48x48.png"/>
+  <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96x96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192x192.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="DreamCoach"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:locale:alternate" content="he_IL"/>
+  <meta property="og:title" content="Personal Symbol Atlas &amp; Pattern Studio | DreamCoach"/>
+  <meta property="og:description" content="Explore your auto-built Personal Symbol Atlas, personal Lucid Dream Sign, and longitudinal pattern synthesis across your DreamCoach journal."/>
+  <meta property="og:url" content="https://www.dream-analytics.com/analysis.html"/>
+  <meta property="og:image" content="https://www.dream-analytics.com/img/og-lucid-dawn.jpg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=8"/>
+  <style>
+    .studio-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid rgba(17, 20, 32, 0.14);
+      background: #ffffff !important;
+      color: #465066 !important;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .studio-tab-btn:hover {
+      border-color: #111420 !important;
+      color: #111420 !important;
+    }
+    .studio-tab-btn[aria-selected="true"] {
+      background: #111420 !important;
+      border-color: #111420 !important;
+      color: #ffffff !important;
+      box-shadow: 0 10px 22px -10px rgba(17, 20, 32, 0.35);
+    }
+    .studio-tab-btn[aria-selected="true"] span {
+      color: #ffffff !important;
+    }
+    .symbol-node {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .symbol-node[aria-pressed="true"] {
+      border-color: #2e466e !important;
+      background: #f2f5fa !important;
+      box-shadow: 0 0 0 2px rgba(46, 70, 110, 0.14);
+    }
+    .dark-insight-box,
+    .dark-insight-box p {
+      color: #f3f5f9 !important;
+    }
+  </style>
 </head>
-<body class="bg-surface font-body text-on-surface min-h-screen celestial-bg">
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+<body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-<!-- Navbar -->
-<nav class="fixed top-0 w-full z-50 bg-[#131124]/80 backdrop-blur-xl border-b border-white/5 flex justify-between items-center px-6 md:px-8 h-16">
-  <div class="flex items-center gap-6 md:gap-8">
-    <a href="/" class="text-xl font-bold italic text-[#d2bbff] font-headline">🌙 DreamCoach</a>
-    <div class="hidden md:flex items-center gap-5">
-      <a href="/dashboard.html" class="text-[#e4dffb]/60 font-label text-sm hover:text-[#d2bbff] transition-colors">Dashboard</a>
-      <a href="/" class="text-[#e4dffb]/60 font-label text-sm hover:text-[#d2bbff] transition-colors">New Dream</a>
-      <a href="/analysis.html" class="text-[#d2bbff] border-b-2 border-[#d2bbff] pb-0.5 font-label text-sm">Analysis</a>
-      <a href="/pricing.html" class="text-[#e4dffb]/60 font-label text-sm hover:text-[#d2bbff] transition-colors">Pricing</a>
-      <a href="/settings.html" class="text-[#e4dffb]/60 font-label text-sm hover:text-[#d2bbff] transition-colors">Settings</a>
-    </div>
-  </div>
-  <div class="flex items-center gap-3">
-    <button id="logoutBtn" class="text-[#e4dffb]/50 hover:text-amber-400 font-label text-sm transition-colors px-3 py-1 rounded-lg hover:bg-white/5">
-      <span class="material-symbols-outlined text-base align-middle mr-1">logout</span>Sign Out
-    </button>
-  </div>
-</nav>
-
-<main class="pt-24 pb-20 px-4 md:px-8 lg:px-12 max-w-7xl mx-auto">
-
-  <!-- Header -->
-  <header class="mb-12 flex flex-col items-center text-center">
-    <div class="flex items-center gap-3 mb-3">
-      <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1;">auto_awesome</span>
-      <h1 class="text-4xl md:text-6xl font-display text-on-surface italic font-medium tracking-tight">Dream Pattern Analysis</h1>
-      <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1;">auto_awesome</span>
-    </div>
-    <p class="text-on-surface-variant font-label max-w-2xl text-sm md:text-base">Decrypting the persistent echoes of your subconscious through celestial alignment and emotional resonance.</p>
-  </header>
-
-  <!-- ═══ FREE PAYWALL ═══ -->
-  <div id="paywallSection" class="hidden max-w-xl mx-auto">
-    <div class="glass-card ghost-border rounded-3xl p-10 text-center relative overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-br from-secondary-container/10 to-transparent pointer-events-none"></div>
-      <div class="relative z-10">
-        <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-secondary/10 flex items-center justify-center">
-          <span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings:'FILL' 1;">lock</span>
-        </div>
-        <span class="inline-block mb-4 font-label text-[10px] uppercase tracking-widest bg-secondary text-on-secondary px-3 py-1 rounded-full font-bold">Pro Only</span>
-        <h2 class="font-headline text-3xl italic text-on-surface mb-3">Unlock Deep Pattern Insights</h2>
-        <p class="text-on-surface-variant font-label text-sm mb-8 leading-relaxed max-w-sm mx-auto">
-          Analyze recurring themes, emotional patterns, and dream symbols across weeks and months of your journal — powered by advanced Jungian AI.
-        </p>
-        <a href="/pricing.html" class="inline-block w-full py-4 bg-gradient-to-br from-primary to-primary-container text-on-primary font-label font-bold rounded-full shadow-[0_20px_40px_rgba(124,58,237,0.25)] hover:scale-[1.02] active:scale-95 transition-all">
-          Upgrade to Pro from $20/mo
+  <nav aria-label="Primary" class="dc-header">
+    <div class="dc-header-inner">
+      <div></div>
+      <div class="dc-header-center">
+        <a href="/" class="dc-brand">
+          <img src="/img/logo-crescent.png" alt="" width="34" height="34" class="dc-brand-logo"/>
+          <span class="dc-brand-text" dir="ltr"><strong>Dream</strong><span>Coach</span></span>
         </a>
-        <p class="mt-4 text-on-surface-variant/50 font-label text-xs italic">30-day money-back guarantee</p>
       </div>
+      <div></div>
     </div>
-  </div>
+  </nav>
 
-  <!-- ═══ PRO ANALYSIS SECTION ═══ -->
-  <div id="analysisSection" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-11 space-y-8">
 
-    <!-- Left: Controls -->
-    <aside class="lg:col-span-4 space-y-8">
-      <section class="glass-card ghost-border rounded-2xl p-6 space-y-5">
-        <h3 class="font-headline text-xl text-primary italic flex items-center gap-2">
-          <span class="material-symbols-outlined text-base">calendar_month</span>Date Range
-        </h3>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="font-label text-xs uppercase tracking-widest text-on-surface-variant block mb-2">From</label>
-            <input id="dateFrom" type="date" class="w-full input-dream rounded-xl p-3 font-label text-sm transition-all"/>
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 editorial-rule-b">
+      <div class="space-y-1.5">
+        <p class="font-mono-meta text-[#2E466E] m-0">LONGITUDINAL DEPTH STUDIO · PRO SUITE</p>
+        <h1 class="font-headline text-4xl md:text-5xl text-[#111420] m-0">
+          Personal Symbol Atlas &amp; <em class="italic text-[#2E466E]">Patterns</em>
+        </h1>
+        <p class="text-[#465066] text-sm sm:text-base m-0">
+          Decode the private visual language of your journal, discover your Lucid Dream Sign, and run custom multi-dream inquiries.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a href="/compendium.html" class="btn-ghost !py-2.5 !px-4 !text-sm">
+          <span>Dream Book (PDF)</span>
+        </a>
+        <a href="/dashboard.html" class="btn-gold !py-2.5 !px-5 !text-sm">
+          <span>Back to Journal →</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- ═══ FREE TIER PAYWALL ═══ -->
+    <section id="paywallSection" class="hidden max-w-2xl mx-auto">
+      <div class="dc-card rounded-3xl p-8 sm:p-10 text-center border border-[#2E466E]/25 space-y-5">
+        <img src="/img/logo-crescent.png" alt="" width="48" height="48" class="w-12 h-12 mx-auto object-contain"/>
+        <span class="inline-block font-mono-meta !text-[10px] bg-[#111420] text-[#FFFFFF] px-3.5 py-1 rounded-full font-bold">DREAMCOACH PRO EXCLUSIVE</span>
+        <h2 class="font-headline text-3xl sm:text-4xl text-[#111420] m-0">Uncover the Private Symbolic Language of Your Nights</h2>
+        <p class="text-[#465066] text-sm sm:text-base leading-relaxed max-w-lg mx-auto m-0">
+          Upgrade to Pro to unlock your auto-curated Personal Symbol Atlas, personal Lucid Dream Sign, interactive Gestalt symbol dialogue, clinical IRT dream re-scripting, and printable Quarterly Dream Books.
+        </p>
+        <div class="pt-2 space-y-3">
+          <a href="/pricing.html" class="btn-gold w-full sm:w-auto !px-8">Explore Pro Plans (From $16/mo) →</a>
+          <p class="text-xs text-[#6C768C] m-0">Includes unlimited reflections &amp; 3-minute continuous bedside whisper recording · Cancel anytime</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PRO WORKSPACE (2 TABS) ═══ -->
+    <div id="proStudioSection" class="hidden space-y-7">
+
+      <!-- Tab Switcher -->
+      <div role="tablist" aria-label="Pro depth tools" class="flex flex-wrap items-center gap-2">
+        <button type="button" role="tab" id="tabBtnAtlas" aria-selected="true" onclick="switchStudioTab('atlas')" class="studio-tab-btn">
+          <span>01 · Personal Symbol Atlas &amp; Lucid Dream Sign</span>
+        </button>
+        <button type="button" role="tab" id="tabBtnTrends" aria-selected="false" onclick="switchStudioTab('trends')" class="studio-tab-btn">
+          <span>02 · Custom Multi-Dream Pattern Inquiry</span>
+        </button>
+      </div>
+
+      <!-- ─── TAB 1: PERSONAL SYMBOL ATLAS ─── -->
+      <section id="tabPanelAtlas" role="tabpanel" aria-labelledby="tabBtnAtlas" class="space-y-6">
+
+        <div id="atlasLoading" class="dc-card rounded-3xl p-12 text-center space-y-3">
+          <span class="material-symbols-outlined animate-spin text-3xl text-[#2E466E] inline-block" aria-hidden="true">progress_activity</span>
+          <h2 class="font-headline text-3xl text-[#111420] m-0">Curating your Personal Symbol Atlas…</h2>
+          <p class="text-sm text-[#6C768C] m-0">Synthesizing recurring motifs, waking emotions, and day-residue correlations</p>
+        </div>
+
+        <div id="atlasEmpty" class="hidden dc-card rounded-3xl p-10 text-center max-w-xl mx-auto space-y-4">
+          <img src="/img/logo-crescent.png" alt="" width="44" height="44" class="w-11 h-11 mx-auto object-contain"/>
+          <h2 class="font-headline text-3xl text-[#111420] m-0">Record your first dream to build your Atlas</h2>
+          <p class="text-sm text-[#465066] m-0">Once dreams are saved in your journal, DreamCoach maps your recurring personal motifs and their evolution over time.</p>
+          <a href="/" class="btn-gold">Record a Dream →</a>
+        </div>
+
+        <div id="atlasContent" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left 5 Cols -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="dc-card rounded-3xl p-6 space-y-4">
+              <div class="flex items-baseline justify-between border-b border-[#111420]/10 pb-3.5">
+                <div>
+                  <p id="atlasMetaCount" class="font-mono-meta text-[#2E466E] m-0">AUTO-INDEXED FROM YOUR JOURNAL</p>
+                  <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] m-0 mt-0.5">Your Recurring Symbols</h2>
+                </div>
+                <button type="button" id="refreshAtlasBtn" onclick="loadSymbolAtlas(true)" class="dc-lang-btn !py-1 !px-3 !min-h-[30px] !text-xs cursor-pointer">
+                  <span>Refresh</span>
+                </button>
+              </div>
+
+              <div id="atlasSymbolsList" class="space-y-2.5"></div>
+
+              <div id="lucidCueBox" class="rounded-2xl p-4 bg-[#F6F8FB] border border-[#111420]/10 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-meta text-[#2E466E]">PERSONAL LUCID DREAM SIGN</span>
+                  <span class="text-[11px] font-semibold text-[#2B5C6B]">Active Cue</span>
+                </div>
+                <strong id="lucidCueTitle" class="block text-sm text-[#111420]"></strong>
+                <p id="lucidCuePractice" class="text-xs text-[#465066] leading-relaxed m-0"></p>
+              </div>
+            </div>
+
+            <div id="dayResidueInsightCard" class="dark-insight-box rounded-3xl p-5 sm:p-6 bg-[#111420] text-white space-y-1.5">
+              <span class="font-mono-meta text-[#9DC0DF]">WAKING DAY-RESIDUE CORRELATION</span>
+              <p id="dayResidueInsightText" class="text-xs sm:text-sm leading-relaxed m-0"></p>
+            </div>
           </div>
-          <div>
-            <label class="font-label text-xs uppercase tracking-widest text-on-surface-variant block mb-2">To</label>
-            <input id="dateTo" type="date" class="w-full input-dream rounded-xl p-3 font-label text-sm transition-all"/>
+
+          <!-- Right 7 Cols -->
+          <div class="lg:col-span-7 dc-card rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[#111420]/10 pb-5">
+              <div class="space-y-1">
+                <p id="symDetailKicker" class="font-mono-meta text-[#2B5C6B] m-0"></p>
+                <h3 id="symDetailTitle" class="font-headline text-3xl sm:text-4xl text-[#111420] m-0"></h3>
+              </div>
+              <span id="symDetailBadge" class="px-3 py-1 rounded-full bg-[#2B5C6B]/10 border border-[#2B5C6B]/25 text-[#2B5C6B] text-xs font-semibold"></span>
+            </div>
+
+            <p id="symDetailMeaning" class="text-[15px] text-[#111420] leading-relaxed m-0"></p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="rounded-2xl p-3.5 bg-[#F6F8FB] border border-[#111420]/8">
+                <span class="block font-mono-meta !text-[10px] text-[#6C768C]">WAKING EMOTION</span>
+                <strong id="symStatEmotion" class="text-sm text-[#111420] mt-1 block"></strong>
+              </div>
+              <div class="rounded-2xl p-3.5 bg-[#F6F8FB] border border-[#111420]/8">
+                <span class="block font-mono-meta !text-[10px] text-[#6C768C]">WAKING TRIGGER</span>
+                <strong id="symStatTrigger" class="text-sm text-[#111420] mt-1 block"></strong>
+              </div>
+              <div class="rounded-2xl p-3.5 bg-[#F6F8FB] border border-[#111420]/8">
+                <span class="block font-mono-meta !text-[10px] text-[#6C768C]">JUNGIAN ARCHETYPE</span>
+                <strong id="symStatArchetype" class="text-sm text-[#2E466E] mt-1 block"></strong>
+              </div>
+            </div>
+
+            <div class="space-y-3 pt-1">
+              <span class="block font-mono-meta text-[#6C768C]">APPEARANCES ACROSS YOUR JOURNAL</span>
+              <div id="symTimelineList" class="space-y-2.5"></div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="glass-card ghost-border rounded-2xl p-6 space-y-5">
-        <h3 class="font-headline text-xl text-primary italic flex items-center gap-2">
-          <span class="material-symbols-outlined text-base">psychology_alt</span>Analysis Inquiry
-        </h3>
-        <div class="flex flex-wrap gap-2">
-          <button class="prompt-template font-label text-xs px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/30 text-on-surface-variant hover:text-on-surface hover:border-primary/40 transition-all"
-            data-prompt="What are the most recurring themes and symbols in my dreams?">Recurring Themes</button>
-          <button class="prompt-template font-label text-xs px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/30 text-on-surface-variant hover:text-on-surface hover:border-primary/40 transition-all"
-            data-prompt="What emotions appear most frequently in my dreams and what might they indicate?">Emotional Patterns</button>
-          <button class="prompt-template font-label text-xs px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/30 text-on-surface-variant hover:text-on-surface hover:border-primary/40 transition-all"
-            data-prompt="From a Jungian perspective, what archetypes and shadow elements appear in my dreams?">Jungian Archetypes</button>
-          <button class="prompt-template font-label text-xs px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/30 text-on-surface-variant hover:text-on-surface hover:border-primary/40 transition-all"
-            data-prompt="What personal growth opportunities do my dreams suggest?">Growth Insights</button>
+      <!-- ─── TAB 2: CUSTOM MULTI-DREAM PATTERN INQUIRY ─── -->
+      <section id="tabPanelTrends" role="tabpanel" aria-labelledby="tabBtnTrends" hidden class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <aside class="lg:col-span-4 space-y-6">
+          <section class="dc-card rounded-2xl p-6 space-y-4">
+            <h2 class="font-headline text-2xl text-[#111420] m-0">Time Horizon</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="dateFrom" class="block font-mono-meta text-[#6C768C] mb-1.5">FROM</label>
+                <input id="dateFrom" type="date" class="w-full input-dream rounded-xl px-3 py-2.5 text-sm"/>
+              </div>
+              <div>
+                <label for="dateTo" class="block font-mono-meta text-[#6C768C] mb-1.5">TO</label>
+                <input id="dateTo" type="date" class="w-full input-dream rounded-xl px-3 py-2.5 text-sm"/>
+              </div>
+            </div>
+          </section>
+
+          <section class="dc-card rounded-2xl p-6 space-y-4">
+            <h2 class="font-headline text-2xl text-[#111420] m-0">Analytical Lens</h2>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="prompt-template waking-state-pill !text-xs"
+                data-prompt="What are the most prominent recurring symbols and motifs across my dreams?">Recurring motifs</button>
+              <button type="button" class="prompt-template waking-state-pill !text-xs"
+                data-prompt="Which emotions appear most often in my dreams and how have they shifted?">Emotional trajectory</button>
+              <button type="button" class="prompt-template waking-state-pill !text-xs"
+                data-prompt="What Jungian archetypes and Shadow themes emerge across my dream entries?">Jungian archetypes</button>
+              <button type="button" class="prompt-template waking-state-pill !text-xs"
+                data-prompt="How do my waking day-residue events correlate with my dream imagery?">Waking correlations</button>
+            </div>
+
+            <div>
+              <label for="analysisPrompt" class="block font-mono-meta text-[#6C768C] mb-1.5">INQUIRY</label>
+              <textarea id="analysisPrompt" rows="4" placeholder="Choose a template above or ask any custom question across your dreams…"
+                class="w-full input-dream rounded-2xl p-4 text-sm"></textarea>
+            </div>
+
+            <button type="button" id="runBtn" class="btn-gold w-full disabled:opacity-50">
+              <span>Run Pattern Synthesis →</span>
+            </button>
+
+            <div class="flex flex-col gap-2">
+              <button type="button" id="exportBtn" class="hidden btn-ghost w-full !text-sm">
+                <span>Export Report (.txt)</span>
+              </button>
+              <button type="button" id="newAnalysisBtn" class="hidden text-xs font-semibold text-[#2E466E] hover:underline py-2 cursor-pointer bg-transparent border-0">
+                ← Start a new inquiry
+              </button>
+            </div>
+          </section>
+        </aside>
+
+        <div class="lg:col-span-8 space-y-6">
+          <section class="dc-card rounded-3xl p-6 sm:p-8 space-y-4">
+            <div>
+              <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] m-0">Monthly Recording Cadence</h2>
+              <p class="text-xs text-[#6C768C] m-0">Journal entries over the past 6 months</p>
+            </div>
+            <div class="w-full h-56 sm:h-64">
+              <canvas id="monthlyTrendsChart" aria-label="Monthly dream frequency chart"></canvas>
+            </div>
+          </section>
+
+          <div id="analysisLoader" class="hidden dc-card rounded-3xl p-14 text-center space-y-3">
+            <span class="material-symbols-outlined animate-spin text-3xl text-[#2E466E] inline-block" aria-hidden="true">progress_activity</span>
+            <h3 class="font-headline text-3xl text-[#111420] m-0">Tracing threads across your journal…</h3>
+            <p class="text-[#6C768C] text-sm m-0">Synthesizing symbols, feelings, and archetypes across your selected horizon</p>
+          </div>
+
+          <section id="resultsCard" class="hidden dc-card rounded-3xl p-6 sm:p-8 space-y-5 border border-[#2E466E]/25">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#111420]/12 pb-4">
+              <div>
+                <div class="font-mono-meta text-[#2E466E]">LONGITUDINAL PATTERN REPORT</div>
+                <p id="resultsMeta" class="text-xs text-[#6C768C] mt-1 m-0"></p>
+              </div>
+              <button type="button" id="copyResultsBtn" class="dc-lang-btn cursor-pointer">
+                <span>Copy Report</span>
+              </button>
+            </div>
+            <div class="rounded-2xl p-5 sm:p-6 bg-[#F6F8FB] border border-[#111420]/10">
+              <div id="resultsText"></div>
+            </div>
+          </section>
+
+          <div id="emptyResults" class="dc-card rounded-3xl p-12 text-center space-y-2">
+            <h3 class="font-headline text-3xl text-[#111420] m-0">Custom Longitudinal Inquiry</h3>
+            <p class="text-[#465066] text-sm max-w-md mx-auto m-0">
+              Select a date horizon and inquiry on the left to synthesize patterns across up to 50 dreams.
+            </p>
+          </div>
         </div>
-        <textarea id="analysisPrompt" rows="4" placeholder="Or write your own question about your dream patterns…"
-          class="w-full input-dream rounded-2xl p-4 font-body text-sm resize-none transition-all placeholder:italic"></textarea>
-        <button id="runBtn"
-          class="w-full py-4 bg-gradient-to-br from-primary to-primary-container text-on-primary font-label font-bold rounded-full shadow-[0_20px_40px_rgba(124,58,237,0.2)] hover:scale-[1.02] active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
-          <span class="material-symbols-outlined align-middle mr-2 text-sm" style="font-variation-settings:'FILL' 1;">auto_awesome</span>
-          Analyze Patterns
-        </button>
-        <button id="exportBtn" class="hidden w-full py-3 glass-card ghost-border rounded-full font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors">
-          <span class="material-symbols-outlined align-middle mr-1 text-sm">download</span>Export Analysis
-        </button>
-        <button id="newAnalysisBtn" class="hidden w-full py-3 font-label text-sm text-primary hover:underline transition-colors">
-          ← New Analysis
-        </button>
       </section>
-    </aside>
 
-    <!-- Right: Results -->
-    <div class="lg:col-span-8 space-y-6">
-
-      <!-- Monthly Trends Chart -->
-      <div class="glass-card ghost-border rounded-3xl p-8 lg:p-10 relative overflow-hidden">
-        <div class="absolute -top-20 -right-20 w-56 h-56 bg-primary/5 rounded-full blur-[80px]"></div>
-        <div class="relative z-10">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="font-headline text-2xl text-on-surface italic">Monthly Trends</h3>
-            <span class="material-symbols-outlined text-secondary">monitoring</span>
-          </div>
-          <div class="w-full h-64">
-            <canvas id="monthlyTrendsChart"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- Loader -->
-      <div id="analysisLoader" class="hidden glass-card ghost-border rounded-3xl p-16 text-center">
-        <div class="w-20 h-20 mx-auto mb-6 relative">
-          <div class="absolute inset-0 rounded-full bg-primary/20 animate-ping"></div>
-          <div class="absolute inset-2 rounded-full bg-primary/30 animate-pulse"></div>
-          <span class="material-symbols-outlined absolute inset-0 flex items-center justify-center text-4xl text-primary" style="font-variation-settings:'FILL' 1;">bedtime</span>
-        </div>
-        <h3 class="font-headline text-2xl italic text-on-surface mb-2">Consulting the collective unconscious…</h3>
-        <p class="font-body text-on-surface-variant italic text-sm">This may take a moment</p>
-      </div>
-
-      <!-- Results -->
-      <div id="resultsCard" class="hidden glass-card ghost-border rounded-[2rem] p-8 lg:p-10 relative overflow-hidden">
-        <div class="absolute -top-20 -right-20 w-56 h-56 bg-primary/5 rounded-full blur-[80px]"></div>
-        <div class="relative z-10">
-          <div class="flex items-center gap-2 text-primary font-label text-xs uppercase tracking-[0.2em] mb-4">
-            <span class="w-6 h-[1px] bg-primary/40"></span>AI Pattern Analysis
-          </div>
-          <p id="resultsMeta" class="font-label text-xs text-on-surface-variant mb-6 italic"></p>
-          <div class="bg-surface-container-lowest/50 rounded-2xl p-6 border border-outline-variant/20">
-            <p id="resultsText" class="font-body text-on-surface leading-relaxed whitespace-pre-wrap text-base"></p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Empty state placeholder -->
-      <div id="emptyResults" class="glass-card ghost-border rounded-3xl p-12 text-center">
-        <span class="material-symbols-outlined text-5xl text-primary/30 block mb-4" style="font-variation-settings:'FILL' 1;">search_insights</span>
-        <h3 class="font-headline text-2xl italic text-on-surface mb-2">Ready to explore your patterns</h3>
-        <p class="font-body text-on-surface-variant text-sm italic">Select a date range and inquiry, then run the analysis to reveal the hidden currents of your subconscious.</p>
-      </div>
     </div>
-  </div>
+  </main>
 
-</main>
+  <footer class="dc-footer"></footer>
 
-<!-- Decorative glows -->
-<div class="fixed top-1/4 -left-32 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none z-[-1]"></div>
-<div class="fixed bottom-0 right-0 w-[600px] h-[600px] bg-primary-container/5 rounded-full blur-[150px] pointer-events-none z-[-1]"></div>
+  <script type="module">
+    import { fns, db } from '/js/firebase-config.js';
+    import { initAuthGuard, isPro, getUserData } from '/js/auth.js';
+    import { showToast, formatAnalysisHTML, escapeHTML } from '/js/ui-shell.js?v=8';
+    import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
+    import { collection, query, where, getDocs } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
 
-<!-- Toast -->
-<div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+    let lastResult = null;
+    let currentAtlas = null;
 
-<script type="module">
-  import { fns, db } from './js/firebase-config.js';
-  import { initAuthGuard, logout, isPro, getUserData } from './js/auth.js';
-  import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
-  import { collection, query, where, getDocs } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
+    window.switchStudioTab = function(tab) {
+      const isAtlas = tab === 'atlas';
+      document.getElementById('tabBtnAtlas').setAttribute('aria-selected', String(isAtlas));
+      document.getElementById('tabBtnTrends').setAttribute('aria-selected', String(!isAtlas));
+      document.getElementById('tabPanelAtlas').hidden = !isAtlas;
+      document.getElementById('tabPanelTrends').hidden = isAtlas;
+    };
 
-  function showToast(msg, type = 'default') {
-    const c = document.getElementById('toast-container');
-    const t = document.createElement('div');
-    t.className = `pointer-events-auto px-6 py-3 rounded-full font-label text-sm font-medium shadow-xl backdrop-blur-sm transition-all duration-300 max-w-sm text-center ${
-      type === 'error' ? 'bg-red-500/90 text-white' :
-      type === 'warning' ? 'bg-amber-500/90 text-indigo-950' :
-      'bg-violet-700/90 text-white border border-violet-500/30'
-    }`;
-    t.innerHTML = msg;
-    c.appendChild(t);
-    setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, 5000);
-  }
-
-  initAuthGuard(async (user) => {
-    if (!user) return;
-    const userData = await getUserData(user.uid);
-    if (isPro(userData)) {
-      document.getElementById('paywallSection').classList.add('hidden');
-      document.getElementById('analysisSection').classList.remove('hidden');
-      initDateDefaults();
-      await loadMonthlyTrends(user.uid);
-    } else {
-      document.getElementById('paywallSection').classList.remove('hidden');
-      document.getElementById('analysisSection').classList.add('hidden');
-    }
-  });
-
-  function initDateDefaults() {
-    const today = new Date();
-    const threeMonthsAgo = new Date();
-    threeMonthsAgo.setMonth(today.getMonth() - 3);
-    const fmt = d => d.toISOString().split('T')[0];
-    document.getElementById('dateTo').value   = fmt(today);
-    document.getElementById('dateFrom').value = fmt(threeMonthsAgo);
-  }
-
-  async function loadMonthlyTrends(uid) {
-    const now = new Date();
-    const sixMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 5, 1);
-    const qStr = `${sixMonthsAgo.getFullYear()}-${String(sixMonthsAgo.getMonth()+1).padStart(2,'0')}-01`;
-    
-    // We fetch dreams from the last 6 months
-    const q = query(collection(db, 'dreams'), where('userId', '==', uid), where('dreamDate', '>=', qStr));
-    const snap = await getDocs(q);
-    
-    const counts = {};
-    for (let i = 0; i < 6; i++) {
-      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-      const key = d.toLocaleString('default', { month: 'short', year: '2-digit' });
-      counts[key] = 0;
-    }
-    
-    snap.forEach(doc => {
-      const data = doc.data();
-      const dateStr = data.dreamDate;
-      if (dateStr) {
-        const d = new Date(dateStr);
-        const key = d.toLocaleString('default', { month: 'short', year: '2-digit' });
-        if (counts[key] !== undefined) counts[key]++;
-      } else if (data.timestamp) {
-        const d = data.timestamp.toDate();
-        const key = d.toLocaleString('default', { month: 'short', year: '2-digit' });
-        if (counts[key] !== undefined) counts[key]++;
+    initAuthGuard(async (user) => {
+      if (!user) return;
+      const userData = await getUserData(user.uid);
+      if (isPro(userData)) {
+        document.getElementById('paywallSection').classList.add('hidden');
+        document.getElementById('proStudioSection').classList.remove('hidden');
+        initDateDefaults();
+        loadMonthlyTrends(user.uid);
+        await window.loadSymbolAtlas(false);
+      } else {
+        document.getElementById('paywallSection').classList.remove('hidden');
+        document.getElementById('proStudioSection').classList.add('hidden');
       }
     });
 
-    const labels = Object.keys(counts).reverse();
-    const data = Object.values(counts).reverse();
-    
-    const ctx = document.getElementById('monthlyTrendsChart');
-    if (window.trendsChart) window.trendsChart.destroy();
-    
-    window.trendsChart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: labels,
-        datasets: [{
-          label: 'Dreams Recorded',
-          data: data,
-          borderColor: '#d2bbff',
-          backgroundColor: 'rgba(210, 187, 255, 0.1)',
-          tension: 0.4,
-          fill: true,
-          pointBackgroundColor: '#e9c349',
-          pointBorderColor: '#1b192d',
-          pointBorderWidth: 2,
-          pointRadius: 4
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          y: {
-            beginAtZero: true,
-            ticks: { color: 'rgba(228, 223, 251, 0.5)', stepSize: 1 },
-            grid: { color: 'rgba(228, 223, 251, 0.05)' },
-            border: { display: false }
-          },
-          x: {
-            ticks: { color: 'rgba(228, 223, 251, 0.5)' },
-            grid: { display: false },
-            border: { display: false }
-          }
+    window.loadSymbolAtlas = async function(forceRefresh = false) {
+      const loadingEl = document.getElementById('atlasLoading');
+      const emptyEl = document.getElementById('atlasEmpty');
+      const contentEl = document.getElementById('atlasContent');
+      const refreshBtn = document.getElementById('refreshAtlasBtn');
+
+      loadingEl.classList.remove('hidden');
+      emptyEl.classList.add('hidden');
+      contentEl.classList.add('hidden');
+      if (refreshBtn) refreshBtn.disabled = true;
+
+      try {
+        const fn = httpsCallable(fns, 'generateSymbolAtlas');
+        const res = await fn({ language: 'en', forceRefresh });
+        currentAtlas = res.data.atlas;
+        const count = res.data.dreamCount || 0;
+        document.getElementById('atlasMetaCount').textContent = `AUTO-INDEXED FROM ${count} JOURNAL ${count === 1 ? 'ENTRY' : 'ENTRIES'}`;
+        renderAtlas(currentAtlas);
+        loadingEl.classList.add('hidden');
+        contentEl.classList.remove('hidden');
+        if (forceRefresh) showToast('Personal Symbol Atlas refreshed.', 'success');
+      } catch (err) {
+        loadingEl.classList.add('hidden');
+        if (err.code === 'functions/not-found' || (err.message && err.message.includes('Record at least one dream'))) {
+          emptyEl.classList.remove('hidden');
+        } else {
+          emptyEl.classList.remove('hidden');
+          showToast(err.message || 'Could not load Symbol Atlas right now.', 'error');
+        }
+      } finally {
+        if (refreshBtn) refreshBtn.disabled = false;
+      }
+    };
+
+    function renderAtlas(atlas) {
+      const listEl = document.getElementById('atlasSymbolsList');
+      const symbols = Array.isArray(atlas?.symbols) ? atlas.symbols : [];
+      const dotColors = ['#2B5C6B', '#C4684F', '#2E466E', '#6C768C', '#2B5C6B'];
+
+      listEl.innerHTML = symbols.map((s, idx) => `
+        <button type="button" data-sym-idx="${idx}" aria-pressed="${idx === 0 ? 'true' : 'false'}"
+          class="symbol-node w-full text-left p-4 rounded-2xl border border-[#111420]/10 bg-white flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full" style="background:${dotColors[idx % dotColors.length]}"></span>
+              <span class="font-semibold text-sm text-[#111420]">${escapeHTML(s.title)}</span>
+            </div>
+            <p class="text-xs text-[#6C768C] m-0 mt-1">${escapeHTML(s.subtitle)}</p>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="block font-headline text-2xl text-[#111420] leading-none">${escapeHTML(s.count)}</span>
+            <span class="text-[11px] text-[#6C768C]">${Number(s.count) === 1 ? 'dream' : 'dreams'}</span>
+          </div>
+        </button>
+      `).join('');
+
+      listEl.querySelectorAll('button[data-sym-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => selectAtlasSymbol(Number(btn.dataset.symIdx)));
+      });
+
+      document.getElementById('lucidCueTitle').textContent = atlas?.lucidDreamSign?.title || '';
+      document.getElementById('lucidCuePractice').textContent = atlas?.lucidDreamSign?.practice || '';
+      document.getElementById('dayResidueInsightText').textContent = atlas?.dayResidueInsight || '';
+
+      if (symbols.length > 0) selectAtlasSymbol(0);
+    }
+
+    function selectAtlasSymbol(idx) {
+      const symbols = currentAtlas?.symbols || [];
+      const s = symbols[idx];
+      if (!s) return;
+      document.querySelectorAll('#atlasSymbolsList button[data-sym-idx]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(Number(b.dataset.symIdx) === idx));
+      });
+      document.getElementById('symDetailKicker').textContent = s.kicker || 'PERSONAL MEANING IN YOUR JOURNAL';
+      document.getElementById('symDetailTitle').textContent = s.title || '';
+      document.getElementById('symDetailBadge').textContent = s.badge || '';
+      document.getElementById('symDetailMeaning').textContent = s.personalMeaning || '';
+      document.getElementById('symStatEmotion').textContent = s.wakingEmotion || '';
+      document.getElementById('symStatTrigger').textContent = s.wakingTrigger || '';
+      document.getElementById('symStatArchetype').textContent = s.archetype || '';
+
+      const timeline = document.getElementById('symTimelineList');
+      timeline.innerHTML = (s.occurrences || []).map((occ) => {
+        const thumb = occ.imageUrl
+          ? `<img src="${escapeHTML(occ.imageUrl)}" alt="" class="w-16 h-12 rounded-xl object-cover shrink-0 border border-[#111420]/10"/>`
+          : `<div class="w-16 h-12 rounded-xl bg-[#F2F5FA] border border-[#111420]/10 flex items-center justify-center shrink-0"><img src="/img/logo-crescent.png" alt="" class="w-6 h-6 object-contain opacity-70"/></div>`;
+        return `
+          <div class="p-4 rounded-2xl border border-[#111420]/10 bg-white flex items-start justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-xs font-semibold text-[#2E466E]">${escapeHTML(occ.date)}</span>
+              <p dir="auto" class="text-sm text-[#465066] m-0">"${escapeHTML(occ.quote)}"</p>
+            </div>
+            ${thumb}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function initDateDefaults() {
+      const today = new Date();
+      const threeMonthsAgo = new Date();
+      threeMonthsAgo.setMonth(today.getMonth() - 3);
+      const fmt = (d) => d.toISOString().split('T')[0];
+      document.getElementById('dateTo').value = fmt(today);
+      document.getElementById('dateFrom').value = fmt(threeMonthsAgo);
+    }
+
+    async function loadMonthlyTrends(uid) {
+      const now = new Date();
+      const sixMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 5, 1);
+      const qStr = `${sixMonthsAgo.getFullYear()}-${String(sixMonthsAgo.getMonth() + 1).padStart(2, '0')}-01`;
+      const q = query(collection(db, 'dreams'), where('userId', '==', uid), where('dreamDate', '>=', qStr));
+      const snap = await getDocs(q);
+
+      const counts = {};
+      for (let i = 0; i < 6; i++) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const key = d.toLocaleString('en-US', { month: 'short', year: '2-digit' });
+        counts[key] = 0;
+      }
+
+      snap.forEach((docSnap) => {
+        const data = docSnap.data();
+        const d = data.dreamDate ? new Date(data.dreamDate) : data.timestamp?.toDate?.();
+        if (d && !isNaN(d)) {
+          const key = d.toLocaleString('en-US', { month: 'short', year: '2-digit' });
+          if (counts[key] !== undefined) counts[key]++;
+        }
+      });
+
+      const labels = Object.keys(counts).reverse();
+      const data = Object.values(counts).reverse();
+      const ctx = document.getElementById('monthlyTrendsChart');
+      if (window.trendsChart) window.trendsChart.destroy();
+
+      window.trendsChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Dreams Recorded',
+            data,
+            borderColor: '#2E466E',
+            backgroundColor: 'rgba(46, 70, 110, 0.14)',
+            tension: 0.4,
+            fill: true,
+            pointBackgroundColor: '#FFFFFF',
+            pointBorderColor: '#2E466E',
+            pointBorderWidth: 2,
+            pointRadius: 4
+          }]
         },
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: 'rgba(27, 25, 45, 0.95)',
-            titleColor: '#d2bbff',
-            bodyColor: '#e4dffb',
-            borderColor: 'rgba(210, 187, 255, 0.2)',
-            borderWidth: 1,
-            padding: 10,
-            displayColors: false
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, ticks: { color: '#6C768C', stepSize: 1 }, grid: { color: 'rgba(17, 20, 32, 0.06)' }, border: { display: false } },
+            x: { ticks: { color: '#6C768C' }, grid: { display: false }, border: { display: false } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: { backgroundColor: '#111420', titleColor: '#9DC0DF', bodyColor: '#FFFFFF', padding: 10, displayColors: false }
           }
         }
+      });
+    }
+
+    document.querySelectorAll('.prompt-template').forEach((el) => {
+      el.addEventListener('click', () => {
+        document.getElementById('analysisPrompt').value = el.dataset.prompt;
+        document.getElementById('analysisPrompt').focus();
+      });
+    });
+
+    document.getElementById('runBtn').addEventListener('click', async () => {
+      const prompt = document.getElementById('analysisPrompt').value.trim();
+      const dateFrom = document.getElementById('dateFrom').value;
+      const dateTo = document.getElementById('dateTo').value;
+      if (!prompt) {
+        showToast('Please enter an inquiry or select a template above.', 'warning');
+        return;
+      }
+      document.getElementById('resultsCard').classList.add('hidden');
+      document.getElementById('emptyResults').classList.add('hidden');
+      document.getElementById('analysisLoader').classList.remove('hidden');
+      document.getElementById('exportBtn').classList.add('hidden');
+      document.getElementById('newAnalysisBtn').classList.add('hidden');
+      document.getElementById('runBtn').disabled = true;
+
+      try {
+        const analyzeDreamTrends = httpsCallable(fns, 'analyzeDreamTrends');
+        const res = await analyzeDreamTrends({ prompt, dateFrom, dateTo });
+        lastResult = res.data;
+        document.getElementById('resultsText').innerHTML = formatAnalysisHTML(lastResult.analysis);
+        document.getElementById('resultsMeta').innerHTML =
+          `Synthesized <strong>${escapeHTML(lastResult.dreamCount)}</strong> dreams &nbsp;·&nbsp; ${escapeHTML(lastResult.dateRange)}`;
+        document.getElementById('analysisLoader').classList.add('hidden');
+        document.getElementById('resultsCard').classList.remove('hidden');
+        document.getElementById('exportBtn').classList.remove('hidden');
+        document.getElementById('newAnalysisBtn').classList.remove('hidden');
+      } catch (err) {
+        document.getElementById('analysisLoader').classList.add('hidden');
+        document.getElementById('emptyResults').classList.remove('hidden');
+        showToast(err.message || 'Pattern synthesis failed. Please try again.', 'error');
+      } finally {
+        document.getElementById('runBtn').disabled = false;
       }
     });
-  }
 
-  document.querySelectorAll('.prompt-template').forEach(el => {
-    el.addEventListener('click', () => {
-      document.getElementById('analysisPrompt').value = el.dataset.prompt;
+    document.getElementById('copyResultsBtn').addEventListener('click', () => {
+      if (!lastResult?.analysis) return;
+      navigator.clipboard.writeText(lastResult.analysis);
+      showToast('Report copied to clipboard.', 'success');
     });
-  });
 
-  let lastResult = null;
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      if (!lastResult) return;
+      const content = `DreamCoach · Longitudinal Pattern Report\n${'='.repeat(42)}\nDreams Analyzed: ${lastResult.dreamCount}\nHorizon: ${lastResult.dateRange}\n${'='.repeat(42)}\n\n${lastResult.analysis}`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `dreamcoach-patterns-${new Date().toISOString().split('T')[0]}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Report downloaded.', 'success');
+    });
 
-  document.getElementById('runBtn').addEventListener('click', async () => {
-    const prompt   = document.getElementById('analysisPrompt').value.trim();
-    const dateFrom = document.getElementById('dateFrom').value;
-    const dateTo   = document.getElementById('dateTo').value;
-    if (!prompt) { showToast('Please enter an analysis prompt or choose a template.', 'warning'); return; }
-    document.getElementById('resultsCard').classList.add('hidden');
-    document.getElementById('emptyResults').classList.add('hidden');
-    document.getElementById('analysisLoader').classList.remove('hidden');
-    document.getElementById('exportBtn').classList.add('hidden');
-    document.getElementById('newAnalysisBtn').classList.add('hidden');
-    document.getElementById('runBtn').disabled = true;
-    try {
-      const analyzeDreamTrends = httpsCallable(fns, 'analyzeDreamTrends');
-      const res = await analyzeDreamTrends({ prompt, dateFrom, dateTo });
-      lastResult = res.data;
-      document.getElementById('resultsText').textContent = lastResult.analysis;
-      document.getElementById('resultsMeta').innerHTML =
-        `<strong>${lastResult.dreamCount}</strong> dreams analyzed &nbsp;·&nbsp; ${lastResult.dateRange}`;
-      document.getElementById('analysisLoader').classList.add('hidden');
-      document.getElementById('resultsCard').classList.remove('hidden');
-      document.getElementById('exportBtn').classList.remove('hidden');
-      document.getElementById('newAnalysisBtn').classList.remove('hidden');
-    } catch (err) {
-      document.getElementById('analysisLoader').classList.add('hidden');
+    document.getElementById('newAnalysisBtn').addEventListener('click', () => {
+      document.getElementById('resultsCard').classList.add('hidden');
       document.getElementById('emptyResults').classList.remove('hidden');
-      showToast(err.message || 'Analysis failed. Please try again.', 'error');
-    } finally {
-      document.getElementById('runBtn').disabled = false;
-    }
-  });
-
-  document.getElementById('exportBtn').addEventListener('click', () => {
-    if (!lastResult) return;
-    const content = `DreamCoach – Trend Analysis\n${'='.repeat(40)}\nDreams analyzed: ${lastResult.dreamCount}\nDate range: ${lastResult.dateRange}\n${'='.repeat(40)}\n\n${lastResult.analysis}`;
-    const blob = new Blob([content], { type: 'text/plain' });
-    const url  = URL.createObjectURL(blob);
-    const a    = document.createElement('a');
-    a.href = url; a.download = `dreamcoach-analysis-${new Date().toISOString().split('T')[0]}.txt`;
-    a.click(); URL.revokeObjectURL(url);
-    showToast('Analysis exported!');
-  });
-
-  document.getElementById('newAnalysisBtn').addEventListener('click', () => {
-    document.getElementById('resultsCard').classList.add('hidden');
-    document.getElementById('emptyResults').classList.remove('hidden');
-    document.getElementById('exportBtn').classList.add('hidden');
-    document.getElementById('newAnalysisBtn').classList.add('hidden');
-    document.getElementById('analysisPrompt').value = '';
-    window.scrollTo(0, 0);
-  });
-
-  document.getElementById('logoutBtn').addEventListener('click', (e) => { e.preventDefault(); logout(); });
-</script>
-
-<!-- Footer -->
-<footer class="w-full py-10 border-t border-white/5 mt-10">
-  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-    <div class="text-center md:text-left">
-      <div class="text-lg font-bold text-amber-200 font-headline italic">🌙 DreamCoach Analytics</div>
-      <p class="text-xs text-violet-300/40 font-label mt-1">A product of <a href="https://www.automationbymeir.com" target="_blank" class="hover:text-amber-300 transition-colors underline underline-offset-2">Automation By Meir</a></p>
-    </div>
-    <p class="text-xs text-violet-300/40 font-label">© 2024 DreamCoach. Navigate your subconscious.</p>
-    <div class="flex flex-wrap gap-4 justify-center">
-      <a href="/about.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">About</a>
-      <a href="/support.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">Support</a>
-      <a href="/privacy.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">Privacy</a>
-      <a href="/terms.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">Terms</a>
-    </div>
-  </div>
-</footer>
-  <script src="/js/mobile-nav.js?v=2" type="module"></script>
-<script src="/js/native-overrides.js"></script>
+      document.getElementById('exportBtn').classList.add('hidden');
+      document.getElementById('newAnalysisBtn').classList.add('hidden');
+      document.getElementById('analysisPrompt').value = '';
+      document.getElementById('analysisPrompt').focus();
+    });
+  </script>
+  <script src="/js/native-overrides.js"></script>
 </body>
 </html>

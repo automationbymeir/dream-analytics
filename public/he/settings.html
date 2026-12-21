@@ -1,420 +1,552 @@
 <!DOCTYPE html>
-<html class="dark" lang="he" dir="rtl">
+<html lang="he" dir="rtl">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-5QQXB6LT');</script>
-<!-- End Google Tag Manager -->
-<meta name="google-site-verification" content="rxlrzAGYJ8qp3rSjZ-z_YzOgJtC9WUFFjq22l1RJMqw" />
-
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>הגדרות חשבון – DreamCoach</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-  tailwind.config = {
-    darkMode: "class",
-    theme: { extend: {
-      colors: { indigo: { 950: "#0F0D1F" }, amber: { 400: "#FFD700", 500: "#F9A825" }, violet: { 400: "#A78BFA", 900: "#4C1D95" } },
-      borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
-      fontFamily: { "headline": ["Open Sans", "sans-serif"], "body": ["Open Sans", "sans-serif"], "label": ["Open Sans", "sans-serif"], "display": ["Open Sans", "sans-serif"] }
-    }}
-  }
-</script>
-<style>
-  body { background-color: #0F0D1F; background-image: radial-gradient(at 0% 0%, rgba(76,29,149,0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(249,168,37,0.05) 0px, transparent 50%); }
-  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
-  .glass-card { background: rgba(255,255,255,0.03); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(167,139,250,0.1); }
-  .input-dream { background: rgba(15,13,31,0.8); border: 1px solid rgba(167,139,250,0.15); color: #e2e8f0; }
-  .input-dream:focus { outline: none; border-color: rgba(167,139,250,0.5); box-shadow: 0 0 12px rgba(124,58,237,0.15); }
-  .input-dream::placeholder { color: rgba(167,139,250,0.3); }
-  .input-dream:disabled { opacity: 0.4; cursor: not-allowed; }
-  .tab-active { color: #F9A825; border-bottom: 2px solid #F9A825; }
-  .tab-inactive { color: rgba(167,139,250,0.5); border-bottom: 2px solid transparent; }
-</style>
+  <script src="/js/app-router.js?v=8"></script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5QQXB6LT');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light"/>
+  <meta name="google-site-verification" content="rxlrzAGYJ8qp3rSjZ-z_YzOgJtC9WUFFjq22l1RJMqw"/>
+  <title>הגדרות חשבון | DreamCoach</title>
+  <meta name="description" content="ניהול פרטים אישיים, מסלול מנוי, התראות ומפתח API למפתחים ב-DreamCoach."/>
+  <link rel="canonical" href="https://www.dream-analytics.com/he/settings.html"/>
+  <link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/settings.html"/>
+  <link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/settings.html"/>
+  <link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/settings.html"/>
+  <link rel="icon" href="/favicon.ico" sizes="48x48"/>
+  <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48x48.png"/>
+  <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96x96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192x192.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <!-- SEO & SGO Metadata -->
+  <meta name="robots" content="noindex, nofollow"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="DreamCoach"/>
+  <meta property="og:locale" content="he_IL"/>
+  <meta property="og:locale:alternate" content="en_US"/>
+  <meta property="og:title" content="הגדרות חשבון | DreamCoach"/>
+  <meta property="og:description" content="ניהול פרטים אישיים, מסלול מנוי, התראות ומפתח API למפתחים ב-DreamCoach."/>
+  <meta property="og:url" content="https://www.dream-analytics.com/he/settings.html"/>
+  <meta property="og:image" content="https://www.dream-analytics.com/img/og-lucid-dawn.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="DreamCoach — Morning Dream Journal &amp; Depth Psychology"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="הגדרות חשבון | DreamCoach"/>
+  <meta name="twitter:description" content="ניהול פרטים אישיים, מסלול מנוי, התראות ומפתח API למפתחים ב-DreamCoach."/>
+  <meta name="twitter:image" content="https://www.dream-analytics.com/img/og-lucid-dawn.jpg"/>
+  <!-- /SEO & SGO Metadata -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Rubik:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=8"/>
+  <link rel="expect" href="#main-content" blocking="render"/>
 </head>
-<body class="font-body text-slate-200 min-h-screen">
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+<body class="min-h-screen flex flex-col selection:bg-[#C4684F]/20">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-<!-- Navbar -->
-<nav class="bg-slate-950/80 backdrop-blur-xl sticky top-0 z-50 border-b border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]">
-  <div class="flex justify-between items-center w-full px-6 md:px-8 py-3">
-    <div class="flex items-center gap-6 md:gap-8">
-      <a href="/he/" class="text-xl font-bold text-amber-500 italic font-headline">🌙 DreamCoach</a>
-      <div class="hidden md:flex items-center gap-4 font-label text-sm tracking-wide">
-        <a href="/he/dashboard.html" class="text-violet-200/70 hover:text-violet-100 hover:bg-white/5 rounded-lg px-2 py-1 transition-all">לוח בקרה</a>
-        <a href="/he/" class="text-violet-200/70 hover:text-violet-100 hover:bg-white/5 rounded-lg px-2 py-1 transition-all">חלום חדש</a>
-        <a href="/he/analysis.html" class="text-violet-200/70 hover:text-violet-100 hover:bg-white/5 rounded-lg px-2 py-1 transition-all">טרנד</a>
-        <a href="/he/settings.html" class="text-amber-400 border-b-2 border-amber-400 pb-1 font-semibold">הגדרות</a>
-      </div>
+  <nav aria-label="ניווט ראשי" class="dc-header">
+    <div class="dc-header-inner">
+      <a href="/he/" class="dc-brand"><span class="dc-brand-text">DreamCoach</span></a>
     </div>
-    <button id="logoutBtn" class="text-violet-200/60 hover:text-amber-400 font-label text-sm transition-colors px-3 py-1 rounded-lg hover:bg-white/5">
-      <span class="material-symbols-outlined text-base mr-1">logout</span>התנתקות בטוחה מהחשבון
-    </button>
-  </div>
-</nav>
+  </nav>
 
-<main class="max-w-3xl mx-auto px-4 md:px-6 py-10 space-y-8">
+  <main id="main-content" class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8">
 
-  <header>
-    <h1 class="font-headline text-4xl md:text-5xl text-amber-400 italic">הגדרות</h1>
-    <p class="text-violet-200/50 font-body italic mt-1">ניהול כל ההגדרות, שירותים והמנוי החודשי המקושר שלכם</p>
-  </header>
+    <header class="space-y-1.5">
+      <h1 class="font-headline text-4xl sm:text-5xl text-[#111420] font-bold">הגדרות <span class="text-[#C4684F]">חשבון</span></h1>
+      <p class="text-[#465066] text-base">ניהול הפרופיל האישי, מסלול המנוי, התראות ומפתח ה-API למפתחים.</p>
+    </header>
 
-  <!-- Tabs -->
-  <div class="flex border-b border-white/10">
-    <button onclick="switchTab('profile')" id="tab-profile" class="px-6 py-3 font-label text-sm uppercase tracking-widest transition-colors tab-active">הפרטים שלי בחשבון</button>
-    <button onclick="switchTab('subscription')" id="tab-subscription" class="px-6 py-3 font-label text-sm uppercase tracking-widest transition-colors tab-inactive">מנוי וחיובים</button>
-    <button onclick="switchTab('account')" id="tab-account" class="px-6 py-3 font-label text-sm uppercase tracking-widest transition-colors tab-inactive">הגדרות וניהול חשבון</button>
-  </div>
-
-  <!-- ═══ PROFILE TAB ═══ -->
-  <div id="panel-profile" class="space-y-6">
-    <div class="glass-card rounded-2xl p-6 md:p-8 space-y-6">
-      <h2 class="font-headline text-2xl italic text-slate-100">הגדרות אישיות</h2>
-      <div>
-        <label class="font-label text-xs uppercase tracking-wider text-violet-300/50 block mb-2">שם תצוגה מועדף</label>
-        <input id="displayName" type="text" placeholder="נוסע בזמן (שם משתמש)"
-          class="w-full input-dream rounded-xl px-4 py-3 font-body transition-all"/>
-      </div>
-      <div>
-        <label class="font-label text-xs uppercase tracking-wider text-violet-300/50 block mb-2">דואר אלקטרוני</label>
-        <input id="profileEmail" type="email" disabled
-          class="w-full input-dream rounded-xl px-4 py-3 font-body transition-all"/>
-        <p class="font-label text-xs text-violet-300/30 mt-1 italic">לשינוי דוא"ל אנא פנו לשירות לקוחות.</p>
-      </div>
-      <div class="glass-card rounded-xl p-4 border border-violet-500/10 space-y-1">
-        <p class="font-label text-xs text-violet-300/50 uppercase tracking-wider">פעילות אזור אישי</p>
-        <p class="font-body text-sm text-slate-300">תאריך הצטרפות: <span id="createdAt" class="text-amber-400/80">—</span></p>
-        <p class="font-body text-sm text-slate-300">כמות החלומות שנותחו במערכת: <span id="totalDreams" class="text-amber-400/80">—</span></p>
-      </div>
-      <div class="glass-card rounded-xl p-4 border border-violet-500/10 flex items-center justify-between">
-        <div>
-          <p class="font-label text-xs text-violet-300/50 uppercase tracking-wider">התראות פוש (Push Notifications)</p>
-          <p class="font-body text-sm text-slate-300 mt-1">קבלו עדכונים על חלומות ופירושים חדשים. (ניתן לנהל גם דרך הגדרות המכשיר)</p>
-        </div>
-        <label class="relative inline-flex items-center cursor-pointer">
-          <input type="checkbox" id="pushToggle" class="sr-only peer">
-          <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
-        </label>
-      </div>
-      <button id="saveProfileBtn"
-        class="px-8 py-3 rounded-full bg-gradient-to-r from-violet-600 to-purple-700 text-white font-label font-bold hover:scale-[1.02] active:scale-95 transition-all shadow-lg shadow-violet-500/20">
-        <span class="material-symbols-outlined text-sm mr-1">save</span>Save הפרטים שלי בחשבון
+    <!-- Accessible Tablist -->
+    <div role="tablist" aria-label="קטגוריות הגדרות" id="settingsTablist" class="flex border-b border-[#111420]/14 overflow-x-auto">
+      <button type="button" role="tab" id="tab-profile" aria-selected="true" aria-controls="panel-profile" tabindex="0" onclick="switchTab('profile')"
+        class="px-5 sm:px-6 py-3.5 text-sm font-semibold text-[#465066] hover:text-[#111420] whitespace-nowrap transition-colors">
+        פרופיל ו-API
       </button>
-      <div id="profileStatus" class="hidden rounded-xl p-3 font-label text-sm"></div>
+      <button type="button" role="tab" id="tab-subscription" aria-selected="false" aria-controls="panel-subscription" tabindex="-1" onclick="switchTab('subscription')"
+        class="px-5 sm:px-6 py-3.5 text-sm font-semibold text-[#465066] hover:text-[#111420] whitespace-nowrap transition-colors">
+        מנוי וחיובים
+      </button>
+      <button type="button" role="tab" id="tab-account" aria-selected="false" aria-controls="panel-account" tabindex="-1" onclick="switchTab('account')"
+        class="px-5 sm:px-6 py-3.5 text-sm font-semibold text-[#465066] hover:text-[#111420] whitespace-nowrap transition-colors">
+        פרטיות ונתונים
+      </button>
     </div>
-  </div>
 
-  <!-- ═══ SUBSCRIPTION TAB ═══ -->
-  <div id="panel-subscription" class="hidden space-y-6">
-    <div class="glass-card rounded-2xl p-6 md:p-8 space-y-6">
-      <h2 class="font-headline text-2xl italic text-slate-100">מנוי וחיובים</h2>
+    <!-- ═══ PROFILE TAB ═══ -->
+    <section role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" class="space-y-6">
+      <div class="dc-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] font-bold">פרטים אישיים</h2>
 
-      <!-- Plan panel -->
-      <div id="planPanel" class="rounded-xl p-5 border border-violet-500/20 bg-violet-900/10 flex items-center justify-between gap-4">
-        <div>
-          <p id="planName" class="font-label font-semibold text-slate-100 text-sm">ממתין למידע מהשרת...</p>
-          <p id="planDetail" class="font-body text-xs text-violet-200/60 mt-0.5 italic"></p>
-        </div>
-        <span id="planBadge"></span>
-      </div>
-
-      <!-- Free usage panel -->
-      <div id="freeUsagePanel" class="hidden space-y-3">
-        <div class="flex justify-between font-label text-sm">
-          <span class="text-violet-200/70">ניצול ניתוחים החודש</span>
-          <span id="usageText" class="text-amber-400 font-bold"></span>
-        </div>
-        <div class="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden border border-white/5">
-          <div id="usageBar" class="bg-gradient-to-r from-violet-500 to-amber-400 h-full rounded-full transition-all duration-500" style="width:0%"></div>
-        </div>
-        <a href="/he/pricing.html"
-          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-amber-500 text-indigo-950 font-label font-bold text-sm hover:bg-amber-400 transition-all shadow-lg shadow-amber-500/20 mt-2">
-          <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">star</span>
-          מעבר למסלול Premium / Pro
-        </a>
-      </div>
-
-      <!-- Pro panel -->
-      <div id="proPanel" class="hidden space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="glass-card rounded-xl p-4 border border-violet-500/10">
-            <p class="font-label text-xs text-violet-300/50 uppercase tracking-wider mb-1">קוד מנוי פנימי</p>
-            <p id="subId" class="font-body text-sm text-slate-300 break-all">—</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="displayName" class="block text-xs font-semibold text-[#465066] mb-2">שם תצוגה</label>
+            <input id="displayName" type="text" autocomplete="name" placeholder="השם שלך"
+              class="w-full input-dream rounded-xl px-4 py-3 text-sm"/>
           </div>
-          <div class="glass-card rounded-xl p-4 border border-violet-500/10">
-            <p class="font-label text-xs text-violet-300/50 uppercase tracking-wider mb-1">מועד חיוב הבא / תום תוכנית</p>
-            <p id="subExpiry" class="font-body text-sm text-slate-300">—</p>
+          <div>
+            <label for="profileEmail" class="block text-xs font-semibold text-[#465066] mb-2">כתובת אימייל</label>
+            <input id="profileEmail" type="email" dir="ltr" disabled
+              class="w-full input-dream rounded-xl px-4 py-3 text-sm text-end opacity-60 cursor-not-allowed"/>
+            <p class="text-xs text-[#6C768C] mt-1.5">מקושר לשיטת ההתחברות שלך.</p>
           </div>
         </div>
-        <p class="font-body text-sm text-violet-200/50 italic">
-          לביטול המנוי, לחצו למטה. המנוי יישאר פתוח עד לתום תקופת החיוב עליה שילמתם.
-        </p>
-        <button id="cancelSubBtn"
-          class="px-6 py-3 rounded-full border border-red-500/30 text-red-400 font-label text-sm font-bold hover:bg-red-500/10 transition-all">
-          <span class="material-symbols-outlined text-sm mr-1">cancel</span>עזיבת המסלול (לחינמי)
+
+        <div class="rounded-2xl p-4 sm:p-5 bg-[#EBEEF5]/55 border border-[#111420]/14 grid grid-cols-2 gap-4">
+          <div>
+            <p class="text-xs font-semibold text-[#6C768C]">תאריך הצטרפות</p>
+            <p id="createdAt" class="text-base font-medium text-[#2E466E] mt-1">—</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-[#6C768C]">חלומות שתועדו</p>
+            <p id="totalDreams" class="text-base font-medium text-[#2E466E] mt-1">—</p>
+          </div>
+        </div>
+
+        <!-- Push Notifications Switch (RTL-safe) -->
+        <div class="rounded-2xl p-4 sm:p-5 bg-[#EBEEF5]/55 border border-[#111420]/14 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-semibold text-[#111420]">התראות פוש (Push)</p>
+            <p class="text-xs text-[#6C768C] mt-0.5">קבלת עדכונים כאשר סרטון חלום מוכן ותזכורות עדינות.</p>
+          </div>
+          <label for="pushToggle" class="relative inline-flex items-center cursor-pointer shrink-0">
+            <span class="visually-hidden">הפעלת התראות פוש</span>
+            <input type="checkbox" id="pushToggle" class="sr-only peer"/>
+            <div class="w-12 h-7 bg-[#CFC5B4] rounded-full peer peer-focus-visible:ring-2 peer-focus-visible:ring-[#C4684F] peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5 after:content-[''] after:absolute after:top-[3px] after:start-[3px] after:bg-white after:rounded-full after:h-[22px] after:w-[22px] after:transition-transform peer-checked:bg-[#2B5C6B]"></div>
+          </label>
+        </div>
+
+        <!-- Developer API Key -->
+        <div class="rounded-2xl p-4 sm:p-5 bg-[#EBEEF5]/55 border border-[#111420]/14 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold text-[#C4684F]">מפתח API למפתחים</p>
+              <p class="text-xs text-[#465066] mt-0.5">חיבור יכולות הפענוח של DreamCoach לאוטומציות ואפליקציות חיצוניות.</p>
+            </div>
+            <a href="/api-docs.html" class="text-xs font-semibold text-[#C4684F] hover:underline">לתיעוד ה-API (EN) ←</a>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <label for="apiKeyValue" class="visually-hidden">מפתח API אישי</label>
+            <input id="apiKeyValue" type="text" dir="ltr" readonly placeholder="טרם הופק מפתח API"
+              class="flex-1 input-dream rounded-xl px-4 py-2.5 font-mono text-xs text-[#2B5C6B] select-all text-start"/>
+            <div class="flex gap-2">
+              <button id="copyApiBtn" type="button" class="btn-ghost !py-2 !px-3.5 !min-h-[42px] !text-xs flex-1 sm:flex-initial">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">content_copy</span>
+                <span>העתקה</span>
+              </button>
+              <button id="generateApiBtn" type="button" class="btn-ghost !py-2 !px-4 !min-h-[42px] !text-xs !border-[#2B5C6B]/35 !text-[#2B5C6B] flex-1 sm:flex-initial">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">key</span>
+                <span>הפקת מפתח</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <button type="button" id="saveProfileBtn" class="btn-gold">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">check</span>
+            <span>שמירת שינויים</span>
+          </button>
+          <div id="profileStatus" role="status" aria-live="polite" class="hidden text-sm font-medium"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SUBSCRIPTION TAB ═══ -->
+    <section role="tabpanel" id="panel-subscription" aria-labelledby="tab-subscription" hidden class="space-y-6">
+      <div class="dc-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] font-bold">מסלול וחיובים</h2>
+
+        <div id="planPanel" class="rounded-2xl p-5 border border-[#111420]/16 bg-[#EBEEF5]/50 flex items-center justify-between gap-4">
+          <div>
+            <p id="planName" class="font-semibold text-[#111420] text-base">טוען נתוני מנוי…</p>
+            <p id="planDetail" class="text-xs text-[#465066] mt-1"></p>
+          </div>
+          <span id="planBadge"></span>
+        </div>
+
+        <!-- Free Usage Panel -->
+        <div id="freeUsagePanel" class="hidden space-y-4">
+          <div class="flex justify-between text-sm">
+            <span class="text-[#465066]">ניצול מכסה חודשית</span>
+            <span id="usageText" class="text-[#C4684F] font-semibold"></span>
+          </div>
+          <div class="w-full bg-[#EBEEF5] rounded-full h-2.5 overflow-hidden border border-[#111420]/14">
+            <div id="usageBar" class="bg-gradient-to-l from-[#C4684F] to-[#2E466E] h-full rounded-full transition-all duration-500" style="width:0%"></div>
+          </div>
+          <div class="pt-1">
+            <a href="/he/pricing.html" class="btn-gold">
+              <span class="material-symbols-outlined text-lg icon-filled" aria-hidden="true">workspace_premium</span>
+              <span>שדרוג למסלול Pro</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Pro Panel -->
+        <div id="proPanel" class="hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl p-4 bg-[#EBEEF5]/55 border border-[#111420]/14">
+              <p class="text-xs font-semibold text-[#6C768C] mb-1">מזהה מנוי</p>
+              <p id="subId" dir="ltr" class="text-sm font-mono text-[#111420] break-all text-end">—</p>
+            </div>
+            <div class="rounded-2xl p-4 bg-[#EBEEF5]/55 border border-[#111420]/14">
+              <p class="text-xs font-semibold text-[#6C768C] mb-1">חידוש הבא / בתוקף עד</p>
+              <p id="subExpiry" class="text-sm text-[#111420]">—</p>
+            </div>
+          </div>
+          <p class="text-xs text-[#6C768C] leading-relaxed">
+            במקרה של ביטול מנוי, כל הטבות ה-Pro יישארו פתוחות במלואן עד סוף תקופת החיוב הנוכחית.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" id="downloadReceiptBtn" class="btn-ghost !text-sm">
+              <span class="material-symbols-outlined text-base text-[#2E466E]" aria-hidden="true">receipt_long</span>
+              <span>הורדת קבלה / חשבונית (PDF)</span>
+            </button>
+            <button type="button" id="cancelSubBtn" class="btn-ghost !border-rose-500/35 !text-[#9E2A1B] hover:!bg-rose-500/10 !text-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">cancel</span>
+              <span>ביטול מנוי</span>
+            </button>
+          </div>
+          <div id="cancelStatus" role="status" aria-live="polite" class="hidden rounded-xl p-3 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ ACCOUNT TAB ═══ -->
+    <section role="tabpanel" id="panel-account" aria-labelledby="tab-account" hidden class="space-y-6">
+      <div class="dc-card rounded-3xl p-6 sm:p-8 space-y-6 border border-rose-500/20">
+        <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] font-bold">פרטיות ומחיקת חשבון</h2>
+        <div class="rounded-2xl p-4 sm:p-5 border border-[#2E466E]/25 bg-[#C4684F]/5 flex items-start gap-3">
+          <span class="material-symbols-outlined text-[#C4684F] text-xl mt-0.5 shrink-0 icon-filled" aria-hidden="true">warning</span>
+          <p class="text-sm text-[#111420] leading-relaxed">
+            מחיקת החשבון היא <strong>פעולה סופית שאינה ניתנת לשחזור</strong>. כל החלומות, הפירושים והאיורים שנשמרו בחשבונך יימחקו לצמיתות מהשרת.
+          </p>
+        </div>
+        <button type="button" id="deleteAccountBtn" class="btn-ghost !border-rose-500/45 !text-[#9E2A1B] hover:!bg-rose-500/10 !text-sm">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">delete_forever</span>
+          <span>מחיקת החשבון לצמיתות</span>
         </button>
-        <div id="cancelStatus" class="hidden rounded-xl p-3 font-label text-sm"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Native <dialog> Regenerate API Key Modal -->
+  <dialog id="regenApiModal" class="dc-dialog dc-dialog-sm" closedby="any" aria-labelledby="regenModalTitle">
+    <div class="p-6 sm:p-7 space-y-4">
+      <h3 id="regenModalTitle" class="font-headline text-2xl text-[#111420] font-bold">להפיק מפתח API חדש?</h3>
+      <p class="text-[#465066] text-sm leading-relaxed">
+        הפקת מפתח חדש תבטל באופן מיידי את המפתח הקודם אם הוא מחובר לאוטומציות קיימות.
+      </p>
+      <div class="flex gap-3 pt-2">
+        <button type="button" onclick="document.getElementById('regenApiModal').close()" class="btn-ghost flex-1 !text-sm">ביטול</button>
+        <button type="button" id="confirmRegenApiBtn" class="btn-gold flex-1 !text-sm">הפק מפתח</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- ═══ ACCOUNT TAB ═══ -->
-  <div id="panel-account" class="hidden space-y-6">
-    <div class="glass-card rounded-2xl p-6 md:p-8 space-y-6">
-      <h2 class="font-headline text-2xl italic text-slate-100">הגדרות וניהול חשבון</h2>
-      <div class="rounded-xl p-4 border border-orange-500/20 bg-orange-500/5 flex items-start gap-3">
-        <span class="material-symbols-outlined text-orange-400 text-xl mt-0.5 shrink-0" style="font-variation-settings:'FILL' 1;">warning</span>
-        <p class="font-body text-sm text-orange-200/80 leading-relaxed">
-          פעולת מחיקת החשבון <strong>אינה ניתנת לביטול</strong>. כלל היומנים ומידע החלומות שצברתם יימחקו תמיד מהשרת.
-        </p>
+  <!-- Native <dialog> Cancel Subscription Modal -->
+  <dialog id="cancelModal" class="dc-dialog dc-dialog-sm" closedby="any" aria-labelledby="cancelModalTitle">
+    <div class="p-6 sm:p-7 space-y-4">
+      <h3 id="cancelModalTitle" class="font-headline text-2xl text-[#111420] font-bold">לבטל את מנוי ה-Pro?</h3>
+      <p class="text-[#465066] text-sm leading-relaxed">
+        גישת ה-Pro תישמר במלואה עד לתום תקופת החיוב הנוכחית, ולאחר מכן החשבון יעבור למסלול החינמי.
+      </p>
+      <div class="flex gap-3 pt-2">
+        <button type="button" onclick="document.getElementById('cancelModal').close()" class="btn-ghost flex-1 !text-sm">להישאר ב-Pro</button>
+        <button type="button" id="confirmCancelBtn" class="flex-1 py-3 px-4 rounded-full bg-[#9E2A1B] hover:bg-[#7F2014] text-[#FFFFFF] text-sm font-bold transition-colors cursor-pointer border-0">כן, לבטל מנוי</button>
       </div>
-      <button id="deleteAccountBtn"
-        class="px-6 py-3 rounded-full border border-red-600/40 text-red-400 font-label text-sm font-bold hover:bg-red-600/10 transition-all">
-        <span class="material-symbols-outlined text-sm mr-1">delete_forever</span>מחיקת החשבון והמידע לנצח
-      </button>
     </div>
-  </div>
+  </dialog>
 
-</main>
-
-<!-- סתם טעות Modal -->
-<div id="cancelModal" class="hidden fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="glass-card rounded-2xl p-8 max-w-sm w-full border border-violet-500/20 shadow-2xl">
-    <h3 class="font-headline text-2xl italic text-white mb-3">האם לבטל את המנוי?</h3>
-    <p class="font-body text-violet-200/70 text-sm leading-relaxed mb-6">
-      גישת ה-Pro תישמר במלואה עד סיום החודש (או השנה) הנוכחי/ת, ולאחר מכן החשבון יחזור למסלול החינמי.
-    </p>
-    <div class="flex gap-3">
-      <button onclick="document.getElementById('cancelModal').classList.add('hidden')"
-        class="flex-1 py-3 rounded-xl glass-card border border-white/10 font-label text-sm text-violet-300 hover:text-white transition-colors">
-        ביטול – אני רוצה להישאר ב-Pro
-      </button>
-      <button id="confirmCancelBtn"
-        class="flex-1 py-3 rounded-xl bg-red-600/80 text-white font-label text-sm font-bold hover:bg-red-600 transition-colors">
-        כן, בטל כעת
-      </button>
+  <!-- Native <dialog> Delete Account Modal -->
+  <dialog id="deleteModal" class="dc-dialog dc-dialog-sm" closedby="any" aria-labelledby="deleteModalTitle">
+    <div class="p-6 sm:p-7 space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center">
+        <span class="material-symbols-outlined text-2xl text-[#9E2A1B] icon-filled" aria-hidden="true">delete_forever</span>
+      </div>
+      <h3 id="deleteModalTitle" class="font-headline text-2xl text-[#9E2A1B] font-bold">למחוק את החשבון לצמיתות?</h3>
+      <p class="text-[#465066] text-sm leading-relaxed">
+        פעולה זו תמחק את החשבון ואת כל היסטוריית החלומות ללא אפשרות שחזור. הקלידו <strong class="text-[#9E2A1B] font-mono" dir="ltr">DELETE</strong> לאישור:
+      </p>
+      <div>
+        <label for="deleteConfirmInput" class="visually-hidden">הקלידו DELETE לאישור</label>
+        <input id="deleteConfirmInput" type="text" dir="ltr" placeholder="DELETE" autocomplete="off"
+          class="w-full input-dream rounded-xl px-4 py-3 text-sm font-mono text-center"/>
+      </div>
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="document.getElementById('deleteModal').close()" class="btn-ghost flex-1 !text-sm">חזרה</button>
+        <button type="button" id="confirmDeleteBtn" class="flex-1 py-3 px-4 rounded-full bg-[#9E2A1B] hover:bg-[#7F2014] text-[#FFFFFF] text-sm font-bold transition-colors cursor-pointer border-0">מחיקה לצמיתות</button>
+      </div>
     </div>
-  </div>
-</div>
+  </dialog>
 
-<!-- Delete Modal -->
-<div id="deleteModal" class="hidden fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="glass-card rounded-2xl p-8 max-w-sm w-full border border-red-500/20 shadow-2xl">
-    <span class="material-symbols-outlined text-4xl text-red-400 block mb-3" style="font-variation-settings:'FILL' 1;">delete_forever</span>
-    <h3 class="font-headline text-2xl italic text-red-300 mb-2">האם למחוק הכל?</h3>
-    <p class="font-body text-violet-200/60 text-sm mb-4 leading-relaxed">המערכת תמחק את כל היסטוריית החלומות שלכם ופרטי החשבון לצמיתות.</p>
-    <p class="font-label text-xs text-violet-300/50 uppercase tracking-wider mb-2">הדפיסו את המילה <strong class="text-red-400">DELETE</strong> באנגלית לאישור:</p>
-    <input id="deleteConfirmInput" type="text" placeholder="DELETE"
-      class="w-full input-dream rounded-xl px-4 py-3 font-label text-sm mb-4 transition-all"/>
-    <div class="flex gap-3">
-      <button onclick="document.getElementById('deleteModal').classList.add('hidden')"
-        class="flex-1 py-3 rounded-xl glass-card border border-white/10 font-label text-sm text-violet-300 hover:text-white transition-colors">
-        סתם טעות
-      </button>
-      <button id="confirmDeleteBtn"
-        class="flex-1 py-3 rounded-xl bg-red-700/80 text-white font-label text-sm font-bold hover:bg-red-700 transition-colors">
-        למחוק טוטאלית מעכשיו!
-      </button>
-    </div>
-  </div>
-</div>
+  <footer class="dc-footer"></footer>
 
-<!-- Toast -->
-<div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+  <script type="module">
+    import { db, fns } from '/js/firebase-config.js';
+    import { initAuthGuard, isPro } from '/js/auth.js';
+    import { showToast, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=8';
+    import {
+      doc, getDoc, updateDoc, getDocs, collection,
+      query, where, deleteDoc, getCountFromServer
+    } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
+    import { deleteUser, updateProfile } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js';
+    import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
 
-<script type="module">
-  import { auth, db, fns } from '/js/firebase-config.js';
-  import { initAuthGuard, logout, isPro } from '/js/auth.js';
-  import {
-    doc, getDoc, updateDoc, getDocs, collection,
-    query, where, deleteDoc, getCountFromServer
-  } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
-  import { deleteUser, updateProfile } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js';
-  import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
+    let currentUser = null;
+    let userData = null;
 
-  let currentUser = null;
-  let userData    = null;
+    const cancelModal = document.getElementById('cancelModal');
+    const deleteModal = document.getElementById('deleteModal');
+    const regenApiModal = document.getElementById('regenApiModal');
+    [cancelModal, deleteModal, regenApiModal].forEach(enhanceDialogLightDismiss);
 
-  function showToast(msg, type = 'default') {
-    const c = document.getElementById('toast-container');
-    const t = document.createElement('div');
-    t.className = `pointer-events-auto px-6 py-3 rounded-full font-label text-sm font-medium shadow-xl backdrop-blur-sm transition-all duration-300 max-w-sm text-center ${
-      type === 'error'   ? 'bg-red-500/90 text-white' :
-      type === 'success' ? 'bg-emerald-600/90 text-white' :
-      type === 'warning' ? 'bg-amber-500/90 text-indigo-950' :
-      'bg-violet-700/90 text-white border border-violet-500/30'
-    }`;
-    t.innerHTML = msg;
-    c.appendChild(t);
-    setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, 5000);
-  }
+    const TABS = ['profile', 'subscription', 'account'];
+    window.switchTab = function (tab, moveFocus = false) {
+      TABS.forEach((t) => {
+        const btn = document.getElementById(`tab-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        const active = t === tab;
+        btn.setAttribute('aria-selected', String(active));
+        btn.tabIndex = active ? 0 : -1;
+        panel.hidden = !active;
+        if (active && moveFocus) btn.focus();
+      });
+    };
 
-  window.switchTab = function(tab) {
-    const tabs   = ['profile', 'subscription', 'account'];
-    const panels = { profile: 'panel-profile', subscription: 'panel-subscription', account: 'panel-account' };
-    tabs.forEach(t => {
-      document.getElementById(`tab-${t}`).className = `px-6 py-3 font-label text-sm uppercase tracking-widest transition-colors ${t === tab ? 'tab-active' : 'tab-inactive'}`;
-      document.getElementById(panels[t]).classList[t === tab ? 'remove' : 'add']('hidden');
+    document.getElementById('settingsTablist').addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const currentIdx = TABS.findIndex((t) => document.getElementById(`tab-${t}`).getAttribute('aria-selected') === 'true');
+      // In RTL, ArrowLeft advances to the next tab visually
+      const delta = e.key === 'ArrowLeft' ? 1 : -1;
+      const nextIdx = (currentIdx + delta + TABS.length) % TABS.length;
+      window.switchTab(TABS[nextIdx], true);
     });
-  };
 
-  initAuthGuard(async (user) => {
-    if (!user) return;
-    currentUser = user;
-    await loadSettings(user);
-  });
+    initAuthGuard(async (user) => {
+      if (!user) return;
+      currentUser = user;
+      await loadSettings(user);
+    });
 
-  async function loadSettings(user) {
-    document.getElementById('displayName').value  = user.displayName || '';
-    document.getElementById('profileEmail').value = user.email || '';
+    async function loadSettings(user) {
+      document.getElementById('displayName').value = user.displayName || '';
+      document.getElementById('profileEmail').value = user.email || '';
 
-    const snap = await getDoc(doc(db, 'users', user.uid));
-    if (!snap.exists()) return;
-    userData = snap.data();
-
-    const created = userData.createdAt?.toDate?.() || new Date();
-    document.getElementById('createdAt').textContent = created.toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
-
-    const countSnap = await getCountFromServer(query(collection(db, 'dreams'), where('userId', '==', user.uid)));
-    document.getElementById('totalDreams').textContent = countSnap.data().count;
-
-    const proStatus = isPro(userData);
-    if (proStatus) {
-      document.getElementById('planBadge').innerHTML = `<span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-400 font-label text-xs font-bold uppercase tracking-wider">PRO</span>`;
-      document.getElementById('planName').textContent   = userData.subscriptionStatus === 'pro_yearly' ? 'פרו (מסלול שנתי) ($192/לשנה)' : 'פרו (מסלול חודשי) ($20/לחודש)';
-      document.getElementById('planDetail').textContent = 'ניתוח בלתי מוגבל עם מחקר דפוסים מתקדם על החלומות.';
-      document.getElementById('proPanel').classList.remove('hidden');
-      document.getElementById('subId').textContent = userData.subscriptionId || '—';
-      if (userData.subscriptionExpiry) {
-        const expDate = userData.subscriptionExpiry.toDate();
-        document.getElementById('subExpiry').textContent = expDate.toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+      let snap;
+      try {
+        snap = await getDoc(doc(db, 'users', user.uid));
+      } catch (e) {
+        console.error('Error fetching user doc:', e);
+        return;
       }
-    } else {
-      document.getElementById('planBadge').innerHTML = `<span class="px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 font-label text-xs font-bold uppercase tracking-wider">FREE</span>`;
-      document.getElementById('planName').textContent   = 'מסלול חינמי';
-      document.getElementById('planDetail').textContent = '3 dream analyses per month.';
-      document.getElementById('freeUsagePanel').classList.remove('hidden');
-      const used = userData.monthlyUsage || 0;
-      document.getElementById('usageText').textContent = `${used}/3 מתוך 3 ניתוחי חינם נוצלו`;
-      document.getElementById('usageBar').style.width  = Math.min(100, (used / 3) * 100) + '%';
-    }
+      if (!snap.exists()) return;
+      userData = snap.data();
 
-    const pushToggle = document.getElementById('pushToggle');
-    if (pushToggle) {
-      pushToggle.checked = userData.notificationsEnabled !== false;
-    }
-  }
+      const created = userData.createdAt?.toDate?.() || new Date();
+      document.getElementById('createdAt').textContent = created.toLocaleDateString('he-IL', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
 
-  document.getElementById('pushToggle')?.addEventListener('change', async (e) => {
-    if (!currentUser) return;
-    const isEnabled = e.target.checked;
-    try {
-      await updateDoc(doc(db, 'users', currentUser.uid), { notificationsEnabled: isEnabled });
-      showToast(`התראות ${isEnabled ? 'הופעלו' : 'כובו'} בהצלחה`, 'success');
-      if (isEnabled && window.Capacitor?.Plugins?.PushNotifications) {
-        window.Capacitor.Plugins.PushNotifications.requestPermissions().then(res => {
-          if (res.receive === 'granted') window.Capacitor.Plugins.PushNotifications.register();
-        });
+      try {
+        const countSnap = await getCountFromServer(query(collection(db, 'dreams'), where('userId', '==', user.uid)));
+        document.getElementById('totalDreams').textContent = countSnap.data().count;
+      } catch (_) {
+        document.getElementById('totalDreams').textContent = '—';
       }
-    } catch (err) {
-      showToast('שגיאה בעדכון הגדרות התראות', 'error');
-      e.target.checked = !isEnabled;
-    }
-  });
 
-  document.getElementById('saveProfileBtn').addEventListener('click', async () => {
-    if (!currentUser) return;
-    const name = document.getElementById('displayName').value.trim();
-    const statusEl = document.getElementById('profileStatus');
-    try {
-      await updateProfile(currentUser, { displayName: name });
-      await updateDoc(doc(db, 'users', currentUser.uid), { displayName: name });
-      statusEl.className = 'rounded-xl p-3 font-label text-sm bg-emerald-500/10 border border-emerald-500/20 text-emerald-400';
-      statusEl.textContent = '✓ הפרטים שלי בחשבון saved successfully.';
+      if (isPro(userData)) {
+        document.getElementById('planBadge').innerHTML =
+          '<span class="px-3 py-1 rounded-full bg-[#C4684F]/20 border border-[#2E466E]/40 text-[#C4684F] text-xs font-bold">PRO</span>';
+        document.getElementById('planName').textContent =
+          userData.subscriptionStatus === 'pro_yearly' ? 'מסלול Pro שנתי ($192 לשנה)' : 'מסלול Pro חודשי ($20 לחודש)';
+        document.getElementById('planDetail').textContent = 'ניתוחי חלומות ללא הגבלה, סרטוני המחשה ומעבדת דפוסים רב-חודשית.';
+        document.getElementById('proPanel').classList.remove('hidden');
+        document.getElementById('freeUsagePanel').classList.add('hidden');
+        document.getElementById('subId').textContent = userData.subscriptionId || '—';
+        if (userData.subscriptionExpiry?.toDate) {
+          document.getElementById('subExpiry').textContent = userData.subscriptionExpiry
+            .toDate()
+            .toLocaleDateString('he-IL', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+        const cancelBtnEl = document.getElementById('cancelSubBtn');
+        if (userData.subscriptionCancelled && cancelBtnEl) {
+          cancelBtnEl.disabled = true;
+          cancelBtnEl.classList.add('opacity-50', 'cursor-not-allowed');
+          cancelBtnEl.querySelector('span:last-child').textContent = 'בוטל (פעיל עד תום התקופה)';
+        }
+      } else {
+        document.getElementById('planBadge').innerHTML =
+          '<span class="px-3 py-1 rounded-full bg-[#EBEEF5]/55 border border-[#111420]/20 text-[#465066] text-xs font-bold">חינמי</span>';
+        document.getElementById('planName').textContent = 'מסלול חינמי';
+        document.getElementById('planDetail').textContent = 'כולל עד 3 ניתוחי חלומות מלאים מדי חודש.';
+        document.getElementById('freeUsagePanel').classList.remove('hidden');
+        document.getElementById('proPanel').classList.add('hidden');
+        const used = userData.monthlyUsage || 0;
+        document.getElementById('usageText').textContent = `נוצלו ${used} מתוך 3 החודש`;
+        document.getElementById('usageBar').style.width = Math.min(100, (used / 3) * 100) + '%';
+      }
+
+      document.getElementById('pushToggle').checked = userData.notificationsEnabled !== false;
+      document.getElementById('apiKeyValue').value = userData.apiKey || '';
+    }
+
+    document.getElementById('pushToggle').addEventListener('change', async (e) => {
+      if (!currentUser) return;
+      const isEnabled = e.target.checked;
+      try {
+        await updateDoc(doc(db, 'users', currentUser.uid), { notificationsEnabled: isEnabled });
+        showToast(`התראות ${isEnabled ? 'הופעלו' : 'כובו'} בהצלחה.`, 'success');
+        if (isEnabled && window.Capacitor?.Plugins?.PushNotifications) {
+          window.Capacitor.Plugins.PushNotifications.requestPermissions().then((res) => {
+            if (res.receive === 'granted') window.Capacitor.Plugins.PushNotifications.register();
+          });
+        }
+      } catch (_) {
+        showToast('שגיאה בעדכון הגדרות ההתראות.', 'error');
+        e.target.checked = !isEnabled;
+      }
+    });
+
+    document.getElementById('copyApiBtn').addEventListener('click', () => {
+      const val = document.getElementById('apiKeyValue').value.trim();
+      if (!val) {
+        showToast('יש להפיק מפתח API תחילה.', 'warning');
+        return;
+      }
+      navigator.clipboard.writeText(val);
+      showToast('מפתח ה-API הועתק ללוח!', 'success');
+    });
+
+    async function performGenerateKey() {
+      const newKey = 'dc_live_' + crypto.randomUUID().replace(/-/g, '') + Math.random().toString(36).substring(2, 8);
+      try {
+        await updateDoc(doc(db, 'users', currentUser.uid), { apiKey: newKey });
+        document.getElementById('apiKeyValue').value = newKey;
+        showToast('מפתח API חדש הופק בהצלחה!', 'success');
+      } catch (err) {
+        showToast('שגיאה בהפקת מפתח API: ' + err.message, 'error');
+      }
+    }
+
+    document.getElementById('generateApiBtn').addEventListener('click', () => {
+      if (!currentUser) return;
+      if (document.getElementById('apiKeyValue').value) {
+        regenApiModal.showModal();
+      } else {
+        performGenerateKey();
+      }
+    });
+
+    document.getElementById('confirmRegenApiBtn').addEventListener('click', async () => {
+      regenApiModal.close();
+      await performGenerateKey();
+    });
+
+    document.getElementById('saveProfileBtn').addEventListener('click', async () => {
+      if (!currentUser) return;
+      const name = document.getElementById('displayName').value.trim();
+      const statusEl = document.getElementById('profileStatus');
+      try {
+        await updateProfile(currentUser, { displayName: name });
+        await updateDoc(doc(db, 'users', currentUser.uid), { displayName: name });
+        statusEl.className = 'text-sm font-medium text-[#2B5C6B]';
+        statusEl.textContent = '✓ הפרטים נשמרו בהצלחה.';
+        statusEl.classList.remove('hidden');
+        showToast('הפרופיל עודכן בהצלחה!', 'success');
+        setTimeout(() => statusEl.classList.add('hidden'), 3500);
+      } catch (err) {
+        statusEl.className = 'text-sm font-medium text-[#9E2A1B]';
+        statusEl.textContent = 'שגיאה: ' + err.message;
+        statusEl.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('downloadReceiptBtn')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      const oldHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>מפיק PDF…</span>';
+      try {
+        const fn = httpsCallable(fns, 'downloadInvoicePdf');
+        const res = await fn({});
+        const byteChars = atob(res.data.pdfBase64);
+        const bytes = new Uint8Array(byteChars.length);
+        for (let i = 0; i < byteChars.length; i++) bytes[i] = byteChars.charCodeAt(i);
+        const blob = new Blob([bytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = res.data.filename || 'DreamCoach_Invoice.pdf';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('הקבלה ירדה כקובץ PDF.', 'success');
+      } catch (err) {
+        showToast(err.message || 'לא ניתן היה להפיק את הקבלה כעת.', 'error');
+      } finally {
+        btn.innerHTML = oldHtml;
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('cancelSubBtn').addEventListener('click', () => {
+      cancelModal.showModal();
+    });
+
+    document.getElementById('confirmCancelBtn').addEventListener('click', async () => {
+      cancelModal.close();
+      const statusEl = document.getElementById('cancelStatus');
+      statusEl.className = 'rounded-xl p-3 text-sm bg-[#C4684F]/10 border border-[#2E466E]/25 text-[#2E466E]';
+      statusEl.textContent = 'מבטל את המנוי…';
       statusEl.classList.remove('hidden');
-      setTimeout(() => statusEl.classList.add('hidden'), 3000);
-    } catch (err) {
-      statusEl.className = 'rounded-xl p-3 font-label text-sm bg-red-500/10 border border-red-500/20 text-red-400';
-      statusEl.textContent = 'Error: ' + err.message;
-      statusEl.classList.remove('hidden');
-    }
-  });
+      try {
+        const cancelSubscription = httpsCallable(fns, 'cancelSubscription');
+        await cancelSubscription({});
+        statusEl.className = 'rounded-xl p-3 text-sm bg-[#2B5C6B]/8 border border-emerald-500/25 text-[#2B5C6B]';
+        statusEl.textContent = '✓ המנוי בוטל. גישת ה-Pro תישמר עד לתום תקופת החיוב הנוכחית.';
+        document.getElementById('cancelSubBtn').disabled = true;
+        await loadSettings(currentUser);
+      } catch (err) {
+        statusEl.className = 'rounded-xl p-3 text-sm bg-rose-500/10 border border-rose-500/25 text-[#9E2A1B]';
+        statusEl.textContent = 'שגיאה: ' + (err.message || 'ביטול המנוי נכשל.');
+      }
+    });
 
-  document.getElementById('cancelSubBtn').addEventListener('click', () => {
-    document.getElementById('cancelModal').classList.remove('hidden');
-  });
+    document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+      document.getElementById('deleteConfirmInput').value = '';
+      deleteModal.showModal();
+    });
 
-  document.getElementById('confirmCancelBtn').addEventListener('click', async () => {
-    document.getElementById('cancelModal').classList.add('hidden');
-    const statusEl = document.getElementById('cancelStatus');
-    statusEl.className = 'rounded-xl p-3 font-label text-sm bg-amber-500/10 border border-amber-500/20 text-amber-400';
-    statusEl.textContent = 'מבטל מנוי...';
-    statusEl.classList.remove('hidden');
-    try {
-      const cancelSubscription = httpsCallable(fns, 'cancelSubscription');
-      await cancelSubscription({});
-      statusEl.className = 'rounded-xl p-3 font-label text-sm bg-emerald-500/10 border border-emerald-500/20 text-emerald-400';
-      statusEl.textContent = '✓ Subscription cancelled. You keep Pro access until the billing period ends.';
-      document.getElementById('cancelSubBtn').disabled = true;
-      await loadSettings(currentUser);
-    } catch (err) {
-      statusEl.className = 'rounded-xl p-3 font-label text-sm bg-red-500/10 border border-red-500/20 text-red-400';
-      statusEl.textContent = 'Error: ' + (err.message || 'ביטול המנוי נכשל.');
-    }
-  });
-
-  document.getElementById('deleteAccountBtn').addEventListener('click', () => {
-    document.getElementById('deleteConfirmInput').value = '';
-    document.getElementById('deleteModal').classList.remove('hidden');
-  });
-
-  document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
-    if (document.getElementById('deleteConfirmInput').value !== 'DELETE') {
-      showToast('Please type DELETE to confirm.', 'warning'); return;
-    }
-    document.getElementById('deleteModal').classList.add('hidden');
-    showToast('Deleting account…');
-    try {
-      const dreamsSnap = await getDocs(query(collection(db, 'dreams'), where('userId', '==', currentUser.uid)));
-      await Promise.all(dreamsSnap.docs.map(d => deleteDoc(d.ref)));
-      await deleteDoc(doc(db, 'users', currentUser.uid));
-      await deleteUser(currentUser);
-      location.href = '/he/?deleted=true';
-    } catch (err) {
-      showToast('Error: ' + err.message + '. Please sign in again וכן try.', 'error');
-    }
-  });
-
-  document.getElementById('logoutBtn').addEventListener('click', (e) => { e.preventDefault(); logout(); });
-</script>
-
-<!-- Footer -->
-<footer class="w-full py-10 border-t border-white/5 mt-10">
-  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-    <div class="text-center md:text-left">
-      <div class="text-lg font-bold text-amber-200 font-headline italic">🌙 DreamCoach Analytics</div>
-      <p class="text-xs text-violet-300/40 font-label mt-1">מוצר מבית הצוות של <a href="https://www.automationbymeir.com" target="_blank" class="hover:text-amber-300 transition-colors underline underline-offset-2">Automation By Meir</a></p>
-    </div>
-    <p class="text-xs text-violet-300/40 font-label">© 2024 DreamCoach. כלים פשוטים להבנת עולמות תת-המודע.</p>
-    <div class="flex flex-wrap gap-4 justify-center">
-      <a href="/he/about.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">אודות</a>
-      <a href="/he/support.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">תמיכה</a>
-      <a href="/he/privacy.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">פרטיות</a>
-      <a href="/he/terms.html" class="text-xs text-violet-300/50 hover:text-amber-200 transition-colors font-label">תנאי שימוש</a>
-    </div>
-  </div>
-</footer>
-  <script src="/js/mobile-nav.js?v=2" type="module"></script>
-<script src="/js/native-overrides.js"></script>
+    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+      if (document.getElementById('deleteConfirmInput').value.trim() !== 'DELETE') {
+        showToast('יש להקליד DELETE באותיות גדולות באנגלית לאישור.', 'warning');
+        return;
+      }
+      deleteModal.close();
+      showToast('מוחק את החשבון…');
+      try {
+        const dreamsSnap = await getDocs(query(collection(db, 'dreams'), where('userId', '==', currentUser.uid)));
+        await Promise.all(dreamsSnap.docs.map((d) => deleteDoc(d.ref)));
+        await deleteDoc(doc(db, 'users', currentUser.uid));
+        await deleteUser(currentUser);
+        location.href = '/he/?deleted=true';
+      } catch (err) {
+        showToast('נדרש אימות מחדש מטעמי אבטחה: התנתקו, התחברו שוב ונסו בשנית.', 'error');
+      }
+    });
+  </script>
+  <script src="/js/native-overrides.js"></script>
 </body>
 </html>

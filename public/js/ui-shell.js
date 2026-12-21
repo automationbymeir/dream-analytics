@@ -1,0 +1,656 @@
+// ui-shell.js — Lucid Dawn Centered Masthead (Header C), Nano Banana Crescent Emblem, Modals & Colophon
+import { auth } from './firebase-config.js';
+import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js';
+import { logout } from './auth.js';
+
+const IS_HE = document.documentElement.lang === 'he' || location.pathname.startsWith('/he');
+
+export function getCounterpartUrl(targetLang) {
+  const path = location.pathname;
+  const search = location.search;
+  if (targetLang === 'he') {
+    if (path.startsWith('/he')) return path + search;
+    if (path.startsWith('/blog') || path.startsWith('/api-docs')) return '/he/';
+    if (path === '/' || path === '/index.html') return '/he/' + search;
+    return '/he' + path + search;
+  } else {
+    if (!path.startsWith('/he')) return path + search;
+    const stripped = path.replace(/^\/he/, '') || '/';
+    return stripped + search;
+  }
+}
+
+const I18N = {
+  en: {
+    skip: 'Skip to main content',
+    navLabel: 'Primary',
+    drawerLabel: 'Navigation menu',
+    drawerHeading: 'NAVIGATION',
+    openMenu: 'Menu',
+    closeMenu: 'Close menu',
+    langSwitchLabel: 'עברית',
+    langSwitchTitle: 'Switch to Hebrew',
+    barGuestLinks: [
+      { href: '/#how-it-works', label: 'How it works', match: [] },
+      { href: '/pricing.html', label: 'Plans', match: ['/pricing.html'] }
+    ],
+    barUserLinks: [
+      { href: '/', label: 'New dream', match: ['/', '/index.html'] },
+      { href: '/dashboard.html', label: 'Journal', match: ['/dashboard.html'] },
+      { href: '/analysis.html', label: 'Symbol Atlas', match: ['/analysis.html'] },
+      { href: '/compendium.html', label: 'Dream Book', match: ['/compendium.html'] }
+    ],
+    guestLinks: [
+      { href: '/#how-it-works', label: 'How it works', match: [] },
+      { href: '/#pioneers', label: 'Clinical roots', match: ['/jung.html', '/freud.html'] },
+      { href: '/pricing.html', label: 'Plans & pricing', match: ['/pricing.html'] },
+      { href: '/blog', label: 'Journal & essays', match: ['/blog', '/blog.html', '/blog-post.html'] },
+      { href: '/about.html', label: 'About', match: ['/about.html'] },
+      { href: '/support.html', label: 'Help & support', match: ['/support.html'] }
+    ],
+    userLinks: [
+      { href: '/', label: 'Record a dream', match: ['/', '/index.html'] },
+      { href: '/dashboard.html', label: 'Dream journal', match: ['/dashboard.html'] },
+      { href: '/analysis.html', label: 'Symbol Atlas & Patterns', badge: 'PRO', match: ['/analysis.html'] },
+      { href: '/compendium.html', label: 'Quarterly Dream Book', badge: 'PRO', match: ['/compendium.html'] },
+      { href: '/pricing.html', label: 'Membership', match: ['/pricing.html'] },
+      { href: '/blog', label: 'Essays', match: ['/blog', '/blog.html', '/blog-post.html'] },
+      { href: '/settings.html', label: 'Settings', match: ['/settings.html'] }
+    ],
+    signIn: 'Sign in',
+    startFree: 'Open journal',
+    signOut: 'Sign out',
+    loginHref: '/login.html',
+    signupHref: '/login.html#signup',
+    homeHref: '/',
+    colophonTitle: 'Morning Dream Journal & Depth Psychology',
+    footerTagline: 'A quiet morning space to write or dictate dreams and reflect through Jungian, Freudian, and Gestalt psychology.',
+    byLine: 'Built by',
+    copyright: '© 2026 DreamCoach · All rights reserved.',
+    footerCols: [
+      {
+        title: 'Product',
+        links: [
+          { href: '/', label: 'Morning Journal' },
+          { href: '/pricing.html', label: 'Plans & Pricing' },
+          { href: '/blog', label: 'Essays' },
+          { href: '/api-docs.html', label: 'Developer API' }
+        ]
+      },
+      {
+        title: 'Foundations',
+        links: [
+          { href: '/jung.html', label: 'Carl Gustav Jung' },
+          { href: '/freud.html', label: 'Sigmund Freud' },
+          { href: '/about.html', label: 'About DreamCoach' },
+          { href: '/support.html', label: 'Support' }
+        ]
+      },
+      {
+        title: 'Privacy',
+        links: [
+          { href: '/privacy.html', label: 'Privacy Policy' },
+          { href: '/terms.html', label: 'Terms of Use' },
+          { href: 'mailto:service@automationbymeir.com', label: 'service@automationbymeir.com' }
+        ]
+      }
+    ]
+  },
+  he: {
+    skip: 'דלג לתוכן הראשי',
+    navLabel: 'ניווט ראשי',
+    drawerLabel: 'תפריט האתר',
+    drawerHeading: 'ניווט באתר',
+    openMenu: 'תפריט',
+    closeMenu: 'סגירת תפריט',
+    langSwitchLabel: 'EN',
+    langSwitchTitle: 'Switch to English',
+    barGuestLinks: [
+      { href: '/he/#how-it-works', label: 'איך זה עובד', match: [] },
+      { href: '/he/pricing.html', label: 'מסלולים', match: ['/he/pricing.html'] }
+    ],
+    barUserLinks: [
+      { href: '/he/', label: 'חלום חדש', match: ['/he/', '/he/index.html'] },
+      { href: '/he/dashboard.html', label: 'היומן שלי', match: ['/he/dashboard.html'] },
+      { href: '/he/analysis.html', label: 'אטלס סמלים', match: ['/he/analysis.html'] },
+      { href: '/he/compendium.html', label: 'ספר החלומות', match: ['/he/compendium.html'] }
+    ],
+    guestLinks: [
+      { href: '/he/#how-it-works', label: 'איך זה עובד', match: [] },
+      { href: '/he/#pioneers', label: 'הגישות הפסיכולוגיות', match: ['/he/jung.html', '/he/freud.html'] },
+      { href: '/he/pricing.html', label: 'מסלולים ומחירים', match: ['/he/pricing.html'] },
+      { href: '/blog', label: 'מאמרים (EN)', match: [] },
+      { href: '/he/about.html', label: 'אודות', match: ['/he/about.html'] },
+      { href: '/he/support.html', label: 'תמיכה ושאלות', match: ['/he/support.html'] }
+    ],
+    userLinks: [
+      { href: '/he/', label: 'תיעוד חלום חדש', match: ['/he/', '/he/index.html'] },
+      { href: '/he/dashboard.html', label: 'יומן החלומות שלי', match: ['/he/dashboard.html'] },
+      { href: '/he/analysis.html', label: 'אטלס סמלים ודפוסים', badge: 'PRO', match: ['/he/analysis.html'] },
+      { href: '/he/compendium.html', label: 'ספר החלומות הרבעוני', badge: 'PRO', match: ['/he/compendium.html'] },
+      { href: '/he/pricing.html', label: 'מסלולים', match: ['/he/pricing.html'] },
+      { href: '/he/settings.html', label: 'הגדרות חשבון', match: ['/he/settings.html'] }
+    ],
+    signIn: 'התחברות',
+    startFree: 'פתיחת יומן',
+    signOut: 'יציאה',
+    loginHref: '/he/login.html',
+    signupHref: '/he/login.html#signup',
+    homeHref: '/he/',
+    colophonTitle: 'יומן חלומות ופרשנות פסיכולוגית',
+    footerTagline: 'מרחב בוקר שקט לכתיבה או הקלטה של חלומות ולעיון רגוע דרך יונג, פרויד וגשטאלט.',
+    byLine: 'נבנה על ידי',
+    copyright: '© 2026 DreamCoach · כל הזכויות שמורות.',
+    footerCols: [
+      {
+        title: 'המוצר',
+        links: [
+          { href: '/he/', label: 'כתיבת חלום' },
+          { href: '/he/pricing.html', label: 'מסלולים ומחירים' },
+          { href: '/blog', label: 'מאמרים (EN)' },
+          { href: '/api-docs.html', label: 'תיעוד API' }
+        ]
+      },
+      {
+        title: 'יסודות',
+        links: [
+          { href: '/he/jung.html', label: 'קארל גוסטב יונג' },
+          { href: '/he/freud.html', label: 'זיגמונד פרויד' },
+          { href: '/he/about.html', label: 'אודות DreamCoach' },
+          { href: '/he/support.html', label: 'מרכז תמיכה' }
+        ]
+      },
+      {
+        title: 'פרטיות',
+        links: [
+          { href: '/he/privacy.html', label: 'מדיניות פרטיות' },
+          { href: '/he/terms.html', label: 'תנאי שימוש' },
+          { href: 'mailto:service@automationbymeir.com', label: 'service@automationbymeir.com' }
+        ]
+      }
+    ]
+  }
+};
+
+function renderBrandLockup(href) {
+  return `
+    <a href="${href}" class="dc-brand">
+      <img src="/img/logo-crescent.png" alt="" width="34" height="34" class="dc-brand-logo"/>
+      <span class="dc-brand-text" dir="ltr"><strong>Dream</strong><span>Coach</span></span>
+    </a>
+  `;
+}
+
+function isRouteActive(matches) {
+  const path = location.pathname;
+  return matches && matches.some((m) => path === m || (m !== '/' && m !== '/he/' && path.startsWith(m)));
+}
+
+export function escapeHTML(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function formatAnalysisHTML(rawText) {
+  if (!rawText) return '';
+  const safe = escapeHTML(rawText);
+  const lines = safe.split(/\r?\n/);
+  const out = [];
+  let inList = false;
+
+  const formatInline = (line) => line.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      if (inList) { out.push('</ul>'); inList = false; }
+      continue;
+    }
+
+    const headingMatch = line.match(/^(?:\*\*(.+?)\*\*:?|#{1,3}\s+(.+?))$/);
+    if (headingMatch && line.length < 90) {
+      if (inList) { out.push('</ul>'); inList = false; }
+      const title = (headingMatch[1] || headingMatch[2]).replace(/:$/, '');
+      out.push(`<h4 class="dc-sec-heading"><span>${title}</span></h4>`);
+      continue;
+    }
+
+    const bulletMatch = line.match(/^(?:[-*•]|\d+[.)])\s+(.+)$/);
+    if (bulletMatch) {
+      if (!inList) { out.push('<ul>'); inList = true; }
+      out.push(`<li>${formatInline(bulletMatch[1])}</li>`);
+      continue;
+    }
+
+    if (inList) { out.push('</ul>'); inList = false; }
+    out.push(`<p>${formatInline(line)}</p>`);
+  }
+
+  if (inList) out.push('</ul>');
+  return `<div class="dc-analysis-prose" dir="auto">${out.join('')}</div>`;
+}
+
+export function setSanitizedHTML(container, dirtyHTML) {
+  const allowedTags = new Set([
+    'p', 'br', 'hr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+    'strong', 'b', 'em', 'i', 'u', 'blockquote', 'code', 'pre',
+    'ul', 'ol', 'li', 'a', 'img', 'table', 'thead', 'tbody', 'tr', 'th', 'td',
+    'figure', 'figcaption', 'span', 'div', 'section'
+  ]);
+  const allowedAttrs = new Set(['href', 'src', 'alt', 'title', 'class', 'target', 'rel', 'loading', 'width', 'height', 'dir', 'lang']);
+
+  if ('setHTML' in Element.prototype) {
+    try {
+      container.setHTML(dirtyHTML);
+      return;
+    } catch (_) {}
+  }
+
+  const doc = new DOMParser().parseFromString(String(dirtyHTML || ''), 'text/html');
+  function cleanNode(node) {
+    for (const child of Array.from(node.childNodes)) {
+      if (child.nodeType === Node.ELEMENT_NODE) {
+        const tag = child.tagName.toLowerCase();
+        if (!allowedTags.has(tag)) {
+          child.remove();
+          continue;
+        }
+        for (const attr of Array.from(child.attributes)) {
+          const name = attr.name.toLowerCase();
+          const val = attr.value.trim();
+          if (!allowedAttrs.has(name) || name.startsWith('on')) {
+            child.removeAttribute(attr.name);
+            continue;
+          }
+          if ((name === 'href' || name === 'src') && /^(javascript|data|vbscript):/i.test(val)) {
+            child.removeAttribute(attr.name);
+          }
+        }
+        if (tag === 'a' && child.getAttribute('target') === '_blank') {
+          child.setAttribute('rel', 'noopener noreferrer');
+        }
+        cleanNode(child);
+      } else if (child.nodeType === Node.COMMENT_NODE) {
+        child.remove();
+      }
+    }
+  }
+  cleanNode(doc.body);
+  container.replaceChildren(...doc.body.childNodes);
+}
+
+export function showToast(msg, type = 'default', options = {}) {
+  let c = document.getElementById('toast-container');
+  if (!c) {
+    c = document.createElement('div');
+    c.id = 'toast-container';
+    c.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] flex flex-col gap-2 pointer-events-none px-4 w-full max-w-md items-center';
+    document.body.appendChild(c);
+  }
+
+  const t = document.createElement('div');
+  const isError = type === 'error';
+  t.setAttribute('role', isError ? 'alert' : 'status');
+  t.setAttribute('aria-live', isError ? 'assertive' : 'polite');
+
+  const palette =
+    type === 'error'
+      ? 'bg-[#9E2A1B] text-white border-[#D97768]/40'
+      : type === 'warning'
+      ? 'bg-[#111420] text-white border-white/20 font-medium'
+      : type === 'success'
+      ? 'bg-[#2B5C6B] text-white border-[#9DC0DF]/40'
+      : 'bg-[#111420] text-white border-white/15';
+
+  t.className = `pointer-events-auto px-5 py-3 rounded-full text-sm shadow-2xl border transition-opacity duration-300 text-center max-w-full ${palette}`;
+
+  if (options.trustedHTML) {
+    t.innerHTML = msg;
+  } else {
+    t.textContent = msg;
+  }
+
+  c.appendChild(t);
+  setTimeout(() => {
+    t.style.opacity = '0';
+    setTimeout(() => t.remove(), 350);
+  }, options.duration || 4500);
+}
+
+export function enhanceDialogLightDismiss(dialog) {
+  if (!dialog || dialog.dataset.dcEnhanced) return;
+  dialog.dataset.dcEnhanced = '1';
+
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    let pressedOutside = false;
+    const isOutside = (e) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    dialog.addEventListener('pointerdown', (e) => {
+      pressedOutside = e.target === dialog && isOutside(e);
+    });
+    dialog.addEventListener('pointerup', (e) => {
+      if (pressedOutside && e.target === dialog && isOutside(e)) {
+        dialog.close();
+      }
+      pressedOutside = false;
+    });
+  }
+}
+
+function buildNavItemsHTML(links, isDrawer = false) {
+  return links
+    .map((item) => {
+      const active = isRouteActive(item.match);
+      const currentAttr = active ? ' aria-current="page"' : '';
+      const badgeHTML = item.badge
+        ? `<span class="px-1.5 py-0.5 font-mono-meta !text-[9px] font-bold rounded-full bg-[#2E466E]/10 text-[#2E466E] border border-[#2E466E]/25">${item.badge}</span>`
+        : '';
+      if (isDrawer) {
+        return `<li>
+          <a href="${item.href}"${currentAttr} class="flex items-center justify-between px-4 py-3 rounded-2xl text-[15px] font-medium no-underline ${
+            active
+              ? 'bg-[#111420] text-white'
+              : 'text-[#111420] hover:bg-[#111420]/5'
+          } transition-colors">
+            <span>${item.label}</span>
+            ${badgeHTML}
+          </a>
+        </li>`;
+      }
+      return `<li>
+        <a href="${item.href}" class="dc-nav-link"${currentAttr}>
+          <span>${item.label}</span>
+          ${badgeHTML}
+        </a>
+      </li>`;
+    })
+    .join('');
+}
+
+function mountScrollProgress() {
+  if (document.getElementById('dc-scroll-progress')) return;
+  const bar = document.createElement('div');
+  bar.id = 'dc-scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.prepend(bar);
+
+  if (
+    !CSS.supports('animation-timeline: scroll()') &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    window.addEventListener(
+      'scroll',
+      () => {
+        const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(1, Math.max(0, window.scrollY / scrollable));
+        bar.style.transform = `scaleX(${pct})`;
+      },
+      { passive: true }
+    );
+  }
+}
+
+function mountHeaderAndFooter() {
+  const dict = IS_HE ? I18N.he : I18N.en;
+  const targetLang = IS_HE ? 'en' : 'he';
+  const langUrl = getCounterpartUrl(targetLang);
+
+  mountScrollProgress();
+
+  const mainEl = document.querySelector('main');
+  if (mainEl && !mainEl.id) mainEl.id = 'main-content';
+
+  if (mainEl && !document.querySelector('.skip-link')) {
+    const skip = document.createElement('a');
+    skip.href = `#${mainEl.id}`;
+    skip.className = 'skip-link visually-hidden';
+    skip.textContent = dict.skip;
+    document.body.prepend(skip);
+  }
+
+  const existingNav = document.querySelector('header[data-dc-shell], nav:not([aria-label="Breadcrumb"]):not(.no-shell-replace)');
+  if (existingNav && !document.body.hasAttribute('data-no-shell-nav')) {
+    const header = document.createElement('header');
+    header.className = 'dc-header';
+    header.innerHTML = `
+      <div class="dc-header-inner">
+        <!-- Start Column: Menu Pill + Quiet Shortcuts -->
+        <div class="dc-header-start">
+          <button type="button" id="mobile-menu-btn" class="dc-menu-pill" aria-label="${dict.openMenu}" aria-expanded="false" aria-controls="mobile-drawer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+            <span class="hidden sm:inline">${dict.openMenu}</span>
+          </button>
+
+          <nav aria-label="${dict.navLabel}">
+            <ul id="dc-desktop-guest-links" class="dc-nav-links">
+              ${buildNavItemsHTML(dict.barGuestLinks, false)}
+            </ul>
+            <ul id="dc-desktop-user-links" class="dc-nav-links hidden" hidden>
+              ${buildNavItemsHTML(dict.barUserLinks, false)}
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Center Column: Nano Banana Silk-Glass Crescent Lockup -->
+        <div class="dc-header-center">
+          ${renderBrandLockup(dict.homeHref)}
+        </div>
+
+        <!-- End Column: Language + Auth -->
+        <div class="dc-header-actions">
+          <a href="${langUrl}" data-lang-switch="${targetLang}" class="dc-lang-btn" lang="${targetLang}" title="${dict.langSwitchTitle}">
+            <span class="!text-[11px] font-semibold">${dict.langSwitchLabel}</span>
+          </a>
+
+          <div id="dc-guest-actions" class="dc-desktop-only items-center gap-1.5">
+            <a href="${dict.loginHref}" class="dc-nav-link">${dict.signIn}</a>
+            <a href="${dict.signupHref}" class="btn-gold !py-1.5 !px-4 !min-h-[36px] !text-xs">
+              <span>${dict.startFree}</span>
+            </a>
+          </div>
+
+          <div id="dc-user-actions" class="hidden items-center gap-2" hidden>
+            <span id="dc-user-chip" class="px-3 py-1 rounded-full bg-[#111420]/5 border border-[#111420]/12 !text-[11px] font-medium text-[#111420] max-w-[130px] truncate hidden xl:inline-block"></span>
+            <button type="button" id="dc-logout-btn" class="dc-lang-btn hover:!text-[#C4684F] hover:!border-[#C4684F]/50 cursor-pointer">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">logout</span>
+              <span class="hidden sm:inline">${dict.signOut}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+    existingNav.replaceWith(header);
+
+    const oldDrawer = document.getElementById('mobile-drawer');
+    if (oldDrawer) oldDrawer.remove();
+
+    const drawer = document.createElement('dialog');
+    drawer.id = 'mobile-drawer';
+    drawer.className = 'dc-drawer';
+    drawer.setAttribute('closedby', 'any');
+    drawer.setAttribute('aria-label', dict.drawerLabel);
+    drawer.innerHTML = `
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#111420]/10">
+        ${renderBrandLockup(dict.homeHref)}
+        <button type="button" id="mobile-drawer-close" class="dc-mobile-toggle !inline-flex" aria-label="${dict.closeMenu}" autofocus>
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <nav aria-label="${dict.drawerLabel}" class="flex-1 overflow-y-auto p-5 flex flex-col justify-between gap-6">
+        <div>
+          <p class="font-mono-meta text-[#6C768C] px-2 mb-2">${dict.drawerHeading}</p>
+          <ul id="dc-mobile-guest-links" class="space-y-1 list-none m-0 p-0">
+            ${buildNavItemsHTML(dict.guestLinks, true)}
+          </ul>
+          <ul id="dc-mobile-user-links" class="hidden space-y-1 list-none m-0 p-0" hidden>
+            ${buildNavItemsHTML(dict.userLinks, true)}
+          </ul>
+        </div>
+        <div class="pt-5 border-t border-[#111420]/10 space-y-3">
+          <div id="dc-mobile-guest-cta" class="flex flex-col gap-2.5">
+            <a href="${dict.signupHref}" class="btn-gold w-full justify-center">${dict.startFree}</a>
+            <a href="${dict.loginHref}" class="btn-ghost w-full justify-center">${dict.signIn}</a>
+          </div>
+          <div id="dc-mobile-user-cta" class="hidden flex-col gap-2.5" hidden>
+            <div id="dc-mobile-user-email" class="text-xs text-center text-[#465066] truncate pb-1"></div>
+            <button type="button" id="dc-mobile-logout-btn" class="btn-ghost w-full justify-center !border-[#C4684F]/40 !text-[#C4684F]">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">logout</span>
+              <span>${dict.signOut}</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    `;
+    document.body.appendChild(drawer);
+    enhanceDialogLightDismiss(drawer);
+
+    const openBtn = document.getElementById('mobile-menu-btn');
+    const closeBtn = document.getElementById('mobile-drawer-close');
+
+    openBtn.addEventListener('click', () => {
+      drawer.showModal();
+      openBtn.setAttribute('aria-expanded', 'true');
+    });
+    closeBtn.addEventListener('click', () => drawer.close());
+    drawer.addEventListener('close', () => {
+      openBtn.setAttribute('aria-expanded', 'false');
+    });
+    drawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        if (drawer.open) drawer.close();
+      });
+    });
+
+    document.querySelectorAll('[data-lang-switch]').forEach((el) => {
+      el.addEventListener('click', () => {
+        localStorage.setItem('appLang', el.dataset.langSwitch);
+      });
+    });
+
+    document.getElementById('dc-logout-btn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      logout();
+    });
+    document.getElementById('dc-mobile-logout-btn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (drawer.open) drawer.close();
+      logout();
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      const isLogged = Boolean(user);
+      const guestLinks = document.getElementById('dc-desktop-guest-links');
+      const userLinks = document.getElementById('dc-desktop-user-links');
+      const guestActions = document.getElementById('dc-guest-actions');
+      const userActions = document.getElementById('dc-user-actions');
+      const mGuestLinks = document.getElementById('dc-mobile-guest-links');
+      const mUserLinks = document.getElementById('dc-mobile-user-links');
+      const mGuestCta = document.getElementById('dc-mobile-guest-cta');
+      const mUserCta = document.getElementById('dc-mobile-user-cta');
+
+      const toggleVis = (el, show, displayCls = '') => {
+        if (!el) return;
+        el.hidden = !show;
+        el.classList.toggle('hidden', !show);
+        if (displayCls) el.classList.toggle(displayCls, show);
+      };
+
+      toggleVis(guestLinks, !isLogged);
+      toggleVis(userLinks, isLogged);
+      toggleVis(guestActions, !isLogged, 'dc-desktop-only');
+      toggleVis(userActions, isLogged, 'inline-flex');
+      toggleVis(mGuestLinks, !isLogged);
+      toggleVis(mUserLinks, isLogged);
+      toggleVis(mGuestCta, !isLogged, 'flex');
+      toggleVis(mUserCta, isLogged, 'flex');
+
+      if (user) {
+        const label = user.displayName || (user.email ? user.email.split('@')[0] : '');
+        const chip = document.getElementById('dc-user-chip');
+        const mEmail = document.getElementById('dc-mobile-user-email');
+        if (chip && label) chip.textContent = label;
+        if (mEmail) mEmail.textContent = user.email || label;
+      }
+    });
+  }
+
+  // Evening Slate Colophon Footer
+  const existingFooter = document.querySelector('footer:not(.no-shell-replace)');
+  if (existingFooter && !document.body.hasAttribute('data-no-shell-footer')) {
+    const footer = document.createElement('footer');
+    footer.className = 'dc-footer chamber-noir w-full pt-14 pb-10 px-6 md:px-10';
+    const colsHTML = dict.footerCols
+      .map(
+        (col) => `
+        <div>
+          <h2 class="font-mono-meta text-[#9DC0DF] mb-3.5 !font-sans">${col.title}</h2>
+          <ul class="space-y-2.5 list-none m-0 p-0">
+            ${col.links
+              .map((l) => {
+                const ext = l.href.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
+                return `<li><a href="${l.href}"${ext} class="text-sm text-[#F3F5F9]/75 hover:text-white transition-colors no-underline">${l.label}</a></li>`;
+              })
+              .join('')}
+          </ul>
+        </div>`
+      )
+      .join('');
+
+    footer.innerHTML = `
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-10 border-b border-[#F3F5F9]/10">
+          <div class="lg:col-span-2 space-y-3.5">
+            <div class="flex items-center gap-3">
+              <img src="/img/logo-crescent.png" alt="" width="36" height="36" class="w-9 h-9 object-contain"/>
+              <div>
+                <p class="text-xl font-semibold text-white leading-none m-0" dir="ltr">Dream<span class="font-normal text-[#9DC0DF]">Coach</span></p>
+                <p class="text-xs text-[#9DC0DF]/85 mt-1 m-0">${dict.colophonTitle}</p>
+              </div>
+            </div>
+            <p class="text-sm text-[#F3F5F9]/70 max-w-sm leading-relaxed m-0">${dict.footerTagline}</p>
+            <div class="flex items-center gap-2.5 pt-1">
+              <a href="${langUrl}" data-lang-switch="${targetLang}" lang="${targetLang}" class="dc-lang-btn">
+                <span class="!text-[11px]">${dict.langSwitchLabel}</span>
+              </a>
+              <a href="https://www.youtube.com/@DreamCoach-j3o" target="_blank" rel="noopener noreferrer" aria-label="DreamCoach YouTube" class="dc-lang-btn !px-2.5">
+                <svg aria-hidden="true" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172 1.886.198 3.04.02.902.02 2.747 0 3.686-.026 1.154-.098 2.66-.198 3.04a2.01 2.01 0 0 1-1.415 1.42c-1.123.302-5.288.332-6.11.335h-.089c-.822-.003-4.987-.033-6.11-.335a2.01 2.01 0 0 1-1.415-1.42c-.101-.38-.172-1.886-.198-3.04-.02-.902-.02-2.747 0-3.686.026-1.154.098-2.66.198-3.04a2.01 2.01 0 0 1 1.415-1.42c1.123-.302 5.288-.332 6.11-.335zm-3.4 8.52 4.7-2.7-4.7-2.7v5.4z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/dreamcoach2026/" target="_blank" rel="noopener noreferrer" aria-label="DreamCoach Instagram" class="dc-lang-btn !px-2.5">
+                <svg aria-hidden="true" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.036 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.487.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/></svg>
+              </a>
+            </div>
+          </div>
+          ${colsHTML}
+        </div>
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#F3F5F9]/55">
+          <p class="m-0">${dict.copyright}</p>
+          <p class="m-0">${dict.byLine} <a href="https://www.automationbymeir.com" target="_blank" rel="noopener noreferrer" class="text-[#9DC0DF] hover:underline">Automation By Meir</a></p>
+        </div>
+      </div>
+    `;
+    existingFooter.replaceWith(footer);
+  }
+
+  document.querySelectorAll('dialog[closedby="any"]').forEach(enhanceDialogLightDismiss);
+}
+
+window.DreamUI = {
+  escapeHTML,
+  formatAnalysisHTML,
+  setSanitizedHTML,
+  showToast,
+  enhanceDialogLightDismiss,
+  getCounterpartUrl
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', mountHeaderAndFooter);
+} else {
+  mountHeaderAndFooter();
+}
