@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="/js/app-router.js?v=8"></script>
+  <script src="/js/app-router.js?v=9"></script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -47,18 +47,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link rel="stylesheet" href="/css/dreamcoach.css?v=8"/>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=9"/>
   <link rel="expect" href="#main-content" blocking="render"/>
   <style>
     #paypal-monthly-btn iframe, #paypal-yearly-btn iframe { border-radius: 0.75rem !important; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-[#C4684F]/20">
+<body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <nav aria-label="Primary" class="dc-header">
     <div class="dc-header-inner">
-      <a href="/" class="dc-brand"><span class="dc-brand-text">DreamCoach</span></a>
+      <div></div>
+      <div class="dc-header-center">
+        <a href="/" class="dc-brand">
+          <img src="/img/logo-crescent.png" alt="" width="34" height="34" class="dc-brand-logo"/>
+          <span class="dc-brand-text" dir="ltr"><strong>Dream</strong><span>Coach</span></span>
+        </a>
+      </div>
+      <div></div>
     </div>
   </nav>
 
@@ -66,19 +73,19 @@
 
     <!-- Hero -->
     <header class="text-center max-w-3xl mx-auto mb-14 space-y-4">
-      <div class="inline-flex items-center gap-2 font-mono-meta text-[#C4684F]">
+      <div class="inline-flex items-center gap-2 font-mono-meta text-[#2E466E]">
         <span class="material-symbols-outlined text-sm icon-filled" aria-hidden="true">workspace_premium</span>
         <span>Simple, Transparent Plans</span>
       </div>
       <h1 class="font-headline text-5xl sm:text-6xl text-[#111420] font-semibold leading-tight">
-        Choose Your Path to <span class="italic text-[#C4684F]">Lucidity</span>
+        Choose Your Path to <span class="italic text-[#2E466E]">Lucidity</span>
       </h1>
       <p class="text-[#465066] text-base sm:text-lg max-w-xl mx-auto">
-        Begin free with 3 full dream analyses every month, or unlock unlimited depth psychology, pattern tracking, and dream videos.
+        Begin free with 3 full dream analyses every month, or unlock unlimited depth psychology, pattern tracking, Personal Symbol Atlas, and printable Dream Books.
       </p>
 
       <div id="currentPlanNotice" class="hidden pt-2">
-        <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#C4684F]/15 border border-[#2E466E]/35 text-[#C4684F] text-sm font-semibold">
+        <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#2E466E]/[0.08] border border-[#2E466E]/35 text-[#2E466E] text-sm font-semibold">
           <span class="material-symbols-outlined text-base icon-filled" aria-hidden="true">verified</span>
           <span id="currentPlanText"></span>
         </span>
@@ -117,12 +124,12 @@
               <span class="material-symbols-outlined text-[#2B5C6B] text-lg icon-filled shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
               <span>Up to 2 AI follow-up questions per dream</span>
             </li>
-            <li class="flex items-start gap-3 text-[#857C70]">
-              <span class="material-symbols-outlined text-[#9C9286] text-lg shrink-0 mt-0.5" aria-hidden="true">lock</span>
+            <li class="flex items-start gap-3 text-[#6C768C]">
+              <span class="material-symbols-outlined text-[#6C768C] text-lg shrink-0 mt-0.5" aria-hidden="true">lock</span>
               <span>Personal Symbol Atlas, Lucid Dream Sign &amp; Pattern Studio</span>
             </li>
-            <li class="flex items-start gap-3 text-[#857C70]">
-              <span class="material-symbols-outlined text-[#9C9286] text-lg shrink-0 mt-0.5" aria-hidden="true">lock</span>
+            <li class="flex items-start gap-3 text-[#6C768C]">
+              <span class="material-symbols-outlined text-[#6C768C] text-lg shrink-0 mt-0.5" aria-hidden="true">lock</span>
               <span>Gestalt Symbol Dialogue, IRT Re-Scripting &amp; Dream Book PDF</span>
             </li>
           </ul>
@@ -162,7 +169,7 @@
             </li>
             <li class="flex items-start gap-3 text-[#F3F5F9]/88">
               <span class="material-symbols-outlined text-[#9DC0DF] text-lg icon-filled shrink-0 mt-0.5" aria-hidden="true">auto_stories</span>
-              <span><strong>Quarterly Dream Book Edition (PDF)</strong> &amp; cinematic dream reels</span>
+              <span><strong>Quarterly Dream Book Edition (PDF)</strong> &amp; print-ready PDF editions</span>
             </li>
             <li class="flex items-start gap-3 text-[#F3F5F9]/88">
               <span class="material-symbols-outlined text-[#9DC0DF] text-lg icon-filled shrink-0 mt-0.5" aria-hidden="true">upload_file</span>
@@ -177,9 +184,9 @@
             Get Pro Monthly
           </button>
           <div id="monthly-loading" class="hidden py-3 text-center text-xs text-[#F3F5F9]/72">
-            <span class="inline-block w-5 h-5 rounded-full border-2 border-[#9DC0DF]/35 border-t-amber-400 animate-spin align-middle mr-2"></span>Loading checkout…
+            <span class="inline-block w-5 h-5 rounded-full border-2 border-[#9DC0DF]/35 border-t-[#9DC0DF] animate-spin align-middle mr-2"></span>Loading checkout…
           </div>
-          <div id="monthly-already-active" class="hidden py-3.5 rounded-xl bg-[#C4684F]/12 border border-[#9DC0DF]/35 text-center text-sm text-[#9DC0DF] font-semibold">
+          <div id="monthly-already-active" class="hidden py-3.5 rounded-xl bg-[#2E466E]/[0.08] border border-[#9DC0DF]/35 text-center text-sm text-[#9DC0DF] font-semibold">
             <span class="material-symbols-outlined align-middle mr-1 text-base icon-filled" aria-hidden="true">verified</span>Your Current Plan
           </div>
           <div id="paypal-monthly-btn" class="rounded-xl overflow-hidden"></div>
@@ -203,7 +210,7 @@
 
           <ul class="space-y-3.5 mb-8 text-sm list-none m-0 p-0" role="list">
             <li class="flex items-start gap-3 text-[#111420]">
-              <span class="material-symbols-outlined text-[#C4684F] text-lg icon-filled shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+              <span class="material-symbols-outlined text-[#2E466E] text-lg icon-filled shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
               <span><strong>Every Pro Suite Tool</strong>: Symbol Atlas, Gestalt Roleplay, IRT &amp; Whisper Memo</span>
             </li>
             <li class="flex items-start gap-3 text-[#111420]">
@@ -215,20 +222,20 @@
               <span><strong>Save $48 per year</strong> compared to monthly billing</span>
             </li>
             <li class="flex items-start gap-3 text-[#111420]">
-              <span class="material-symbols-outlined text-[#C4684F] text-lg icon-filled shrink-0 mt-0.5" aria-hidden="true">support_agent</span>
+              <span class="material-symbols-outlined text-[#2E466E] text-lg icon-filled shrink-0 mt-0.5" aria-hidden="true">support_agent</span>
               <span>Priority human support &amp; early access to new depth models</span>
             </li>
           </ul>
         </div>
 
         <div>
-          <button type="button" id="guest-yearly-btn" onclick="promptLoginForPlan('yearly')" class="btn-ghost w-full !border-[#2E466E]/40 hover:!bg-[#C4684F]/12">
+          <button type="button" id="guest-yearly-btn" onclick="promptLoginForPlan('yearly')" class="btn-ghost w-full !border-[#2E466E]/40 hover:!bg-[#2E466E]/[0.08]">
             Get Pro Yearly — Save $48
           </button>
           <div id="yearly-loading" class="hidden py-3 text-center text-xs text-[#465066]">
-            <span class="inline-block w-5 h-5 rounded-full border-2 border-[#111420]/18 border-t-violet-400 animate-spin align-middle mr-2"></span>Loading checkout…
+            <span class="inline-block w-5 h-5 rounded-full border-2 border-[#111420]/18 border-t-[#2E466E] animate-spin align-middle mr-2"></span>Loading checkout…
           </div>
-          <div id="yearly-already-active" class="hidden py-3.5 rounded-xl bg-[#C4684F]/12 border border-[#2E466E]/30 text-center text-sm text-[#C4684F] font-semibold">
+          <div id="yearly-already-active" class="hidden py-3.5 rounded-xl bg-[#2E466E]/[0.08] border border-[#2E466E]/30 text-center text-sm text-[#2E466E] font-semibold">
             <span class="material-symbols-outlined align-middle mr-1 text-base icon-filled" aria-hidden="true">verified</span>Your Current Plan
           </div>
           <div id="paypal-yearly-btn" class="rounded-xl overflow-hidden"></div>
@@ -241,7 +248,7 @@
       <details class="dc-accordion dc-card rounded-2xl border border-[#111420]/14 group">
         <summary class="flex items-center justify-between gap-3 px-6 py-4 text-sm font-semibold text-[#111420]">
           <span class="flex items-center gap-2.5">
-            <span class="material-symbols-outlined text-[#C4684F] text-xl icon-filled" aria-hidden="true">redeem</span>
+            <span class="material-symbols-outlined text-[#2E466E] text-xl icon-filled" aria-hidden="true">redeem</span>
             <span>Have a promo or gift code?</span>
           </span>
           <span class="material-symbols-outlined text-[#6C768C] group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
@@ -261,13 +268,13 @@
     <!-- 30-Day Guarantee -->
     <section class="max-w-4xl mx-auto mb-20 dc-reveal">
       <div class="dc-card rounded-3xl p-7 sm:p-10 border border-[#2E466E]/25 flex flex-col sm:flex-row items-center gap-7">
-        <div class="w-16 h-16 shrink-0 rounded-2xl bg-[#C4684F]/15 border border-[#2E466E]/35 flex items-center justify-center text-[#C4684F] shadow-lg">
+        <div class="w-16 h-16 shrink-0 rounded-2xl bg-[#2E466E]/[0.08] border border-[#2E466E]/35 flex items-center justify-center text-[#2E466E] shadow-lg">
           <span class="material-symbols-outlined text-4xl icon-filled" aria-hidden="true">verified_user</span>
         </div>
         <div class="text-center sm:text-left space-y-1.5">
           <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] font-semibold">30-Day Moonphase Money-Back Guarantee</h2>
           <p class="text-[#465066] text-sm sm:text-base leading-relaxed">
-            Explore Pro risk-free for a full lunar cycle. If you don't gain meaningful psychological clarity within 30 days, email <a href="mailto:service@automationbymeir.com" class="text-[#C4684F] hover:underline">service@automationbymeir.com</a> for a full refund—no questions asked.
+            Explore Pro risk-free for a full lunar cycle. If you don't gain meaningful psychological clarity within 30 days, email <a href="mailto:service@automationbymeir.com" class="text-[#2E466E] hover:underline">service@automationbymeir.com</a> for a full refund—no questions asked.
           </p>
         </div>
       </div>
@@ -280,7 +287,7 @@
         <details class="dc-accordion dc-card rounded-2xl group" open>
           <summary class="flex justify-between items-center gap-4 p-6 font-semibold text-[#111420]">
             <span>How accurate is DreamCoach's psychological analysis?</span>
-            <span class="material-symbols-outlined text-[#C4684F] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            <span class="material-symbols-outlined text-[#2E466E] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
           </summary>
           <div class="px-6 pb-6 text-[#465066] text-sm sm:text-base leading-relaxed">
             DreamCoach synthesizes established concepts from Carl Jung's analytical psychology (archetypes, shadow, individuation), Sigmund Freud's manifest/latent dream work, and Gestalt self-inquiry—tailored to the personal context and emotions in your description.
@@ -290,7 +297,7 @@
         <details class="dc-accordion dc-card rounded-2xl group">
           <summary class="flex justify-between items-center gap-4 p-6 font-semibold text-[#111420]">
             <span>Are my dream journal entries completely private?</span>
-            <span class="material-symbols-outlined text-[#C4684F] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            <span class="material-symbols-outlined text-[#2E466E] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
           </summary>
           <div class="px-6 pb-6 text-[#465066] text-sm sm:text-base leading-relaxed">
             Yes. Every dream entry is isolated under strict Google Firebase Security Rules so only your authenticated account can read your journal. We never sell or share your dreams with advertisers.
@@ -300,7 +307,7 @@
         <details class="dc-accordion dc-card rounded-2xl group">
           <summary class="flex justify-between items-center gap-4 p-6 font-semibold text-[#111420]">
             <span>Can I cancel my Pro subscription anytime?</span>
-            <span class="material-symbols-outlined text-[#C4684F] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            <span class="material-symbols-outlined text-[#2E466E] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
           </summary>
           <div class="px-6 pb-6 text-[#465066] text-sm sm:text-base leading-relaxed">
             Absolutely. Cancel anytime in one click from Settings → Subscription. You retain full Pro access through the end of your current billing period with zero cancellation fees.
@@ -316,7 +323,7 @@
   <!-- Native <dialog> Login Prompt Modal -->
   <dialog id="loginModal" class="dc-dialog dc-dialog-sm p-0" closedby="any" aria-labelledby="login-modal-title">
     <div class="p-7 sm:p-8 text-center space-y-5">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-[#C4684F]/15 border border-[#2E466E]/30 flex items-center justify-center text-[#C4684F]">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-[#2E466E]/[0.08] border border-[#2E466E]/30 flex items-center justify-center text-[#2E466E]">
         <span class="material-symbols-outlined text-3xl icon-filled" aria-hidden="true">account_circle</span>
       </div>
       <div class="space-y-2">
@@ -341,7 +348,7 @@
     import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
     import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
     import { isPro } from '/js/auth.js';
-    import { showToast } from '/js/ui-shell.js?v=8';
+    import { showToast } from '/js/ui-shell.js?v=9';
 
     let MONTHLY_PLAN_ID = 'P-1GD73035X2279093SNHNJPZA';
     let YEARLY_PLAN_ID  = 'P-53V92962U66334250NHNJPZA';

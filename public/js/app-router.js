@@ -1,6 +1,6 @@
-// App Language Router & Canonical Host Guard
+// App Language Router & Canonical Host Guard — Lucid Dawn
 (function() {
-  // Enforce canonical https://www.dream-analytics.com host (good for SEO + single Auth cookie origin)
+  // Enforce canonical https://www.dream-analytics.com host (SEO + single Auth cookie origin)
   if (window.location.hostname === 'dream-analytics.com') {
     window.location.replace('https://www.dream-analytics.com' + window.location.pathname + window.location.search + window.location.hash);
     return;
@@ -22,7 +22,6 @@
   const isHebrewSite = window.location.pathname.startsWith('/he');
 
   if (isApp && savedLang) {
-    // Redirect to correct language if in the wrong one
     if (savedLang === 'he' && !isHebrewSite) {
       window.location.replace('/he' + window.location.pathname);
     } else if (savedLang === 'en' && isHebrewSite) {
@@ -32,20 +31,20 @@
 
   window.addEventListener('DOMContentLoaded', () => {
     if (isApp && !savedLang && !isHebrewSite) {
-      // Create and inject overlay
       const overlay = document.createElement('div');
       overlay.id = 'app-lang-overlay';
-      overlay.className = 'fixed inset-0 z-[9999] bg-[#0e0c1f] flex flex-col items-center justify-center p-6 text-center';
+      overlay.className = 'fixed inset-0 z-[9999] bg-[#F6F8FB] flex flex-col items-center justify-center p-6 text-center';
       overlay.innerHTML = `
-        <div class="mb-8">
-          <div class="text-6xl mb-4">🌙</div>
-          <h1 class="text-3xl font-headline italic text-amber-400 mb-2">Welcome to DreamCoach</h1>
-          <h2 class="text-2xl font-headline italic text-white" dir="rtl">ברוכים הבאים</h2>
-        </div>
-        <p class="text-on-surface-variant font-body mb-8">Please select your preferred language<br/><span dir="rtl">אנא בחר שפה מועדפת</span></p>
-        <div class="flex flex-col gap-4 w-full max-w-xs">
-          <button onclick="setAppLang('en')" class="py-4 rounded-full text-white font-label font-bold shadow-lg hover:scale-105 transition-transform" style="background: linear-gradient(135deg, #d2bbff 0%, #7c3aed 100%);">English</button>
-          <button onclick="setAppLang('he')" class="border border-[#4a4455] py-4 rounded-full text-white font-label font-bold shadow-lg hover:scale-105 transition-transform" style="background: rgba(53,50,71,0.4);">עברית</button>
+        <div class="w-full max-w-sm bg-white border border-[#111420]/12 rounded-3xl p-8 shadow-xl space-y-6">
+          <div class="space-y-3">
+            <img src="/img/logo-crescent.png" alt="" width="56" height="56" class="mx-auto w-14 h-14 object-contain"/>
+            <h1 class="text-2xl font-bold text-[#111420] m-0">Welcome to DreamCoach</h1>
+            <p class="text-sm text-[#465066] m-0">Choose your preferred language · <span dir="rtl">בחרו שפה מועדפת</span></p>
+          </div>
+          <div class="flex flex-col gap-3">
+            <button type="button" onclick="setAppLang('en')" class="btn-gold w-full justify-center">English</button>
+            <button type="button" onclick="setAppLang('he')" dir="rtl" class="btn-ghost w-full justify-center">עברית</button>
+          </div>
         </div>
       `;
       document.body.appendChild(overlay);

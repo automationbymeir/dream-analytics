@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <script src="/js/app-router.js?v=8"></script>
+  <script src="/js/app-router.js?v=9"></script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -47,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Rubik:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link rel="stylesheet" href="/css/dreamcoach.css?v=8"/>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=9"/>
   <link rel="expect" href="#main-content" blocking="render"/>
   <style>
     .typing-dot { animation: typingBounce 1.2s infinite; }
@@ -56,12 +56,19 @@
     @keyframes typingBounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.35; } 40% { transform: translateY(-4px); opacity: 1; } }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-[#C4684F]/20">
+<body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <nav aria-label="ניווט ראשי" class="dc-header">
     <div class="dc-header-inner">
-      <a href="/he/" class="dc-brand"><span class="dc-brand-text">DreamCoach</span></a>
+      <div></div>
+      <div class="dc-header-center">
+        <a href="/he/" class="dc-brand">
+          <img src="/img/logo-crescent.png" alt="" width="34" height="34" class="dc-brand-logo"/>
+          <span class="dc-brand-text" dir="ltr"><strong>Dream</strong><span>Coach</span></span>
+        </a>
+      </div>
+      <div></div>
     </div>
   </nav>
 
@@ -69,11 +76,11 @@
 
     <!-- Hero -->
     <header class="text-center space-y-3 max-w-2xl mx-auto">
-      <div class="inline-flex items-center gap-2 font-mono-meta text-[#C4684F]">
+      <div class="inline-flex items-center gap-2 font-mono-meta text-[#2E466E]">
         <span class="material-symbols-outlined text-sm icon-filled" aria-hidden="true">support_agent</span>
         <span>עזרה והדרכה</span>
       </div>
-      <h1 class="font-headline text-4xl sm:text-5xl md:text-6xl text-[#111420] font-bold">מרכז התמיכה <span class="text-[#C4684F]">והסיוע</span></h1>
+      <h1 class="font-headline text-4xl sm:text-5xl md:text-6xl text-[#111420] font-bold">מרכז התמיכה <span class="text-[#2E466E]">והסיוע</span></h1>
       <p class="text-[#465066] text-base sm:text-lg leading-relaxed">
         שוחחו מיידית עם עוזר ה-AI החכם שלנו, קראו תשובות לשאלות נפוצות או פנו ישירות לצוות התמיכה האנושי.
       </p>
@@ -82,7 +89,7 @@
     <!-- Quick Section Anchors -->
     <nav aria-label="נושאי תמיכה" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
       <a href="#ai-chat" class="dc-card dc-card-interactive rounded-2xl p-4 sm:p-5 text-center space-y-1.5 no-underline">
-        <span class="material-symbols-outlined text-2xl text-[#C4684F] icon-filled" aria-hidden="true">smart_toy</span>
+        <span class="material-symbols-outlined text-2xl text-[#2E466E] icon-filled" aria-hidden="true">smart_toy</span>
         <p class="text-xs sm:text-sm font-semibold text-[#111420]">שיחה עם עוזר AI</p>
       </a>
       <a href="#getting-started" class="dc-card dc-card-interactive rounded-2xl p-4 sm:p-5 text-center space-y-1.5 no-underline">
@@ -94,7 +101,7 @@
         <p class="text-xs sm:text-sm font-semibold text-[#111420]">חשבון ופרטיות</p>
       </a>
       <a href="#billing" class="dc-card dc-card-interactive rounded-2xl p-4 sm:p-5 text-center space-y-1.5 no-underline">
-        <span class="material-symbols-outlined text-2xl text-[#C4684F] icon-filled" aria-hidden="true">workspace_premium</span>
+        <span class="material-symbols-outlined text-2xl text-[#2E466E] icon-filled" aria-hidden="true">workspace_premium</span>
         <p class="text-xs sm:text-sm font-semibold text-[#111420]">מסלולים וחיובים</p>
       </a>
     </nav>
@@ -103,8 +110,8 @@
     <section id="ai-chat" aria-labelledby="aiGuideTitle">
       <div class="dc-card rounded-3xl p-6 sm:p-8 border border-[#111420]/16 space-y-5">
         <div class="flex items-center gap-3.5 border-b border-[#111420]/14 pb-4">
-          <div class="w-11 h-11 rounded-2xl bg-[#C4684F]/15 border border-[#2E466E]/30 flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-[#C4684F] text-2xl icon-filled" aria-hidden="true">smart_toy</span>
+          <div class="w-11 h-11 rounded-2xl bg-[#2E466E]/[0.08] border border-[#2E466E]/30 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[#2E466E] text-2xl icon-filled" aria-hidden="true">smart_toy</span>
           </div>
           <div>
             <h2 id="aiGuideTitle" class="font-headline text-2xl sm:text-3xl text-[#111420] font-bold">מדריך התמיכה החכם של DreamCoach</h2>
@@ -123,11 +130,11 @@
 
         <!-- Starter Chips -->
         <div class="flex flex-wrap gap-2">
-          <button type="button" class="chat-chip text-xs px-3 py-1.5 rounded-full bg-[#EBEEF5]/55 border border-[#111420]/20 text-[#465066] hover:border-[#C4684F] hover:text-[#C4684F] transition-colors cursor-pointer"
+          <button type="button" class="chat-chip text-xs px-3 py-1.5 rounded-full bg-[#EBEEF5]/55 border border-[#111420]/20 text-[#465066] hover:border-[#2E466E] hover:text-[#2E466E] transition-colors cursor-pointer"
             data-q="מה ההבדל בין המסלול החינמי למסלול Pro?">מה כלול בחינם מול Pro?</button>
-          <button type="button" class="chat-chip text-xs px-3 py-1.5 rounded-full bg-[#EBEEF5]/55 border border-[#111420]/20 text-[#465066] hover:border-[#C4684F] hover:text-[#C4684F] transition-colors cursor-pointer"
+          <button type="button" class="chat-chip text-xs px-3 py-1.5 rounded-full bg-[#EBEEF5]/55 border border-[#111420]/20 text-[#465066] hover:border-[#2E466E] hover:text-[#2E466E] transition-colors cursor-pointer"
             data-q="מה ההבדל בין הגישה של יונג לגישה של פרויד בפירוש חלומות?">יונג לעומת פרויד</button>
-          <button type="button" class="chat-chip text-xs px-3 py-1.5 rounded-full bg-[#EBEEF5]/55 border border-[#111420]/20 text-[#465066] hover:border-[#C4684F] hover:text-[#C4684F] transition-colors cursor-pointer"
+          <button type="button" class="chat-chip text-xs px-3 py-1.5 rounded-full bg-[#EBEEF5]/55 border border-[#111420]/20 text-[#465066] hover:border-[#2E466E] hover:text-[#2E466E] transition-colors cursor-pointer"
             data-q="האם יומן החלומות שלי פרטי ומאובטח לחלוטין?">האם היומן שלי פרטי?</button>
         </div>
 
@@ -151,7 +158,7 @@
         <details class="dc-accordion dc-card rounded-2xl group" open>
           <summary class="flex justify-between items-center gap-4 p-5 text-sm sm:text-base font-semibold text-[#111420]">
             <span>איך מתעדים ומנתחים חלום ראשון?</span>
-            <span class="material-symbols-outlined text-[#C4684F] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            <span class="material-symbols-outlined text-[#2E466E] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
           </summary>
           <div class="px-5 pb-5 text-[#465066] text-sm leading-relaxed space-y-2">
             <p>מתחברים לחשבון ובעמוד הראשי מזינים את תאריך החלום ומתארים בכתב או בהקלטה קולית את מה שזכור לכם (לפחות 20 תווים). לוחצים על <strong class="text-[#111420]">פענוח החלום</strong> ותוך שניות תקבלו פירוש פסיכולוגי מלא לפי יונג, פרויד וגשטאלט לצד איור ייחודי.</p>
@@ -162,7 +169,7 @@
         <details class="dc-accordion dc-card rounded-2xl group">
           <summary class="flex justify-between items-center gap-4 p-5 text-sm sm:text-base font-semibold text-[#111420]">
             <span>מה כולל המסלול החינמי?</span>
-            <span class="material-symbols-outlined text-[#C4684F] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            <span class="material-symbols-outlined text-[#2E466E] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
           </summary>
           <div class="px-5 pb-5 text-[#465066] text-sm leading-relaxed">
             <p>המסלול החינמי מעניק <strong class="text-[#111420]">3 ניתוחי חלומות מלאים מדי חודש</strong>, איור ויזואלי לכל חלום, עד 2 שאלות המשך לכל חלום וגישה מלאה להיסטוריית יומן החלומות האישי שלכם.</p>
@@ -172,10 +179,10 @@
         <details class="dc-accordion dc-card rounded-2xl group">
           <summary class="flex justify-between items-center gap-4 p-5 text-sm sm:text-base font-semibold text-[#111420]">
             <span>איך עובדת מעבדת הדפוסים והמגמות?</span>
-            <span class="material-symbols-outlined text-[#C4684F] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            <span class="material-symbols-outlined text-[#2E466E] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
           </summary>
           <div class="px-5 pb-5 text-[#465066] text-sm leading-relaxed">
-            <p>מנויי Pro יכולים להיכנס לעמוד <a href="/he/analysis.html" class="text-[#C4684F] underline">דפוסים ומגמות</a>, לבחור טווח תאריכים ושאלת מחקר (למשל סמלים חוזרים או ארכיטיפים רגשיים), וה-AI ינתח עד 50 חלומות יחד לאיתור קווי עומק משותפים.</p>
+            <p>מנויי Pro יכולים להיכנס לעמוד <a href="/he/analysis.html" class="text-[#2E466E] underline">דפוסים ומגמות</a>, לבחור טווח תאריכים ושאלת מחקר (למשל סמלים חוזרים או ארכיטיפים רגשיים), וה-AI ינתח עד 50 חלומות יחד לאיתור קווי עומק משותפים.</p>
           </div>
         </details>
       </div>
@@ -188,17 +195,17 @@
         <details class="dc-accordion dc-card rounded-2xl group">
           <summary class="flex justify-between items-center gap-4 p-5 text-sm sm:text-base font-semibold text-[#111420]">
             <span>האם החלומות שאני מתעד/ת נשארים פרטיים לחלוטין?</span>
-            <span class="material-symbols-outlined text-[#C4684F] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            <span class="material-symbols-outlined text-[#2E466E] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
           </summary>
           <div class="px-5 pb-5 text-[#465066] text-sm leading-relaxed">
-            <p>כן, בהחלט. יומן החלומות שלך מוגן באמצעות חוקי אבטחה מחמירים של Google Firebase כך שרק החשבון המאומת שלך יכול לגשת אליו. איננו מוכרים, משתפים או חושפים את תוכן החלומות לשום גורם מסחרי. לפרטים נוספים עיינו ב<a href="/he/privacy.html" class="text-[#C4684F] underline">מדיניות הפרטיות</a>.</p>
+            <p>כן, בהחלט. יומן החלומות שלך מוגן באמצעות חוקי אבטחה מחמירים של Google Firebase כך שרק החשבון המאומת שלך יכול לגשת אליו. איננו מוכרים, משתפים או חושפים את תוכן החלומות לשום גורם מסחרי. לפרטים נוספים עיינו ב<a href="/he/privacy.html" class="text-[#2E466E] underline">מדיניות הפרטיות</a>.</p>
           </div>
         </details>
 
         <details class="dc-accordion dc-card rounded-2xl group">
           <summary class="flex justify-between items-center gap-4 p-5 text-sm sm:text-base font-semibold text-[#111420]">
             <span>איך משנים שם תצוגה או מוחקים את החשבון?</span>
-            <span class="material-symbols-outlined text-[#C4684F] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            <span class="material-symbols-outlined text-[#2E466E] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
           </summary>
           <div class="px-5 pb-5 text-[#465066] text-sm leading-relaxed">
             <p>בעמוד <strong class="text-[#111420]">הגדרות</strong> תוכלו לעדכן את שם התצוגה והעדפות ההתראות בכל עת. בלשונית <strong class="text-[#111420]">פרטיות ונתונים</strong> ניתן למחוק את החשבון ואת כל החלומות השמורים לצמיתות בלחיצה מאומתת.</p>
@@ -214,11 +221,11 @@
         <details class="dc-accordion dc-card rounded-2xl group">
           <summary class="flex justify-between items-center gap-4 p-5 text-sm sm:text-base font-semibold text-[#111420]">
             <span>איך משדרגים ל-Pro, מבטלים מנוי או מממשים אחריות ל-30 יום?</span>
-            <span class="material-symbols-outlined text-[#C4684F] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            <span class="material-symbols-outlined text-[#2E466E] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
           </summary>
           <div class="px-5 pb-5 text-[#465066] text-sm leading-relaxed space-y-2">
-            <p>בעמוד <a href="/he/pricing.html" class="text-[#C4684F] underline">המסלולים</a> בוחרים בין מסלול חודשי ($20 לחודש) למסלול שנתי מוזל ($192 לשנה — $16 לחודש) ומשלימים תשלום מאובטח דרך PayPal. השדרוג מופעל מיידית.</p>
-            <p>ניתן לבטל את המנוי בכל רגע דרך <strong class="text-[#111420]">הגדרות → מנוי וחיובים</strong> ללא קנסות, והגישה תישמר עד סוף תקופת החיוב. בנוסף, במהלך 30 הימים הראשונים ניתן לפנות ל-<a href="mailto:service@automationbymeir.com" class="text-[#C4684F] underline">service@automationbymeir.com</a> ולקבל החזר כספי מלא.</p>
+            <p>בעמוד <a href="/he/pricing.html" class="text-[#2E466E] underline">המסלולים</a> בוחרים בין מסלול חודשי ($20 לחודש) למסלול שנתי מוזל ($192 לשנה — $16 לחודש) ומשלימים תשלום מאובטח דרך PayPal. השדרוג מופעל מיידית.</p>
+            <p>ניתן לבטל את המנוי בכל רגע דרך <strong class="text-[#111420]">הגדרות → מנוי וחיובים</strong> ללא קנסות, והגישה תישמר עד סוף תקופת החיוב. בנוסף, במהלך 30 הימים הראשונים ניתן לפנות ל-<a href="mailto:service@automationbymeir.com" class="text-[#2E466E] underline">service@automationbymeir.com</a> ולקבל החזר כספי מלא.</p>
           </div>
         </details>
       </div>
@@ -234,7 +241,7 @@
         <a href="/he/jung.html" class="dc-card dc-card-interactive rounded-3xl p-6 flex items-center gap-5 no-underline group">
           <img src="/img/jung.png" alt="קארל יונג" width="80" height="80" loading="lazy" decoding="async" class="w-20 h-20 rounded-full border-2 border-[#2E466E]/35 object-cover shrink-0"/>
           <div class="space-y-1">
-            <h3 class="font-headline text-2xl text-[#C4684F] font-bold group-hover:text-[#C4684F]">קארל יונג</h3>
+            <h3 class="font-headline text-2xl text-[#2E466E] font-bold group-hover:text-[#2E466E]">קארל יונג</h3>
             <p class="text-xs text-[#465066] leading-relaxed">הלא-מודע הקולקטיבי, ארכיטיפים אוניברסליים ותהליך האינדיבידואציה.</p>
             <span class="inline-block text-xs font-semibold text-[#2B5C6B] pt-1">לקריאה מלאה ←</span>
           </div>
@@ -242,7 +249,7 @@
         <a href="/he/freud.html" class="dc-card dc-card-interactive rounded-3xl p-6 flex items-center gap-5 no-underline group">
           <img src="/img/freud.png" alt="זיגמונד פרויד" width="80" height="80" loading="lazy" decoding="async" class="w-20 h-20 rounded-full border-2 border-[#2E466E]/35 object-cover shrink-0"/>
           <div class="space-y-1">
-            <h3 class="font-headline text-2xl text-[#C4684F] font-bold group-hover:text-[#C4684F]">זיגמונד פרויד</h3>
+            <h3 class="font-headline text-2xl text-[#2E466E] font-bold group-hover:text-[#2E466E]">זיגמונד פרויד</h3>
             <p class="text-xs text-[#465066] leading-relaxed">תוכן גלוי מול תוכן סמוי, הגשמת משאלות ופתרון קונפליקטים פנימיים.</p>
             <span class="inline-block text-xs font-semibold text-[#2B5C6B] pt-1">לקריאה מלאה ←</span>
           </div>
@@ -253,8 +260,8 @@
     <!-- Direct Human Contact -->
     <section class="dc-card rounded-3xl p-7 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 border border-[#2E466E]/25">
       <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-start">
-        <div class="w-14 h-14 rounded-2xl bg-[#C4684F]/15 border border-[#2E466E]/30 flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-2xl text-[#C4684F] icon-filled" aria-hidden="true">headset_mic</span>
+        <div class="w-14 h-14 rounded-2xl bg-[#2E466E]/[0.08] border border-[#2E466E]/30 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-2xl text-[#2E466E] icon-filled" aria-hidden="true">headset_mic</span>
         </div>
         <div>
           <h2 class="font-headline text-2xl text-[#111420] font-bold">זקוקים למענה אנושי אישי?</h2>
@@ -273,7 +280,7 @@
 
   <script type="module">
     import { fns } from '/js/firebase-config.js';
-    import { formatAnalysisHTML } from '/js/ui-shell.js?v=8';
+    import { formatAnalysisHTML } from '/js/ui-shell.js?v=9';
     import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
 
     const chatHistory = [];

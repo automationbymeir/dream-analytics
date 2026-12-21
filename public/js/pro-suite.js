@@ -132,7 +132,7 @@ export function mountBedsideWhisperRecorder({
   btn.innerHTML = `
     <span class="material-symbols-outlined text-base" id="proWhisperIcon" aria-hidden="true">graphic_eq</span>
     <span id="proWhisperLabel">${t.whisperBtn}</span>
-    <span class="text-[10px] font-bold text-[#C4684F]">PRO</span>
+    <span class="text-[10px] font-bold text-[#2E466E]">PRO</span>
   `;
   anchorBtnEl.insertAdjacentElement('afterend', btn);
 
@@ -442,7 +442,7 @@ export function mountDreamModalProTools({
       <!-- Clinical IRT Bedtime Re-Scripting Card -->
       <div class="rounded-2xl p-4 sm:p-5 bg-[#F6F8FB] border border-[#111420]/12 space-y-3.5 flex flex-col justify-between">
         <div class="space-y-1.5">
-          <span class="text-[11px] font-bold text-[#C4684F]">${t.irtBadge}</span>
+          <span class="text-[11px] font-bold text-[#2E466E]">${t.irtBadge}</span>
           <h3 class="font-headline text-xl text-[#111420] font-bold m-0">${t.irtTitle}</h3>
           <p class="text-xs text-[#465066] leading-relaxed m-0">${t.irtDesc}</p>
         </div>
@@ -652,7 +652,7 @@ export function mountDreamModalProTools({
           chips.push(`<span class="px-2.5 py-1 rounded-full bg-white border border-[#111420]/12 text-xs text-[#111420] font-medium">${escapeHTML(tag)}</span>`);
         });
         if (wc.stressLevel) {
-          chips.push(`<span class="px-2.5 py-1 rounded-full bg-[#C4684F]/10 border border-[#C4684F]/25 text-xs text-[#C4684F] font-semibold">${t.modalStress}: ${escapeHTML(wc.stressLevel)}/5</span>`);
+          chips.push(`<span class="px-2.5 py-1 rounded-full bg-[#2E466E]/[0.08] border border-[#2E466E]/25 text-xs text-[#2E466E] font-semibold">${t.modalStress}: ${escapeHTML(wc.stressLevel)}/5</span>`);
         }
         if (wc.clarityLevel) {
           chips.push(`<span class="px-2.5 py-1 rounded-full bg-[#2B5C6B]/10 border border-[#2B5C6B]/25 text-xs text-[#2B5C6B] font-semibold">${t.modalClarity}: ${escapeHTML(wc.clarityLevel)}/5</span>`);

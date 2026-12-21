@@ -10,7 +10,6 @@ export function getCounterpartUrl(targetLang) {
   const search = location.search;
   if (targetLang === 'he') {
     if (path.startsWith('/he')) return path + search;
-    if (path.startsWith('/blog') || path.startsWith('/api-docs')) return '/he/';
     if (path === '/' || path === '/index.html') return '/he/' + search;
     return '/he' + path + search;
   } else {
@@ -119,7 +118,7 @@ const I18N = {
       { href: '/he/#how-it-works', label: 'איך זה עובד', match: [] },
       { href: '/he/#pioneers', label: 'הגישות הפסיכולוגיות', match: ['/he/jung.html', '/he/freud.html'] },
       { href: '/he/pricing.html', label: 'מסלולים ומחירים', match: ['/he/pricing.html'] },
-      { href: '/blog', label: 'מאמרים (EN)', match: [] },
+      { href: '/he/blog', label: 'מאמרים ומחקר', match: ['/he/blog', '/he/blog.html', '/he/blog-post.html'] },
       { href: '/he/about.html', label: 'אודות', match: ['/he/about.html'] },
       { href: '/he/support.html', label: 'תמיכה ושאלות', match: ['/he/support.html'] }
     ],
@@ -129,6 +128,7 @@ const I18N = {
       { href: '/he/analysis.html', label: 'אטלס סמלים ודפוסים', badge: 'PRO', match: ['/he/analysis.html'] },
       { href: '/he/compendium.html', label: 'ספר החלומות הרבעוני', badge: 'PRO', match: ['/he/compendium.html'] },
       { href: '/he/pricing.html', label: 'מסלולים', match: ['/he/pricing.html'] },
+      { href: '/he/blog', label: 'מאמרים ומחקר', match: ['/he/blog', '/he/blog.html', '/he/blog-post.html'] },
       { href: '/he/settings.html', label: 'הגדרות חשבון', match: ['/he/settings.html'] }
     ],
     signIn: 'התחברות',
@@ -147,8 +147,8 @@ const I18N = {
         links: [
           { href: '/he/', label: 'כתיבת חלום' },
           { href: '/he/pricing.html', label: 'מסלולים ומחירים' },
-          { href: '/blog', label: 'מאמרים (EN)' },
-          { href: '/api-docs.html', label: 'תיעוד API' }
+          { href: '/he/blog', label: 'מאמרים ומחקר' },
+          { href: '/he/api-docs.html', label: 'תיעוד API' }
         ]
       },
       {
@@ -457,7 +457,7 @@ function mountHeaderAndFooter() {
 
           <div id="dc-user-actions" class="hidden items-center gap-2" hidden>
             <span id="dc-user-chip" class="px-3 py-1 rounded-full bg-[#111420]/5 border border-[#111420]/12 !text-[11px] font-medium text-[#111420] max-w-[130px] truncate hidden xl:inline-block"></span>
-            <button type="button" id="dc-logout-btn" class="dc-lang-btn hover:!text-[#C4684F] hover:!border-[#C4684F]/50 cursor-pointer">
+            <button type="button" id="dc-logout-btn" class="dc-lang-btn hover:!text-[#111420] hover:!border-[#111420] cursor-pointer">
               <span class="material-symbols-outlined text-base" aria-hidden="true">logout</span>
               <span class="hidden sm:inline">${dict.signOut}</span>
             </button>
@@ -499,7 +499,7 @@ function mountHeaderAndFooter() {
           </div>
           <div id="dc-mobile-user-cta" class="hidden flex-col gap-2.5" hidden>
             <div id="dc-mobile-user-email" class="text-xs text-center text-[#465066] truncate pb-1"></div>
-            <button type="button" id="dc-mobile-logout-btn" class="btn-ghost w-full justify-center !border-[#C4684F]/40 !text-[#C4684F]">
+            <button type="button" id="dc-mobile-logout-btn" class="btn-ghost w-full justify-center !border-[#111420]/25 !text-[#111420]">
               <span class="material-symbols-outlined text-lg" aria-hidden="true">logout</span>
               <span>${dict.signOut}</span>
             </button>

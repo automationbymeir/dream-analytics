@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="/js/app-router.js?v=8"></script>
+  <script src="/js/app-router.js?v=9"></script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -47,15 +47,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link rel="stylesheet" href="/css/dreamcoach.css?v=8"/>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=9"/>
   <link rel="expect" href="#main-content" blocking="render"/>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-[#C4684F]/20">
+<body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <nav aria-label="Primary" class="dc-header">
     <div class="dc-header-inner">
-      <a href="/" class="dc-brand"><span class="dc-brand-text">DreamCoach</span></a>
+      <div></div>
+      <div class="dc-header-center">
+        <a href="/" class="dc-brand">
+          <img src="/img/logo-crescent.png" alt="" width="34" height="34" class="dc-brand-logo"/>
+          <span class="dc-brand-text" dir="ltr"><strong>Dream</strong><span>Coach</span></span>
+        </a>
+      </div>
+      <div></div>
     </div>
   </nav>
 
@@ -63,7 +70,7 @@
 
     <!-- Hero -->
     <header class="text-center space-y-5">
-      <div class="inline-flex items-center gap-2 font-mono-meta text-[#C4684F]">
+      <div class="inline-flex items-center gap-2 font-mono-meta text-[#2E466E]">
         <span>Classical Psychoanalysis · 1856–1939</span>
       </div>
       <div class="relative w-36 h-36 sm:w-40 sm:h-40 mx-auto">
@@ -71,7 +78,7 @@
         <img src="/img/freud.png" alt="Portrait of Sigmund Freud" width="160" height="160" fetchpriority="high"
           class="relative w-full h-full rounded-full border-2 border-[#111420] object-cover shadow-2xl"/>
       </div>
-      <h1 class="font-headline text-4xl sm:text-5xl md:text-6xl text-[#111420] font-semibold">Sigmund <span class="italic text-[#C4684F]">Freud</span></h1>
+      <h1 class="font-headline text-4xl sm:text-5xl md:text-6xl text-[#111420] font-semibold">Sigmund <span class="italic text-[#2E466E]">Freud</span></h1>
       <p class="text-[#465066] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         Founder of psychoanalysis who famously called dream interpretation "the royal road to a knowledge of the unconscious."
       </p>
@@ -81,7 +88,7 @@
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <article class="dc-card rounded-3xl p-7 sm:p-8 space-y-3 dc-reveal">
         <div class="w-12 h-12 rounded-2xl bg-[#2B5C6B]/8 border border-[#111420]/18 flex items-center justify-center">
-          <span class="material-symbols-outlined text-2xl text-[#C4684F] icon-filled" aria-hidden="true">psychology</span>
+          <span class="material-symbols-outlined text-2xl text-[#2E466E] icon-filled" aria-hidden="true">psychology</span>
         </div>
         <h2 class="font-headline text-2xl text-[#111420] font-semibold">The Unconscious Reservoir</h2>
         <p class="text-[#465066] text-sm sm:text-base leading-relaxed">
@@ -90,8 +97,8 @@
       </article>
 
       <article class="dc-card rounded-3xl p-7 sm:p-8 space-y-3 dc-reveal">
-        <div class="w-12 h-12 rounded-2xl bg-[#C4684F]/15 border border-[#2E466E]/30 flex items-center justify-center">
-          <span class="material-symbols-outlined text-2xl text-[#C4684F] icon-filled" aria-hidden="true">theater_comedy</span>
+        <div class="w-12 h-12 rounded-2xl bg-[#2E466E]/[0.08] border border-[#2E466E]/30 flex items-center justify-center">
+          <span class="material-symbols-outlined text-2xl text-[#2E466E] icon-filled" aria-hidden="true">theater_comedy</span>
         </div>
         <h2 class="font-headline text-2xl text-[#111420] font-semibold">Manifest vs. Latent Content</h2>
         <p class="text-[#465066] text-sm sm:text-base leading-relaxed">
@@ -110,8 +117,8 @@
       </article>
 
       <article class="dc-card rounded-3xl p-7 sm:p-8 space-y-3 border border-[#2E466E]/25 dc-reveal">
-        <div class="w-12 h-12 rounded-2xl bg-[#C4684F]/15 border border-[#2E466E]/30 flex items-center justify-center">
-          <span class="material-symbols-outlined text-2xl text-[#C4684F] icon-filled" aria-hidden="true">auto_awesome</span>
+        <div class="w-12 h-12 rounded-2xl bg-[#2E466E]/[0.08] border border-[#2E466E]/30 flex items-center justify-center">
+          <span class="material-symbols-outlined text-2xl text-[#2E466E] icon-filled" aria-hidden="true">auto_awesome</span>
         </div>
         <h2 class="font-headline text-2xl text-[#2E466E] font-semibold">How DreamCoach Applies Freud</h2>
         <p class="text-[#465066] text-sm sm:text-base leading-relaxed">
@@ -139,7 +146,7 @@
 
   <footer class="dc-footer"></footer>
 
-  <script type="module" src="/js/ui-shell.js?v=8"></script>
+  <script type="module" src="/js/ui-shell.js?v=9"></script>
   <script src="/js/native-overrides.js"></script>
 </body>
 </html>

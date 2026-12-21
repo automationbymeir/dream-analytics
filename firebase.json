@@ -52,6 +52,14 @@
       {
         "source": "/blog/**",
         "destination": "/blog-post.html"
+      },
+      {
+        "source": "/he/blog",
+        "destination": "/he/blog.html"
+      },
+      {
+        "source": "/he/blog/**",
+        "destination": "/he/blog-post.html"
       }
     ]
   },

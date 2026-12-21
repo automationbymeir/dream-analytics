@@ -1,4 +1,4 @@
-// Native App Overrides for Dream-Analytics
+// Native App Overrides for DreamCoach — Lucid Dawn
 document.addEventListener('DOMContentLoaded', () => {
   if (window.Capacitor && window.Capacitor.isNative) {
     initializeNativeApp();
@@ -13,30 +13,21 @@ function initializeNativeApp() {
   }
 
   if (StatusBar) {
-    StatusBar.setBackgroundColor({ color: '#0D0B1E' }).catch(() => {});
-    StatusBar.setStyle({ style: 'DARK' }).catch(() => {});
+    StatusBar.setBackgroundColor({ color: '#F6F8FB' }).catch(() => {});
+    StatusBar.setStyle({ style: 'LIGHT' }).catch(() => {});
   }
 
   if (App) {
     App.addListener('backButton', ({ canGoBack }) => {
-      // Close native <dialog> mobile drawer if open
       const mobileDrawer = document.getElementById('mobile-drawer');
       if (mobileDrawer && mobileDrawer.open) {
         mobileDrawer.close();
         return;
       }
 
-      // Close any other open modal <dialog>
       const openDialog = document.querySelector('dialog[open]');
       if (openDialog) {
         openDialog.close();
-        return;
-      }
-
-      // Close legacy onboarding overlay if visible
-      const onboardingOverlay = document.getElementById('onboardingOverlay');
-      if (onboardingOverlay && !onboardingOverlay.classList.contains('hidden')) {
-        if (window.skipOnboarding) window.skipOnboarding();
         return;
       }
 
@@ -66,7 +57,7 @@ function setupPushNotifications(PushNotifications) {
 
   PushNotifications.addListener('pushNotificationReceived', (notification) => {
     const toastEvent = new CustomEvent('app-toast', {
-      detail: { msg: `🔔 ${notification.title || ''} ${notification.body || ''}`.trim() }
+      detail: { msg: `${notification.title || ''} ${notification.body || ''}`.trim() }
     });
     window.dispatchEvent(toastEvent);
   });

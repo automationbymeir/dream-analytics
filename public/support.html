@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="/js/app-router.js?v=8"></script>
+  <script src="/js/app-router.js?v=9"></script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -47,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link rel="stylesheet" href="/css/dreamcoach.css?v=8"/>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=9"/>
   <link rel="expect" href="#main-content" blocking="render"/>
   <style>
     .typing-dot { animation: typingBounce 1.2s infinite; }
@@ -56,12 +56,19 @@
     @keyframes typingBounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.35; } 40% { transform: translateY(-4px); opacity: 1; } }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-[#C4684F]/20">
+<body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <nav aria-label="Primary" class="dc-header">
     <div class="dc-header-inner">
-      <a href="/" class="dc-brand"><span class="dc-brand-text">DreamCoach</span></a>
+      <div></div>
+      <div class="dc-header-center">
+        <a href="/" class="dc-brand">
+          <img src="/img/logo-crescent.png" alt="" width="34" height="34" class="dc-brand-logo"/>
+          <span class="dc-brand-text" dir="ltr"><strong>Dream</strong><span>Coach</span></span>
+        </a>
+      </div>
+      <div></div>
     </div>
   </nav>
 
@@ -69,11 +76,11 @@
 
     <!-- Hero -->
     <header class="text-center space-y-3 max-w-2xl mx-auto">
-      <div class="inline-flex items-center gap-2 font-mono-meta text-[#C4684F]">
+      <div class="inline-flex items-center gap-2 font-mono-meta text-[#2E466E]">
         <span class="material-symbols-outlined text-sm icon-filled" aria-hidden="true">support_agent</span>
         <span>Help &amp; Guidance</span>
       </div>
-      <h1 class="font-headline text-4xl sm:text-5xl md:text-6xl text-[#111420] font-semibold">Support <span class="italic text-[#C4684F]">Sanctuary</span></h1>
+      <h1 class="font-headline text-4xl sm:text-5xl md:text-6xl text-[#111420] font-semibold">Support <span class="italic text-[#2E466E]">Sanctuary</span></h1>
       <p class="text-[#465066] text-base sm:text-lg leading-relaxed">
         Chat instantly with our AI Support Guide, browse answers on privacy and subscriptions, or reach our human team directly.
       </p>
@@ -82,7 +89,7 @@
     <!-- Quick Section Anchors -->
     <nav aria-label="Support topics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
       <a href="#ai-chat" class="dc-card dc-card-interactive rounded-2xl p-4 sm:p-5 text-center space-y-1.5 no-underline">
-        <span class="material-symbols-outlined text-2xl text-[#C4684F] icon-filled" aria-hidden="true">smart_toy</span>
+        <span class="material-symbols-outlined text-2xl text-[#2E466E] icon-filled" aria-hidden="true">smart_toy</span>
         <p class="text-xs sm:text-sm font-semibold text-[#111420]">AI Guide Chat</p>
       </a>
       <a href="#getting-started" class="dc-card dc-card-interactive rounded-2xl p-4 sm:p-5 text-center space-y-1.5 no-underline">
@@ -94,7 +101,7 @@
         <p class="text-xs sm:text-sm font-semibold text-[#111420]">Account &amp; Privacy</p>
       </a>
       <a href="#billing" class="dc-card dc-card-interactive rounded-2xl p-4 sm:p-5 text-center space-y-1.5 no-underline">
-        <span class="material-symbols-outlined text-2xl text-[#C4684F] icon-filled" aria-hidden="true">workspace_premium</span>
+        <span class="material-symbols-outlined text-2xl text-[#2E466E] icon-filled" aria-hidden="true">workspace_premium</span>
         <p class="text-xs sm:text-sm font-semibold text-[#111420]">Plans &amp; Billing</p>
       </a>
     </nav>
@@ -103,8 +110,8 @@
     <section id="ai-chat" aria-labelledby="aiGuideTitle">
       <div class="dc-card rounded-3xl p-6 sm:p-8 border border-[#111420]/16 space-y-5">
         <div class="flex items-center gap-3.5 border-b border-[#111420]/14 pb-4">
-          <div class="w-11 h-11 rounded-2xl bg-[#C4684F]/15 border border-[#2E466E]/30 flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-[#C4684F] text-2xl icon-filled" aria-hidden="true">smart_toy</span>
+          <div class="w-11 h-11 rounded-2xl bg-[#2E466E]/[0.08] border border-[#2E466E]/30 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[#2E466E] text-2xl icon-filled" aria-hidden="true">smart_toy</span>
           </div>
           <div>
             <h2 id="aiGuideTitle" class="font-headline text-2xl sm:text-3xl text-[#111420] font-semibold">DreamCoach AI Support Guide</h2>
@@ -123,11 +130,11 @@
 
         <!-- Starter Chips -->
         <div class="flex flex-wrap gap-2">
-          <button type="button" class="chat-chip text-xs px-3 py-1.5 rounded-full bg-[#EBEEF5]/55 border border-[#111420]/20 text-[#465066] hover:border-[#C4684F] hover:text-[#C4684F] transition-colors cursor-pointer"
+          <button type="button" class="chat-chip text-xs px-3 py-1.5 rounded-full bg-[#EBEEF5]/55 border border-[#111420]/20 text-[#465066] hover:border-[#2E466E] hover:text-[#2E466E] transition-colors cursor-pointer"
             data-q="What is included in the Free plan vs. Pro?">Free vs. Pro features</button>
-          <button type="button" class="chat-chip text-xs px-3 py-1.5 rounded-full bg-[#EBEEF5]/55 border border-[#111420]/20 text-[#465066] hover:border-[#C4684F] hover:text-[#C4684F] transition-colors cursor-pointer"
+          <button type="button" class="chat-chip text-xs px-3 py-1.5 rounded-full bg-[#EBEEF5]/55 border border-[#111420]/20 text-[#465066] hover:border-[#2E466E] hover:text-[#2E466E] transition-colors cursor-pointer"
             data-q="How does Jungian dream analysis differ from Freudian analysis?">Jung vs. Freud</button>
-          <button type="button" class="chat-chip text-xs px-3 py-1.5 rounded-full bg-[#EBEEF5]/55 border border-[#111420]/20 text-[#465066] hover:border-[#C4684F] hover:text-[#C4684F] transition-colors cursor-pointer"
+          <button type="button" class="chat-chip text-xs px-3 py-1.5 rounded-full bg-[#EBEEF5]/55 border border-[#111420]/20 text-[#465066] hover:border-[#2E466E] hover:text-[#2E466E] transition-colors cursor-pointer"
             data-q="Are my recorded dreams completely private?">Is my journal private?</button>
         </div>
 
@@ -151,7 +158,7 @@
         <details class="dc-accordion dc-card rounded-2xl group" open>
           <summary class="flex justify-between items-center gap-4 p-5 text-sm sm:text-base font-semibold text-[#111420]">
             <span>How do I record and analyze my first dream?</span>
-            <span class="material-symbols-outlined text-[#C4684F] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            <span class="material-symbols-outlined text-[#2E466E] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
           </summary>
           <div class="px-5 pb-5 text-[#465066] text-sm leading-relaxed space-y-2">
             <p>Sign in to DreamCoach and open the Dream Studio on the home page. Select the date, write or voice-dictate what you remember (at least 20 characters), and click <strong class="text-[#111420]">Reveal Meaning</strong>. Within seconds you'll receive a full Jungian, Freudian, and Gestalt breakdown along with a custom illustration.</p>
@@ -162,7 +169,7 @@
         <details class="dc-accordion dc-card rounded-2xl group">
           <summary class="flex justify-between items-center gap-4 p-5 text-sm sm:text-base font-semibold text-[#111420]">
             <span>What does the Free Seeker tier include?</span>
-            <span class="material-symbols-outlined text-[#C4684F] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            <span class="material-symbols-outlined text-[#2E466E] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
           </summary>
           <div class="px-5 pb-5 text-[#465066] text-sm leading-relaxed">
             <p>Every free account includes <strong class="text-[#111420]">3 full psychological dream analyses per month</strong>, AI dream artwork, up to 2 follow-up questions per dream, and permanent access to your private Dream Journal.</p>
@@ -172,10 +179,10 @@
         <details class="dc-accordion dc-card rounded-2xl group">
           <summary class="flex justify-between items-center gap-4 p-5 text-sm sm:text-base font-semibold text-[#111420]">
             <span>How does Multi-Dream Pattern Analysis work?</span>
-            <span class="material-symbols-outlined text-[#C4684F] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            <span class="material-symbols-outlined text-[#2E466E] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
           </summary>
           <div class="px-5 pb-5 text-[#465066] text-sm leading-relaxed">
-            <p>Pro members can open the <a href="/analysis.html" class="text-[#C4684F] underline">Pattern Lab</a>, pick any date horizon, and choose a template (Recurring Symbols, Emotional Arcs, Jungian Shadow) or ask a custom question across up to 50 dreams at once.</p>
+            <p>Pro members can open the <a href="/analysis.html" class="text-[#2E466E] underline">Pattern Lab</a>, pick any date horizon, and choose a template (Recurring Symbols, Emotional Arcs, Jungian Shadow) or ask a custom question across up to 50 dreams at once.</p>
           </div>
         </details>
       </div>
@@ -188,17 +195,17 @@
         <details class="dc-accordion dc-card rounded-2xl group">
           <summary class="flex justify-between items-center gap-4 p-5 text-sm sm:text-base font-semibold text-[#111420]">
             <span>Is my dream journal private and encrypted?</span>
-            <span class="material-symbols-outlined text-[#C4684F] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            <span class="material-symbols-outlined text-[#2E466E] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
           </summary>
           <div class="px-5 pb-5 text-[#465066] text-sm leading-relaxed">
-            <p>Yes. Your entries are protected by strict Google Firebase Security Rules so only your authenticated account can read them. We never sell, rent, or use your dreams for advertising. Review our <a href="/privacy.html" class="text-[#C4684F] underline">Privacy Policy</a> for complete details.</p>
+            <p>Yes. Your entries are protected by strict Google Firebase Security Rules so only your authenticated account can read them. We never sell, rent, or use your dreams for advertising. Review our <a href="/privacy.html" class="text-[#2E466E] underline">Privacy Policy</a> for complete details.</p>
           </div>
         </details>
 
         <details class="dc-accordion dc-card rounded-2xl group">
           <summary class="flex justify-between items-center gap-4 p-5 text-sm sm:text-base font-semibold text-[#111420]">
             <span>How do I change my name or delete my account?</span>
-            <span class="material-symbols-outlined text-[#C4684F] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            <span class="material-symbols-outlined text-[#2E466E] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
           </summary>
           <div class="px-5 pb-5 text-[#465066] text-sm leading-relaxed">
             <p>Visit <strong class="text-[#111420]">Settings</strong> to update your display name or notification preferences. Under <strong class="text-[#111420]">Settings → Privacy &amp; Data</strong>, you can permanently delete your account and erase every stored dream immediately.</p>
@@ -214,11 +221,11 @@
         <details class="dc-accordion dc-card rounded-2xl group">
           <summary class="flex justify-between items-center gap-4 p-5 text-sm sm:text-base font-semibold text-[#111420]">
             <span>How do upgrades, cancellations, and the 30-day guarantee work?</span>
-            <span class="material-symbols-outlined text-[#C4684F] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
+            <span class="material-symbols-outlined text-[#2E466E] group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">expand_more</span>
           </summary>
           <div class="px-5 pb-5 text-[#465066] text-sm leading-relaxed space-y-2">
-            <p>Choose Voyager ($20/mo) or Architect ($192/yr — $16/mo) on our <a href="/pricing.html" class="text-[#C4684F] underline">Pricing page</a> and check out securely via PayPal. Pro features unlock immediately.</p>
-            <p>You can cancel anytime in <strong class="text-[#111420]">Settings → Subscription</strong> and keep Pro access until your billing cycle ends. If you aren't delighted within your first 30 days, email <a href="mailto:service@automationbymeir.com" class="text-[#C4684F] underline">service@automationbymeir.com</a> for a full refund.</p>
+            <p>Choose Voyager ($20/mo) or Architect ($192/yr — $16/mo) on our <a href="/pricing.html" class="text-[#2E466E] underline">Pricing page</a> and check out securely via PayPal. Pro features unlock immediately.</p>
+            <p>You can cancel anytime in <strong class="text-[#111420]">Settings → Subscription</strong> and keep Pro access until your billing cycle ends. If you aren't delighted within your first 30 days, email <a href="mailto:service@automationbymeir.com" class="text-[#2E466E] underline">service@automationbymeir.com</a> for a full refund.</p>
           </div>
         </details>
       </div>
@@ -234,7 +241,7 @@
         <a href="/jung.html" class="dc-card dc-card-interactive rounded-3xl p-6 flex items-center gap-5 no-underline group">
           <img src="/img/jung.png" alt="Carl Jung" width="80" height="80" loading="lazy" decoding="async" class="w-20 h-20 rounded-full border-2 border-[#2E466E]/35 object-cover shrink-0"/>
           <div class="space-y-1">
-            <h3 class="font-headline text-2xl text-[#C4684F] font-semibold group-hover:text-[#C4684F]">Carl Jung</h3>
+            <h3 class="font-headline text-2xl text-[#2E466E] font-semibold group-hover:text-[#2E466E]">Carl Jung</h3>
             <p class="text-xs text-[#465066] leading-relaxed">Archetypes, Shadow integration, and the collective unconscious.</p>
             <span class="inline-block text-xs font-semibold text-[#2B5C6B] pt-1">Read guide →</span>
           </div>
@@ -242,7 +249,7 @@
         <a href="/freud.html" class="dc-card dc-card-interactive rounded-3xl p-6 flex items-center gap-5 no-underline group">
           <img src="/img/freud.png" alt="Sigmund Freud" width="80" height="80" loading="lazy" decoding="async" class="w-20 h-20 rounded-full border-2 border-[#2E466E]/35 object-cover shrink-0"/>
           <div class="space-y-1">
-            <h3 class="font-headline text-2xl text-[#C4684F] font-semibold group-hover:text-[#C4684F]">Sigmund Freud</h3>
+            <h3 class="font-headline text-2xl text-[#2E466E] font-semibold group-hover:text-[#2E466E]">Sigmund Freud</h3>
             <p class="text-xs text-[#465066] leading-relaxed">Manifest vs. latent dream content and hidden wish fulfillment.</p>
             <span class="inline-block text-xs font-semibold text-[#2B5C6B] pt-1">Read guide →</span>
           </div>
@@ -253,8 +260,8 @@
     <!-- Direct Human Contact -->
     <section class="dc-card rounded-3xl p-7 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 border border-[#2E466E]/25">
       <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-start">
-        <div class="w-14 h-14 rounded-2xl bg-[#C4684F]/15 border border-[#2E466E]/30 flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-2xl text-[#C4684F] icon-filled" aria-hidden="true">headset_mic</span>
+        <div class="w-14 h-14 rounded-2xl bg-[#2E466E]/[0.08] border border-[#2E466E]/30 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-2xl text-[#2E466E] icon-filled" aria-hidden="true">headset_mic</span>
         </div>
         <div>
           <h2 class="font-headline text-2xl text-[#111420] font-semibold">Prefer Human Support?</h2>
@@ -273,7 +280,7 @@
 
   <script type="module">
     import { fns } from '/js/firebase-config.js';
-    import { formatAnalysisHTML } from '/js/ui-shell.js?v=8';
+    import { formatAnalysisHTML } from '/js/ui-shell.js?v=9';
     import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
 
     const chatHistory = [];

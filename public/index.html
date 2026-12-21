@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="/js/app-router.js?v=8"></script>
+  <script src="/js/app-router.js?v=9"></script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -48,7 +48,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link rel="stylesheet" href="/css/dreamcoach.css?v=8"/>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=9"/>
   <link rel="expect" href="#hero-stage" blocking="render"/>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
@@ -149,7 +149,7 @@
               <div class="flex flex-wrap items-center gap-2">
                 <button type="button" id="guest-record-btn" onclick="toggleGuestRecording()" aria-pressed="false"
                   class="dc-lang-btn !min-h-[36px] !py-1.5 !px-3.5 cursor-pointer">
-                  <span class="material-symbols-outlined text-base text-[#C4684F]" id="guest-record-icon" aria-hidden="true">mic</span>
+                  <span class="material-symbols-outlined text-base text-[#2E466E]" id="guest-record-icon" aria-hidden="true">mic</span>
                   <span id="guest-record-label">Voice dictation</span>
                 </button>
                 <button type="button" onclick="promptGuestDocImport()"
@@ -192,7 +192,7 @@
             </button>
             <button type="button" role="tab" id="lens-tab-1" aria-selected="false" tabindex="-1" onclick="selectMethodologyLens(1)"
               class="lens-tab flex-none w-60 md:w-auto p-5 text-left border-r border-[#111420]/10 hover:bg-white/60 transition-colors">
-              <span class="block font-mono-meta text-[#C4684F]">02 · FREUDIAN DREAM-WORK</span>
+              <span class="block font-mono-meta text-[#2E466E]">02 · FREUDIAN DREAM-WORK</span>
               <span class="block text-xs text-[#465066] mt-1 font-normal">Manifest story vs latent wish</span>
             </button>
             <button type="button" role="tab" id="lens-tab-2" aria-selected="false" tabindex="-1" onclick="selectMethodologyLens(2)"
@@ -262,7 +262,7 @@
               <div class="p-5 space-y-2 flex-1">
                 <div class="flex items-center gap-2.5">
                   <img src="/img/freud.png" alt="Sigmund Freud" width="30" height="30" loading="lazy" class="w-7 h-7 rounded-full object-cover grayscale border border-[#111420]/20"/>
-                  <span class="font-mono-meta text-[#C4684F]">SIGMUND FREUD · VIENNA</span>
+                  <span class="font-mono-meta text-[#2E466E]">SIGMUND FREUD · VIENNA</span>
                 </div>
                 <h3 class="font-headline text-2xl text-[#111420] m-0">Dream-Work &amp; Latent Wish</h3>
                 <p class="text-sm text-[#465066] leading-relaxed m-0">Separating the surface narrative from unspoken wishes, displacements, and tensions underneath.</p>
@@ -334,10 +334,10 @@
 
         <div>
           <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
-            <label for="description" class="font-mono-meta text-[#465066]">Dream Narrative <span class="text-[#C4684F]" aria-hidden="true">*</span></label>
+            <label for="description" class="font-mono-meta text-[#465066]">Dream Narrative <span class="text-[#2E466E]" aria-hidden="true">*</span></label>
             <div class="flex items-center gap-2">
               <button type="button" id="recordBtn" onclick="toggleRecording()" aria-pressed="false"
-                class="px-3.5 py-1.5 rounded-full bg-[#C4684F]/10 border border-[#C4684F]/30 text-[#C4684F] hover:bg-[#C4684F]/18 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer">
+                class="px-3.5 py-1.5 rounded-full bg-[#2E466E]/[0.08] border border-[#2E466E]/25 text-[#2E466E] hover:bg-[#C4684F]/18 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer">
                 <span class="material-symbols-outlined text-base" id="recordIcon" aria-hidden="true">mic</span>
                 <span id="recordText">Voice dictation</span>
               </button>
@@ -362,7 +362,7 @@
 
           <div id="desc-helper" class="mt-2 flex flex-wrap justify-between items-center gap-2 text-xs text-[#6C768C]">
             <span id="charCountHint">Minimum 20 characters for full reflection (<span id="charCount">0</span> chars)</span>
-            <span id="recordingStatus" class="hidden text-[#C4684F] font-semibold animate-pulse">Listening… speak naturally</span>
+            <span id="recordingStatus" class="hidden text-[#2E466E] font-semibold animate-pulse">Listening… speak naturally</span>
           </div>
         </div>
 
@@ -468,9 +468,9 @@
         <p class="text-[#465066] text-sm leading-relaxed">Open your <strong>Journal</strong> anytime to revisit dream art, ask follow-up questions, and notice recurring motifs.</p>
       </div>
       <div id="ob-step-3" class="ob-step hidden space-y-3">
-        <p class="font-mono-meta text-[#C4684F]">03 · MEMBERSHIP</p>
+        <p class="font-mono-meta text-[#2E466E]">03 · MEMBERSHIP</p>
         <h3 class="font-headline text-3xl text-[#111420]">3 Free Readings Every Month</h3>
-        <p class="text-[#465066] text-sm leading-relaxed">Enjoy 3 full readings monthly, or unlock <strong>Pro</strong> for unlimited entries, pattern maps, and dream videos.</p>
+        <p class="text-[#465066] text-sm leading-relaxed">Enjoy 3 full readings monthly, or unlock <strong>Pro</strong> for unlimited entries, pattern maps, Personal Symbol Atlas, and printable Dream Books.</p>
       </div>
 
       <div class="flex gap-3 pt-2">
@@ -688,14 +688,14 @@
   </script>
 
   <script type="module">
-    import { initSurrealHorizon } from '/js/surreal-horizon.js?v=8';
+    import { initSurrealHorizon } from '/js/surreal-horizon.js?v=9';
     import { auth, db, fns } from '/js/firebase-config.js';
     import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js';
     import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
     import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
     import { isPro } from '/js/auth.js';
-    import { showToast, formatAnalysisHTML } from '/js/ui-shell.js?v=8';
-    import { mountBedsideWhisperRecorder, mountDayResidueBridge } from '/js/pro-suite.js?v=8';
+    import { showToast, formatAnalysisHTML } from '/js/ui-shell.js?v=9';
+    import { mountBedsideWhisperRecorder, mountDayResidueBridge } from '/js/pro-suite.js?v=9';
 
     initSurrealHorizon('surreal-horizon-canvas');
 

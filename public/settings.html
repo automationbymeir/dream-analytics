@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="/js/app-router.js?v=8"></script>
+  <script src="/js/app-router.js?v=9"></script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -46,22 +46,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link rel="stylesheet" href="/css/dreamcoach.css?v=8"/>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=9"/>
   <link rel="expect" href="#main-content" blocking="render"/>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-[#C4684F]/20">
+<body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <nav aria-label="Primary" class="dc-header">
     <div class="dc-header-inner">
-      <a href="/" class="dc-brand"><span class="dc-brand-text">DreamCoach</span></a>
+      <div></div>
+      <div class="dc-header-center">
+        <a href="/" class="dc-brand">
+          <img src="/img/logo-crescent.png" alt="" width="34" height="34" class="dc-brand-logo"/>
+          <span class="dc-brand-text" dir="ltr"><strong>Dream</strong><span>Coach</span></span>
+        </a>
+      </div>
+      <div></div>
     </div>
   </nav>
 
   <main id="main-content" class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8">
 
     <header class="space-y-1.5">
-      <h1 class="font-headline text-4xl sm:text-5xl text-[#111420] font-semibold">Account <span class="italic text-[#C4684F]">Settings</span></h1>
+      <h1 class="font-headline text-4xl sm:text-5xl text-[#111420] font-semibold">Account <span class="italic text-[#2E466E]">Settings</span></h1>
       <p class="text-[#465066] text-base">Manage your profile preferences, subscription billing, and personal developer API key.</p>
     </header>
 
@@ -120,7 +127,7 @@
           <label for="pushToggle" class="relative inline-flex items-center cursor-pointer shrink-0">
             <span class="visually-hidden">Enable push notifications</span>
             <input type="checkbox" id="pushToggle" class="sr-only peer"/>
-            <div class="w-12 h-7 bg-[#CFC5B4] rounded-full peer peer-focus-visible:ring-2 peer-focus-visible:ring-[#C4684F] peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5 after:content-[''] after:absolute after:top-[3px] after:start-[3px] after:bg-white after:rounded-full after:h-[22px] after:w-[22px] after:transition-transform peer-checked:bg-[#2B5C6B]"></div>
+            <div class="w-12 h-7 bg-[#CBD3E1] rounded-full peer peer-focus-visible:ring-2 peer-focus-visible:ring-[#2E466E] peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5 after:content-[''] after:absolute after:top-[3px] after:start-[3px] after:bg-white after:rounded-full after:h-[22px] after:w-[22px] after:transition-transform peer-checked:bg-[#2B5C6B]"></div>
           </label>
         </div>
 
@@ -128,10 +135,10 @@
         <div class="rounded-2xl p-4 sm:p-5 bg-[#EBEEF5]/55 border border-[#111420]/14 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-[#C4684F]">Developer REST API</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#2E466E]">Developer REST API</p>
               <p class="text-xs text-[#465066] mt-0.5">Integrate DreamCoach interpretations into your own workflows.</p>
             </div>
-            <a href="/api-docs.html" class="text-xs font-semibold text-[#C4684F] hover:underline">View API Docs →</a>
+            <a href="/api-docs.html" class="text-xs font-semibold text-[#2E466E] hover:underline">View API Docs →</a>
           </div>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             <label for="apiKeyValue" class="visually-hidden">Personal API Key</label>
@@ -177,7 +184,7 @@
         <div id="freeUsagePanel" class="hidden space-y-4">
           <div class="flex justify-between text-sm">
             <span class="text-[#465066]">Monthly Free Allowance</span>
-            <span id="usageText" class="text-[#C4684F] font-semibold"></span>
+            <span id="usageText" class="text-[#2E466E] font-semibold"></span>
           </div>
           <div class="w-full bg-[#EBEEF5] rounded-full h-2.5 overflow-hidden border border-[#111420]/14">
             <div id="usageBar" class="bg-gradient-to-r from-[#C4684F] to-[#2E466E] h-full rounded-full transition-all duration-500" style="width:0%"></div>
@@ -225,7 +232,7 @@
       <div class="dc-card rounded-3xl p-6 sm:p-8 space-y-6 border border-rose-500/20">
         <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] font-semibold">Privacy &amp; Account Deletion</h2>
         <div class="rounded-2xl p-4 sm:p-5 border border-[#2E466E]/25 bg-[#C4684F]/5 flex items-start gap-3">
-          <span class="material-symbols-outlined text-[#C4684F] text-xl mt-0.5 shrink-0 icon-filled" aria-hidden="true">warning</span>
+          <span class="material-symbols-outlined text-[#2E466E] text-xl mt-0.5 shrink-0 icon-filled" aria-hidden="true">warning</span>
           <p class="text-sm text-[#111420] leading-relaxed">
             Deleting your account is <strong>permanent and irreversible</strong>. Every recorded dream, AI illustration, and longitudinal analysis tied to your account will be erased immediately.
           </p>
@@ -294,7 +301,7 @@
   <script type="module">
     import { db, fns } from '/js/firebase-config.js';
     import { initAuthGuard, isPro } from '/js/auth.js';
-    import { showToast, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=8';
+    import { showToast, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=9';
     import {
       doc, getDoc, updateDoc, getDocs, collection,
       query, where, deleteDoc, getCountFromServer
@@ -368,7 +375,7 @@
 
       if (isPro(userData)) {
         document.getElementById('planBadge').innerHTML =
-          '<span class="px-3 py-1 rounded-full bg-[#C4684F]/20 border border-[#2E466E]/40 text-[#C4684F] text-xs font-bold uppercase tracking-wider">PRO</span>';
+          '<span class="px-3 py-1 rounded-full bg-[#2E466E]/12 border border-[#2E466E]/40 text-[#2E466E] text-xs font-bold uppercase tracking-wider">PRO</span>';
         document.getElementById('planName').textContent =
           userData.subscriptionStatus === 'pro_yearly' ? 'Architect — Yearly ($192/yr)' : 'Voyager — Monthly ($20/mo)';
         document.getElementById('planDetail').textContent = 'Unlimited dream interpretations, cinematic reels & longitudinal pattern lab.';
@@ -507,7 +514,7 @@
     document.getElementById('confirmCancelBtn').addEventListener('click', async () => {
       cancelModal.close();
       const statusEl = document.getElementById('cancelStatus');
-      statusEl.className = 'rounded-xl p-3 text-sm bg-[#C4684F]/10 border border-[#2E466E]/25 text-[#2E466E]';
+      statusEl.className = 'rounded-xl p-3 text-sm bg-[#2E466E]/[0.08] border border-[#2E466E]/25 text-[#2E466E]';
       statusEl.textContent = 'Cancelling subscription…';
       statusEl.classList.remove('hidden');
       try {

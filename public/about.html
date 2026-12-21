@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="/js/app-router.js?v=8"></script>
+  <script src="/js/app-router.js?v=9"></script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -47,15 +47,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link rel="stylesheet" href="/css/dreamcoach.css?v=8"/>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=9"/>
   <link rel="expect" href="#main-content" blocking="render"/>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-[#C4684F]/20">
+<body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <nav aria-label="Primary" class="dc-header">
     <div class="dc-header-inner">
-      <a href="/" class="dc-brand"><span class="dc-brand-text">DreamCoach</span></a>
+      <div></div>
+      <div class="dc-header-center">
+        <a href="/" class="dc-brand">
+          <img src="/img/logo-crescent.png" alt="" width="34" height="34" class="dc-brand-logo"/>
+          <span class="dc-brand-text" dir="ltr"><strong>Dream</strong><span>Coach</span></span>
+        </a>
+      </div>
+      <div></div>
     </div>
   </nav>
 
@@ -63,12 +70,12 @@
 
     <!-- Hero -->
     <header class="text-center space-y-4 max-w-3xl mx-auto">
-      <div class="inline-flex items-center gap-2 font-mono-meta text-[#C4684F]">
+      <div class="inline-flex items-center gap-2 font-mono-meta text-[#2E466E]">
         <span class="material-symbols-outlined text-sm icon-filled" aria-hidden="true">nights_stay</span>
         <span>Our Story &amp; Philosophy</span>
       </div>
       <h1 class="font-headline text-4xl sm:text-5xl md:text-6xl text-[#111420] font-semibold leading-[1.1]">
-        Where Clinical Psychology Meets <span class="italic text-[#C4684F]">Subconscious</span> Discovery
+        Where Clinical Psychology Meets <span class="italic text-[#2E466E]">Subconscious</span> Discovery
       </h1>
       <p class="text-[#465066] text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
         DreamCoach is a private nocturnal observatory designed to translate fleeting dream imagery into lasting emotional clarity.
@@ -78,12 +85,12 @@
     <!-- Pillars -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <article class="dc-card rounded-3xl p-7 sm:p-8 space-y-3 dc-reveal">
-        <div class="w-12 h-12 rounded-2xl bg-[#C4684F]/15 border border-[#2E466E]/30 flex items-center justify-center">
-          <span class="material-symbols-outlined text-2xl text-[#C4684F] icon-filled" aria-hidden="true">psychology</span>
+        <div class="w-12 h-12 rounded-2xl bg-[#2E466E]/[0.08] border border-[#2E466E]/30 flex items-center justify-center">
+          <span class="material-symbols-outlined text-2xl text-[#2E466E] icon-filled" aria-hidden="true">psychology</span>
         </div>
         <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] font-semibold">Our Mission</h2>
         <p class="text-[#465066] text-sm sm:text-base leading-relaxed">
-          Dreams are never random static—they are unedited dispatches from your inner life. We built DreamCoach to make thoughtful psychological dream reflection accessible every morning, grounded in the traditions of <a href="/jung.html" class="text-[#C4684F] hover:underline">Carl Jung</a>, <a href="/freud.html" class="text-[#C4684F] hover:underline">Sigmund Freud</a>, and Gestalt integration.
+          Dreams are never random static—they are unedited dispatches from your inner life. We built DreamCoach to make thoughtful psychological dream reflection accessible every morning, grounded in the traditions of <a href="/jung.html" class="text-[#2E466E] hover:underline">Carl Jung</a>, <a href="/freud.html" class="text-[#2E466E] hover:underline">Sigmund Freud</a>, and Gestalt integration.
         </p>
       </article>
 
@@ -108,8 +115,8 @@
       </article>
 
       <article class="dc-card rounded-3xl p-7 sm:p-8 space-y-3 dc-reveal">
-        <div class="w-12 h-12 rounded-2xl bg-[#C4684F]/15 border border-[#2E466E]/30 flex items-center justify-center">
-          <span class="material-symbols-outlined text-2xl text-[#C4684F] icon-filled" aria-hidden="true">diversity_3</span>
+        <div class="w-12 h-12 rounded-2xl bg-[#2E466E]/[0.08] border border-[#2E466E]/30 flex items-center justify-center">
+          <span class="material-symbols-outlined text-2xl text-[#2E466E] icon-filled" aria-hidden="true">diversity_3</span>
         </div>
         <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] font-semibold">Built for Every Seeker</h2>
         <p class="text-[#465066] text-sm sm:text-base leading-relaxed">
@@ -120,11 +127,11 @@
 
     <!-- Automation By Meir -->
     <section class="dc-card rounded-3xl p-8 sm:p-12 border border-[#2E466E]/25 text-center space-y-5 dc-reveal">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-[#C4684F]/15 border border-[#2E466E]/30 flex items-center justify-center">
-        <span class="material-symbols-outlined text-3xl text-[#C4684F] icon-filled" aria-hidden="true">hub</span>
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-[#2E466E]/[0.08] border border-[#2E466E]/30 flex items-center justify-center">
+        <span class="material-symbols-outlined text-3xl text-[#2E466E] icon-filled" aria-hidden="true">hub</span>
       </div>
       <div class="space-y-2 max-w-2xl mx-auto">
-        <p class="text-xs font-bold uppercase tracking-widest text-[#C4684F]">Crafted &amp; Operated By</p>
+        <p class="text-xs font-bold uppercase tracking-widest text-[#2E466E]">Crafted &amp; Operated By</p>
         <h2 class="font-headline text-3xl sm:text-4xl text-[#111420] font-semibold">Automation By Meir</h2>
         <p class="text-[#465066] text-sm sm:text-base leading-relaxed">
           DreamCoach is engineered by <strong class="text-[#2E466E]">Automation By Meir</strong>, a studio specializing in intelligent AI products, workflow automation, and human-centered software systems.
@@ -143,7 +150,7 @@
       <h2 class="font-headline text-3xl text-[#111420] font-semibold text-center">Engineered for Trust</h2>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div class="dc-card rounded-2xl p-5 text-center space-y-2">
-          <span class="material-symbols-outlined text-2xl text-[#C4684F] icon-filled" aria-hidden="true">cloud</span>
+          <span class="material-symbols-outlined text-2xl text-[#2E466E] icon-filled" aria-hidden="true">cloud</span>
           <p class="text-xs sm:text-sm font-semibold text-[#111420]">Google Firebase</p>
           <p class="text-xs text-[#6C768C]">Isolated cloud storage</p>
         </div>
@@ -158,7 +165,7 @@
           <p class="text-xs text-[#6C768C]">Zero ad-tracking</p>
         </div>
         <div class="dc-card rounded-2xl p-5 text-center space-y-2">
-          <span class="material-symbols-outlined text-2xl text-[#C4684F] icon-filled" aria-hidden="true">payments</span>
+          <span class="material-symbols-outlined text-2xl text-[#2E466E] icon-filled" aria-hidden="true">payments</span>
           <p class="text-xs sm:text-sm font-semibold text-[#111420]">PayPal Billing</p>
           <p class="text-xs text-[#6C768C]">30-day guarantee</p>
         </div>
@@ -181,7 +188,7 @@
 
   <footer class="dc-footer"></footer>
 
-  <script type="module" src="/js/ui-shell.js?v=8"></script>
+  <script type="module" src="/js/ui-shell.js?v=9"></script>
   <script src="/js/native-overrides.js"></script>
 </body>
 </html>

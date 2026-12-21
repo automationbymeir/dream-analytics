@@ -1,7 +1,7 @@
 // compendium-renderer.js — Dynamic Fine-Art Hardcover & Multi-Spread Renderer for DreamCoach Editions
 import { db, fns } from './firebase-config.js';
 import { initAuthGuard, isPro, getUserData } from './auth.js';
-import { showToast, escapeHTML } from './ui-shell.js?v=8';
+import { showToast, escapeHTML } from './ui-shell.js?v=9';
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
 
 const SAMPLE_COMPENDIUM = {
@@ -463,7 +463,7 @@ export function initCompendiumPage({ isHe = false }) {
                     <p class="text-xs sm:text-[13.5px] text-[#222736] leading-relaxed m-0">${escapeHTML(fd.jungLens || '')}</p>
                   </div>
                   <div class="p-4 bg-white/80 border border-[#141722]/10 rounded-lg space-y-1">
-                    <span class="text-[11px] font-bold text-[#C4684F]">${c.freudTitle}</span>
+                    <span class="text-[11px] font-bold text-[#2E466E]">${c.freudTitle}</span>
                     <p class="text-xs sm:text-[13.5px] text-[#222736] leading-relaxed m-0">${escapeHTML(fd.freudLens || '')}</p>
                   </div>
                   <div class="p-4 bg-white/80 border border-[#141722]/10 rounded-lg space-y-1">

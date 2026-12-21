@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <script src="/js/app-router.js?v=9"></script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5QQXB6LT');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light"/>
+  <meta name="google-site-verification" content="rxlrzAGYJ8qp3rSjZ-z_YzOgJtC9WUFFjq22l1RJMqw"/>
+  <title>תיעוד API למפתחים ומדריך המערכת | DreamCoach</title>
+  <meta name="description" content="חיבור מנוע הניתוח הפסיכולוגי של DreamCoach לאפליקציות ואוטומציות באמצעות REST API, ומדריך שימוש מלא במערכת."/>
+  <link rel="canonical" href="https://www.dream-analytics.com/he/api-docs.html"/>
+  <link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/api-docs.html"/>
+  <link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/api-docs.html"/>
+  <link rel="icon" href="/favicon.ico" sizes="48x48"/>
+  <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48x48.png"/>
+  <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96x96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192x192.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Rubik:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=9"/>
+  <link rel="expect" href="#main-content" blocking="render"/>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <nav aria-label="ניווט ראשי" class="dc-header">
+    <div class="dc-header-inner">
+      <div></div>
+      <div class="dc-header-center">
+        <a href="/he/" class="dc-brand">
+          <img src="/img/logo-crescent.png" alt="" width="34" height="34" class="dc-brand-logo"/>
+          <span class="dc-brand-text" dir="ltr"><strong>Dream</strong><span>Coach</span></span>
+        </a>
+      </div>
+      <div></div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-12 md:py-16 space-y-12">
+
+    <header class="text-center space-y-3 max-w-2xl mx-auto">
+      <p class="font-mono-meta text-[#2E466E] m-0">פלטפורמת מפתחים ומדריך שימוש</p>
+      <h1 class="font-headline text-4xl sm:text-5xl text-[#111420] font-bold m-0">תיעוד <span class="text-[#2E466E]">API</span> והדרכה</h1>
+      <p class="text-[#465066] text-base sm:text-lg leading-relaxed m-0">
+        חברו את מנוע פירוש החלומות הפסיכולוגי של DreamCoach לאוטומציות, בוטים וכלי כתיבה אישיים באמצעות קריאת REST פשוטה.
+      </p>
+    </header>
+
+    <section id="api-reference" class="space-y-6">
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] font-bold m-0">ממשק REST API</h2>
+        <a href="/he/settings.html" class="btn-ghost !py-2 !px-4 !min-h-[38px] !text-xs">
+          <span class="material-symbols-outlined text-base text-[#2E466E]" aria-hidden="true">key</span>
+          <span>הפקת מפתח API אישי</span>
+        </a>
+      </div>
+
+      <div class="dc-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <h3 class="font-headline text-xl text-[#111420] font-bold m-0">1. אימות בקשות (Authentication)</h3>
+        <p class="text-[#465066] text-sm leading-relaxed m-0">
+          הפיקו מפתח API אישי בעמוד <a href="/he/settings.html" class="text-[#2E466E] underline">הגדרות חשבון ← פרופיל ו-API</a> והעבירו אותו בכותרת הבקשה <code class="px-1.5 py-0.5 rounded bg-[#EBEEF5] text-[#2E466E] font-mono text-xs" dir="ltr">x-api-key</code>.
+        </p>
+        <div class="chamber-noir rounded-2xl bg-[#0D101A] border border-[#F3F5F9]/16 p-4 overflow-x-auto" dir="ltr">
+          <code class="font-mono text-xs sm:text-sm text-[#9DC0DF] whitespace-nowrap">x-api-key: dc_live_your_personal_key</code>
+        </div>
+      </div>
+
+      <div class="dc-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-headline text-xl text-[#111420] font-bold m-0">2. נקודת קצה לפירוש חלום</h3>
+          <span class="px-3 py-1 rounded-full bg-[#2B5C6B]/10 border border-[#2B5C6B]/30 text-[#2B5C6B] font-mono text-xs font-bold" dir="ltr">POST</span>
+        </div>
+
+        <div class="chamber-noir rounded-2xl bg-[#0D101A] border border-[#F3F5F9]/16 p-4 overflow-x-auto" dir="ltr">
+          <code class="font-mono text-xs sm:text-sm text-[#F3F5F9] whitespace-nowrap">https://us-central1-dreamanalysis-39322.cloudfunctions.net/api/analyze</code>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#6C768C]">דוגמת cURL</span>
+            <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('curlSnippet').textContent)" class="dc-lang-btn !min-h-[30px] !py-1 !px-2.5 !text-xs cursor-pointer">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">content_copy</span>
+              <span>העתקה</span>
+            </button>
+          </div>
+          <pre id="curlSnippet" dir="ltr" class="chamber-noir rounded-2xl bg-[#0D101A] border border-[#F3F5F9]/16 p-4 overflow-x-auto font-mono text-xs text-[#F3F5F9] leading-relaxed m-0">curl -X POST https://us-central1-dreamanalysis-39322.cloudfunctions.net/api/analyze \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: dc_live_your_personal_key" \
+  -d '{
+    "dreamText": "הלכתי לאורך חוף שקט בבוקר וראיתי שער אבן לבן בתוך מים רדודים...",
+    "context": "התעוררתי בתחושה של הקלה וסקרנות."
+  }'</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="dc-footer"></footer>
+
+  <script type="module" src="/js/ui-shell.js?v=9"></script>
+  <script src="/js/native-overrides.js?v=9"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="/js/app-router.js?v=8"></script>
+  <script src="/js/app-router.js?v=9"></script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -47,7 +47,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="/css/dreamcoach.css?v=8"/>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=9"/>
   <link rel="expect" href="#main-content" blocking="render"/>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
@@ -153,7 +153,7 @@
       <!-- Google Calendar Morning Ritual -->
       <section class="lg:col-span-4 dc-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
         <div class="space-y-2.5">
-          <p class="font-mono-meta text-[#C4684F] m-0">MORNING HABIT</p>
+          <p class="font-mono-meta text-[#2E466E] m-0">MORNING HABIT</p>
           <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] m-0">Waking Recall Prompt</h2>
           <p class="text-[#465066] text-sm leading-relaxed m-0">
             Dream details fade within minutes of waking. Add a quiet Google Calendar reminder timed to your morning alarm.
@@ -313,8 +313,8 @@
   <script type="module">
     import { db, fns } from '/js/firebase-config.js';
     import { initAuthGuard, isPro, getUserData } from '/js/auth.js';
-    import { showToast, formatAnalysisHTML, escapeHTML, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=8';
-    import { mountDreamModalProTools } from '/js/pro-suite.js?v=8';
+    import { showToast, formatAnalysisHTML, escapeHTML, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=9';
+    import { mountDreamModalProTools } from '/js/pro-suite.js?v=9';
     import {
       collection, query, where, orderBy, limit,
       startAfter, getDocs, getCountFromServer
