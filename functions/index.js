@@ -2421,3 +2421,7 @@ exports.triggerDreamCoachCarousel = onRequest({
 });
 */
 
+// Opinly-powered SSR blog helper module (kept exported so full function deploys stay in sync)
+Object.assign(exports, require('./blog.js'));
+
+
