@@ -87,8 +87,13 @@ function buildSymbolPageHTML(sym, lang) {
       const rHref = isHe ? `/he/symbols/${rel.slug}/` : `/symbols/${rel.slug}/`;
       return `
         <a href="${rHref}" class="dc-card dc-card-interactive rounded-2xl p-5 flex flex-col justify-between gap-3 no-underline text-[#111420]">
-          <div class="space-y-1.5">
-            <span class="text-[11px] font-semibold text-[#2E466E] uppercase tracking-wider">${esc(rCat)}</span>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-11 h-11 rounded-xl bg-[#F6F8FB] border border-[#111420]/8 p-1.5 inline-flex items-center justify-center shrink-0">
+                <img src="/img/symbols/${rel.slug}.webp" alt="" width="36" height="36" loading="lazy" decoding="async" class="w-8 h-8 object-contain"/>
+              </span>
+              <span class="text-[11px] font-semibold text-[#2E466E] uppercase tracking-wider">${esc(rCat)}</span>
+            </div>
             <h3 class="font-headline text-xl sm:text-2xl text-[#111420] m-0">${esc(rd.name)}</h3>
             <p class="text-xs text-[#465066] leading-relaxed m-0 line-clamp-2">${esc(rd.archetype)}</p>
           </div>
@@ -205,7 +210,12 @@ function buildSymbolPageHTML(sym, lang) {
           <span class="text-xs text-[#6C768C] font-medium">${isHe ? 'יונג · פרויד · גשטאלט' : 'JUNGIAN · FREUDIAN · GESTALT'}</span>
         </div>
 
-        <h1 class="font-headline text-3xl sm:text-5xl text-[#111420] leading-tight m-0">${esc(d.title)}</h1>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+          <div class="w-20 h-20 rounded-2xl bg-[#F6F8FB] border border-[#111420]/10 p-2.5 flex items-center justify-center shrink-0 shadow-sm">
+            <img src="/img/symbols/${sym.slug}.webp" alt="${esc(d.name)}" width="64" height="64" decoding="async" class="w-16 h-16 object-contain"/>
+          </div>
+          <h1 class="font-headline text-3xl sm:text-5xl text-[#111420] leading-tight m-0">${esc(d.title)}</h1>
+        </div>
 
         <p class="text-base sm:text-lg text-[#2B3346] leading-relaxed m-0">${esc(d.summary)}</p>
 
@@ -402,15 +412,22 @@ function buildAtlasHubHTML(lang) {
     const searchBlob = `${d.name} ${d.archetype} ${d.summary} ${catLabel}`.toLowerCase();
     return `
       <a href="${href}" data-cat="${sym.category}" data-search="${esc(searchBlob)}"
-        class="atlas-card dc-card dc-card-interactive rounded-3xl p-6 flex flex-col justify-between gap-4 border border-[#111420]/10 no-underline text-[#111420]">
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-[#2E466E]/10 text-[#2E466E] text-[11px] font-semibold">${esc(catLabel)}</span>
-            <span class="material-symbols-outlined text-base text-[#6C768C]" aria-hidden="true">${isHe ? 'north_west' : 'north_east'}</span>
+        class="atlas-card group dc-card dc-card-interactive rounded-3xl p-6 flex flex-col justify-between gap-4 border border-[#111420]/10 no-underline text-[#111420]">
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <span class="w-14 h-14 rounded-2xl bg-[#F6F8FB] border border-[#111420]/8 p-2 inline-flex items-center justify-center shrink-0 shadow-[0_4px_14px_rgba(46,70,110,0.06)] group-hover:scale-105 transition-transform duration-300">
+              <img src="/img/symbols/${sym.slug}.webp" alt="" width="44" height="44" loading="lazy" decoding="async" class="w-11 h-11 object-contain"/>
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#2E466E]/10 text-[#2E466E] text-[11px] font-semibold">${esc(catLabel)}</span>
+              <span class="material-symbols-outlined text-base text-[#6C768C] group-hover:text-[#2E466E] transition-colors" aria-hidden="true">${isHe ? 'north_west' : 'north_east'}</span>
+            </div>
           </div>
-          <h2 class="font-headline text-2xl text-[#111420] m-0">${esc(d.name)}</h2>
-          <p class="text-xs font-semibold text-[#2B5C6B] m-0">${esc(d.archetype)}</p>
-          <p class="text-sm text-[#465066] leading-relaxed m-0 line-clamp-3">${esc(d.summary)}</p>
+          <div class="space-y-1.5 pt-0.5">
+            <h2 class="font-headline text-2xl text-[#111420] m-0">${esc(d.name)}</h2>
+            <p class="text-xs font-semibold text-[#2B5C6B] m-0">${esc(d.archetype)}</p>
+            <p class="text-sm text-[#465066] leading-relaxed m-0 line-clamp-3">${esc(d.summary)}</p>
+          </div>
         </div>
         <div class="pt-3 border-t border-[#111420]/8 flex items-center justify-between text-xs font-semibold text-[#2E466E]">
           <span>${isHe ? 'יונג · פרויד · גשטאלט' : 'Jung · Freud · Gestalt'}</span>
