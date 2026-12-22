@@ -180,13 +180,21 @@ export async function renderDreamShareCanvas({
   try { logoImg = await loadCorsImage('/img/logo-crescent.png'); } catch (_) {}
 
   ctx.direction = 'ltr';
-  ctx.textAlign = 'center';
-  if (logoImg) {
-    ctx.drawImage(logoImg, W / 2 - 142, 96, 48, 48);
-  }
   ctx.font = '700 36px "Montserrat", -apple-system, sans-serif';
+  const brandTitle = 'DreamCoach';
+  const titleW = ctx.measureText(brandTitle).width;
+  const logoSize = 46;
+  const gap = 16;
+  const totalBrandW = logoImg ? logoSize + gap + titleW : titleW;
+  const startBrandX = (W - totalBrandW) / 2;
+
+  if (logoImg) {
+    ctx.drawImage(logoImg, startBrandX, 96, logoSize, logoSize);
+  }
+  ctx.textAlign = 'left';
   ctx.fillStyle = isNoir ? '#FFFFFF' : '#111420';
-  ctx.fillText('DreamCoach', W / 2 + 22, 133);
+  ctx.fillText(brandTitle, logoImg ? startBrandX + logoSize + gap : startBrandX, 132);
+  ctx.textAlign = 'center';
 
   ctx.font = '600 20px "JetBrains Mono", "Montserrat", sans-serif';
   ctx.fillStyle = isNoir ? '#9DC0DF' : '#2E466E';
