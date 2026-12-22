@@ -55,17 +55,39 @@
       <p class="text-[#465066] text-sm m-0">Morning Dream Journal &amp; Depth Psychology</p>
     </div>
 
+    <!-- Quick Dream Starter from Social Bio -->
+    <form onsubmit="event.preventDefault(); var v=document.getElementById('bio-quick-dream').value.trim(); if(v){sessionStorage.setItem('pendingDreamDraft',v);localStorage.setItem('pendingDreamDraft',v);sessionStorage.setItem('instantTeaserAutoRun','1');} localStorage.setItem('appLang','he'); location.href='/he/?preview=1';"
+      dir="rtl" lang="he" style="font-family: 'Montserrat', 'Rubik', sans-serif;"
+      class="rounded-2xl p-4 bg-[#F6F8FB] border border-[#2E466E]/20 text-start space-y-2.5">
+      <label for="bio-quick-dream" class="block text-xs font-bold text-[#2E466E]">הגעתם מסרטון? בדקו מה החלום שלכם אומר (בחינם):</label>
+      <textarea id="bio-quick-dream" rows="2" placeholder="כתבו כאן משפט קצר מהחלום של הלילה..." class="w-full input-dream rounded-xl px-3 py-2 text-sm"></textarea>
+      <button type="submit" class="btn-gold w-full !py-2.5 !text-sm">
+        <span>לזיהוי הארכיטיפ והפירוש ←</span>
+      </button>
+    </form>
+
     <!-- Primary Links -->
     <nav aria-label="Official links" class="flex flex-col gap-3">
       <a href="/he/" lang="he" dir="rtl" onclick="localStorage.setItem('appLang','he')" style="font-family: 'Montserrat', 'Rubik', sans-serif;"
-        class="btn-gold w-full !py-3.5 !text-base justify-between !px-6">
-        <span>DreamCoach — יומן חלומות בעברית</span>
-        <span class="material-symbols-outlined text-lg" aria-hidden="true">west</span>
+        class="btn-ghost w-full !py-3 !text-sm justify-between !px-6">
+        <span>DreamCoach · יומן חלומות בעברית</span>
+        <span class="material-symbols-outlined text-lg text-[#2E466E]" aria-hidden="true">west</span>
       </a>
 
-      <a href="/" onclick="localStorage.setItem('appLang','en')" class="btn-ghost w-full !py-3.5 !text-base justify-between !px-6">
-        <span>DreamCoach — Morning Journal (EN)</span>
+      <a href="/he/symbols/" lang="he" dir="rtl" style="font-family: 'Montserrat', 'Rubik', sans-serif;"
+        class="btn-ghost w-full !py-3 !text-sm justify-between !px-6">
+        <span>אטלס סמלי חלומות (שיניים, נחש, האקס ועוד)</span>
+        <span class="material-symbols-outlined text-base text-[#2E466E]" aria-hidden="true">west</span>
+      </a>
+
+      <a href="/?utm_source=bio_links" onclick="localStorage.setItem('appLang','en')" class="btn-ghost w-full !py-3 !text-sm justify-between !px-6">
+        <span>DreamCoach · Morning Journal (EN)</span>
         <span class="material-symbols-outlined text-lg text-[#2E466E]" aria-hidden="true">east</span>
+      </a>
+
+      <a href="/symbols/" class="btn-ghost w-full !py-3 !text-sm justify-between !px-6">
+        <span>Dream Symbol Atlas (42 Clinical Guides EN)</span>
+        <span class="material-symbols-outlined text-base text-[#6C768C]" aria-hidden="true">east</span>
       </a>
 
       <a href="/he/blog" lang="he" dir="rtl" style="font-family: 'Montserrat', 'Rubik', sans-serif;"

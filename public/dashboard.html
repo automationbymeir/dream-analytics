@@ -248,12 +248,18 @@
 
       <!-- Psychological Interpretation -->
       <section class="space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
           <h3 class="font-mono-meta text-[#2E466E] m-0">PSYCHOLOGICAL REFLECTION</h3>
-          <button type="button" onclick="copyElementText('modalAnalysis')" class="dc-lang-btn !min-h-[32px] !py-1 !px-2.5 !text-xs cursor-pointer">
-            <span class="material-symbols-outlined text-sm" aria-hidden="true">content_copy</span>
-            <span>Copy</span>
-          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="shareCurrentDreamCard()" class="dc-lang-btn !min-h-[32px] !py-1 !px-3 !text-xs !border-[#2E466E]/30 !text-[#2E466E] cursor-pointer">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">ios_share</span>
+              <span>Story Card</span>
+            </button>
+            <button type="button" onclick="copyElementText('modalAnalysis')" class="dc-lang-btn !min-h-[32px] !py-1 !px-2.5 !text-xs cursor-pointer">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">content_copy</span>
+              <span>Copy</span>
+            </button>
+          </div>
         </div>
         <div class="rounded-2xl p-5 sm:p-6 bg-[#F6F8FB] border border-[#111420]/10">
           <div id="modalAnalysis" dir="auto" class="text-start"></div>
@@ -296,6 +302,10 @@
       <!-- Export & Email Footer -->
       <div class="border-t border-[#111420]/10 pt-5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="shareCurrentDreamCard()" class="btn-gold !py-2 !px-4 !min-h-[40px] !text-xs">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">ios_share</span>
+            <span>Share Story Card</span>
+          </button>
           <button type="button" onclick="downloadDreamDoc()" class="btn-ghost !py-2 !px-4 !min-h-[40px] !text-xs">
             <span>Export (.doc)</span>
           </button>
@@ -313,8 +323,9 @@
   <script type="module">
     import { db, fns } from '/js/firebase-config.js';
     import { initAuthGuard, isPro, getUserData } from '/js/auth.js';
-    import { showToast, formatAnalysisHTML, escapeHTML, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=10';
+    import { showToast, formatAnalysisHTML, escapeHTML, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=11';
     import { mountDreamModalProTools } from '/js/pro-suite.js?v=9';
+    import { openDreamShareCardModal } from '/js/dream-share-card.js?v=11';
     import {
       collection, query, where, orderBy, limit,
       startAfter, getDocs, getCountFromServer
@@ -630,6 +641,17 @@
         navigator.clipboard.writeText(raw);
         showToast('Reflection copied to clipboard.', 'success');
       }
+    };
+
+    window.shareCurrentDreamCard = function () {
+      if (!currentDream) return;
+      openDreamShareCardModal({
+        rawAnalysis: currentDream.analysis || document.getElementById('modalAnalysis')?.innerText || '',
+        imageUrl: currentDream.imageUrl || document.getElementById('modalImageEl')?.src || '',
+        dreamDate: currentDream.dreamDate || '',
+        isHe: false,
+        showToast
+      });
     };
 
     window.askFollowUp = async function () {

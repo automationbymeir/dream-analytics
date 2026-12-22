@@ -160,12 +160,58 @@
                 <span class="text-xs text-[#6C768C] px-1 hidden md:inline">Private &amp; encrypted · 3 free readings / month</span>
               </div>
 
-              <button type="submit" class="btn-gold !min-h-[42px] !py-2 !px-6 !text-sm ml-auto">
+              <button type="submit" id="guest-reflect-btn" class="btn-gold !min-h-[42px] !py-2 !px-6 !text-sm ml-auto">
                 <span>Reflect on dream</span>
                 <span aria-hidden="true">→</span>
               </button>
             </div>
           </form>
+
+          <!-- Instant Archetype Teaser Reveal (Zero-Friction Pre-Signup Value) -->
+          <div id="instant-teaser-card" class="hidden mt-4 dc-card rounded-3xl p-5 sm:p-7 text-left border-2 border-[#2E466E]/25 space-y-5 shadow-lg">
+            <div id="instant-teaser-loading" class="py-4 text-center space-y-2.5">
+              <span class="material-symbols-outlined animate-spin text-2xl text-[#2E466E] inline-block" aria-hidden="true">progress_activity</span>
+              <p class="font-headline text-2xl text-[#111420] m-0">Mapping Core Archetype &amp; Waking Tension…</p>
+              <p class="text-xs text-[#6C768C] m-0">Reading symbolic motifs through Jungian &amp; Gestalt depth psychology</p>
+            </div>
+
+            <div id="instant-teaser-body" class="hidden space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#111420]/10">
+                <div>
+                  <span class="font-mono-meta text-[#2E466E] block">INSTANT ARCHETYPE PREVIEW</span>
+                  <h3 id="teaser-archetype" class="font-headline text-2xl sm:text-3xl text-[#111420] m-0 mt-0.5"></h3>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-[#2B5C6B]/10 border border-[#2B5C6B]/25 text-[#2B5C6B] text-xs font-semibold">Step 1 of 2 Ready</span>
+              </div>
+
+              <div class="space-y-2">
+                <span class="font-mono-meta text-[#6C768C] block">INITIAL PSYCHOLOGICAL INSIGHT</span>
+                <p id="teaser-insight" class="text-base text-[#111420] leading-relaxed m-0 font-medium"></p>
+              </div>
+
+              <div class="rounded-2xl p-4 bg-[#F6F8FB] border border-[#111420]/10 space-y-1">
+                <span class="font-mono-meta text-[#2B5C6B] block">GESTALT QUESTION FOR TODAY</span>
+                <p id="teaser-question" class="text-sm sm:text-[15px] text-[#111420] leading-relaxed m-0 italic"></p>
+              </div>
+
+              <!-- Blurred Full 3-Lens & Dream Art Lock -->
+              <div class="relative rounded-2xl overflow-hidden border border-[#111420]/12 bg-[#F6F8FB] p-5">
+                <div class="space-y-3 select-none pointer-events-none" style="filter: blur(5px); opacity: 0.55;" aria-hidden="true">
+                  <p class="text-sm text-[#111420] m-0"><strong>Full Jungian Reading:</strong> <span id="teaser-jung-blur"></span> Expanding into personal shadow motifs, compensation patterns, and symbolic continuity across waking transitions.</p>
+                  <p class="text-sm text-[#111420] m-0"><strong>Freudian Dream-Work &amp; Surreal Art Plate:</strong> <span id="teaser-freud-blur"></span> Separating manifest narrative details from unspoken relational wishes and generating your morning medium-format artwork.</p>
+                </div>
+
+                <div class="inset-0 absolute bg-gradient-to-t from-white via-white/92 to-white/65 flex flex-col items-center justify-center text-center p-4 space-y-2.5">
+                  <p class="text-sm font-semibold text-[#111420] m-0">Unlock your full Jungian, Freudian &amp; Gestalt reading + custom Dream Illustration</p>
+                  <button type="button" onclick="proceedToFullReading()" class="btn-gold !py-2.5 !px-7 !text-sm shadow-md">
+                    <span>Unlock Full Reading Free (Google / Email)</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                  <span class="text-[11px] text-[#6C768C]">Includes 3 full readings &amp; encrypted journal entries free every month · No credit card</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
       </section>
@@ -287,6 +333,60 @@
         </div>
       </section>
 
+      <!-- 4. Dream Symbol Atlas Discovery Strip (SEO/GEO Internal Authority Hub) -->
+      <section class="px-4 sm:px-6 md:px-10 pb-20 max-w-6xl mx-auto space-y-5 text-left" aria-labelledby="home-atlas-heading">
+        <div class="flex flex-wrap items-end justify-between gap-3 editorial-rule-b pb-4">
+          <div>
+            <p class="font-mono-meta text-[#2E466E] m-0 mb-1">DEPTH-PSYCHOLOGY ENCYCLOPEDIA · 42 GUIDES</p>
+            <h2 id="home-atlas-heading" class="font-headline text-3xl sm:text-4xl text-[#111420] m-0">Most Searched Morning Dream Symbols</h2>
+          </div>
+          <a href="/symbols/" class="dc-lang-btn">Explore all 42 symbols →</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <a href="/symbols/teeth-falling-out/" class="dc-card dc-card-interactive rounded-2xl p-4 no-underline text-[#111420] space-y-1">
+            <span class="font-mono-meta !text-[10px] text-[#2E466E]">BODY &amp; PERSONA</span>
+            <strong class="block font-headline text-xl">Teeth Falling Out</strong>
+            <span class="block text-xs text-[#465066]">Identity shifts &amp; unspoken words</span>
+          </a>
+          <a href="/symbols/snake/" class="dc-card dc-card-interactive rounded-2xl p-4 no-underline text-[#111420] space-y-1">
+            <span class="font-mono-meta !text-[10px] text-[#2E466E]">INSTINCT &amp; SHADOW</span>
+            <strong class="block font-headline text-xl">Snakes</strong>
+            <span class="block text-xs text-[#465066]">Gut intuition, boundaries &amp; renewal</span>
+          </a>
+          <a href="/symbols/falling/" class="dc-card dc-card-interactive rounded-2xl p-4 no-underline text-[#111420] space-y-1">
+            <span class="font-mono-meta !text-[10px] text-[#2E466E]">MOVEMENT &amp; CONTROL</span>
+            <strong class="block font-headline text-xl">Falling from Height</strong>
+            <span class="block text-xs text-[#465066]">Releasing over-control during change</span>
+          </a>
+          <a href="/symbols/dreaming-about-an-ex/" class="dc-card dc-card-interactive rounded-2xl p-4 no-underline text-[#111420] space-y-1">
+            <span class="font-mono-meta !text-[10px] text-[#2E466E]">FIGURES &amp; ECHOES</span>
+            <strong class="block font-headline text-xl">Dreaming About an Ex</strong>
+            <span class="block text-xs text-[#465066]">Meeting an earlier version of yourself</span>
+          </a>
+          <a href="/symbols/ocean-and-tidal-waves/" class="dc-card dc-card-interactive rounded-2xl p-4 no-underline text-[#111420] space-y-1">
+            <span class="font-mono-meta !text-[10px] text-[#2B5C6B]">ELEMENTS</span>
+            <strong class="block font-headline text-xl">Ocean &amp; Tidal Waves</strong>
+            <span class="block text-xs text-[#465066]">Emotional surges &amp; unconscious depth</span>
+          </a>
+          <a href="/symbols/being-chased/" class="dc-card dc-card-interactive rounded-2xl p-4 no-underline text-[#111420] space-y-1">
+            <span class="font-mono-meta !text-[10px] text-[#2B5C6B]">SHADOW PURSUIT</span>
+            <strong class="block font-headline text-xl">Being Chased</strong>
+            <span class="block text-xs text-[#465066]">Turning toward avoided feelings</span>
+          </a>
+          <a href="/symbols/hidden-rooms-in-house/" class="dc-card dc-card-interactive rounded-2xl p-4 no-underline text-[#111420] space-y-1">
+            <span class="font-mono-meta !text-[10px] text-[#2B5C6B]">ARCHITECTURE</span>
+            <strong class="block font-headline text-xl">Hidden Rooms</strong>
+            <span class="block text-xs text-[#465066]">Unlived talents &amp; expanding potential</span>
+          </a>
+          <a href="/symbols/deceased-loved-one/" class="dc-card dc-card-interactive rounded-2xl p-4 no-underline text-[#111420] space-y-1">
+            <span class="font-mono-meta !text-[10px] text-[#2B5C6B]">CONTINUING BONDS</span>
+            <strong class="block font-headline text-xl">Deceased Loved One</strong>
+            <span class="block text-xs text-[#465066]">Grief integration &amp; inner guidance</span>
+          </a>
+        </div>
+      </section>
+
     </div>
 
     <!-- ═══════════════════════════════════════════════════════════════════════
@@ -386,10 +486,16 @@
             <p class="font-mono-meta text-[#2E466E]">SAVED TO JOURNAL</p>
             <h2 class="font-headline text-3xl sm:text-4xl text-[#111420]">Psychological Reflection</h2>
           </div>
-          <button type="button" onclick="copyAnalysisResult()" class="btn-ghost !py-1.5 !px-3.5 !min-h-[36px] !text-xs">
-            <span class="material-symbols-outlined text-sm" aria-hidden="true">content_copy</span>
-            <span>Copy</span>
-          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="shareLatestDreamCard()" class="btn-gold !py-1.5 !px-3.5 !min-h-[36px] !text-xs">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">ios_share</span>
+              <span>Share Story Card</span>
+            </button>
+            <button type="button" onclick="copyAnalysisResult()" class="btn-ghost !py-1.5 !px-3.5 !min-h-[36px] !text-xs">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">content_copy</span>
+              <span>Copy</span>
+            </button>
+          </div>
         </div>
 
         <div id="resultImageWrap" class="hidden rounded-2xl overflow-hidden border border-[#111420]/10 bg-[#EBEEF5]">
@@ -623,7 +729,7 @@
       });
     })();
 
-    window.startWithDraft = function() {
+    window.proceedToFullReading = function() {
       const val = document.getElementById('guest-draft-input')?.value.trim();
       if (val) {
         sessionStorage.setItem('pendingDreamDraft', val);
@@ -633,6 +739,14 @@
       }
       sessionStorage.setItem('returnUrl', '/');
       location.href = '/login.html#signup';
+    };
+
+    window.startWithDraft = function() {
+      if (typeof window.runGuestInstantTeaser === 'function') {
+        window.runGuestInstantTeaser();
+        return;
+      }
+      window.proceedToFullReading();
     };
 
     window.promptGuestDocImport = function() {
@@ -694,14 +808,57 @@
     import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
     import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
     import { isPro } from '/js/auth.js';
-    import { showToast, formatAnalysisHTML } from '/js/ui-shell.js?v=10';
+    import { showToast, formatAnalysisHTML } from '/js/ui-shell.js?v=11';
     import { mountBedsideWhisperRecorder, mountDayResidueBridge } from '/js/pro-suite.js?v=9';
+    import { openDreamShareCardModal } from '/js/dream-share-card.js?v=11';
 
     initSurrealHorizon('surreal-horizon-canvas');
 
     let currentUser = null;
     let isUserPro = false;
     let lastRawAnalysis = '';
+    let lastImageUrl = '';
+    let lastDreamDate = '';
+
+    window.runGuestInstantTeaser = async function() {
+      const val = guestInputEl?.value.trim() || '';
+      if (val.length < 15) {
+        showToast('Write at least one short sentence from your dream to preview its archetype.', 'warning');
+        guestInputEl?.focus();
+        return;
+      }
+      const card = document.getElementById('instant-teaser-card');
+      const loading = document.getElementById('instant-teaser-loading');
+      const body = document.getElementById('instant-teaser-body');
+      const btn = document.getElementById('guest-reflect-btn');
+      if (!card || !loading || !body) {
+        window.proceedToFullReading();
+        return;
+      }
+      card.classList.remove('hidden');
+      loading.classList.remove('hidden');
+      body.classList.add('hidden');
+      if (btn) btn.disabled = true;
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      try {
+        const previewFn = httpsCallable(fns, 'previewDreamArchetype');
+        const res = await previewFn({ description: val, lang: 'en' });
+        const d = res.data || {};
+        if (!d.emotionalCore) throw new Error('empty_preview');
+        document.getElementById('teaser-archetype').textContent = d.archetype || 'The Liminal Threshold';
+        document.getElementById('teaser-insight').textContent = d.emotionalCore;
+        document.getElementById('teaser-question').textContent = d.wakingQuestion || '';
+        document.getElementById('teaser-jung-blur').textContent = d.jungTeaser || '';
+        document.getElementById('teaser-freud-blur').textContent = d.freudTeaser || '';
+        loading.classList.add('hidden');
+        body.classList.remove('hidden');
+      } catch (_) {
+        window.proceedToFullReading();
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    };
 
     const descEl = document.getElementById('description');
     const guestInputEl = document.getElementById('guest-draft-input');
@@ -909,6 +1066,15 @@
       } else {
         document.getElementById('guest-experience').classList.remove('hidden');
         document.getElementById('app-section').classList.add('hidden');
+        const incomingDraft = sessionStorage.getItem('pendingDreamDraft') || localStorage.getItem('pendingDreamDraft');
+        const autoTeaser = sessionStorage.getItem('instantTeaserAutoRun');
+        if (incomingDraft && guestInputEl) {
+          guestInputEl.value = incomingDraft;
+        }
+        if (autoTeaser) {
+          sessionStorage.removeItem('instantTeaserAutoRun');
+          setTimeout(() => window.runGuestInstantTeaser?.(), 250);
+        }
       }
     });
 
@@ -957,6 +1123,8 @@
         const result = await analyzeDream({ description, dreamDate, name, wakingContext });
         const { analysis, imageUrl, remainingFree } = result.data;
         lastRawAnalysis = analysis || '';
+        lastImageUrl = imageUrl || '';
+        lastDreamDate = dreamDate || '';
         document.getElementById('loadingCard').classList.add('hidden');
         document.getElementById('resultCard').classList.remove('hidden');
         document.getElementById('analysisText').innerHTML = formatAnalysisHTML(lastRawAnalysis);
@@ -1004,6 +1172,16 @@
       if (!text) return;
       navigator.clipboard.writeText(text);
       showToast('Reflection copied to clipboard.', 'success');
+    };
+
+    window.shareLatestDreamCard = function() {
+      openDreamShareCardModal({
+        rawAnalysis: lastRawAnalysis || document.getElementById('analysisText')?.innerText || '',
+        imageUrl: lastImageUrl || document.getElementById('resultImageEl')?.src || '',
+        dreamDate: lastDreamDate,
+        isHe: false,
+        showToast
+      });
     };
   </script>
   <script src="/js/native-overrides.js"></script>

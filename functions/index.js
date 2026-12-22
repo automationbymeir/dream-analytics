@@ -2578,6 +2578,109 @@ exports.triggerDreamCoachCarousel = onRequest({
 });
 */
 
+// ─── Public Instant Archetype Teaser (Pre-Signup Conversion Engine) ─────────
+exports.previewDreamArchetype = onCall({
+  cors: ALLOWED_ORIGINS,
+  maxInstances: 12,
+  timeoutSeconds: 25,
+  memory: '256MiB'
+}, async (request) => {
+  const clientIp = getClientIp(request.rawRequest);
+  await enforceRateLimit(`preview_10m:${clientIp}`, 6, 600);
+  await enforceRateLimit(`preview_24h:${clientIp}`, 20, 86400);
+
+  const rawDesc = typeof request.data?.description === 'string' ? request.data.description.trim() : '';
+  const lang = request.data?.lang === 'he' || /[\u0590-\u05FF]/.test(rawDesc) ? 'he' : 'en';
+  if (rawDesc.length < 15) {
+    throw new HttpsError('invalid-argument', lang === 'he' ? 'נא לכתוב לפחות משפט קצר על החלום.' : 'Please write at least a short sentence about your dream.');
+  }
+  const cleanDesc = rawDesc.slice(0, 1200);
+
+  // Deduplicate identical sample/symbol drafts via Admin-only Firestore cache
+  const cacheKey = crypto.createHash('sha256').update(`${lang}:${cleanDesc.toLowerCase()}`).digest('hex').slice(0, 40);
+  const cacheRef = db.collection('preview_cache').doc(cacheKey);
+  try {
+    const cachedSnap = await cacheRef.get();
+    if (cachedSnap.exists) {
+      const c = cachedSnap.data();
+      if (c && c.archetype && c.emotionalCore && c.wakingQuestion) {
+        return {
+          archetype: c.archetype,
+          emotionalCore: c.emotionalCore,
+          wakingQuestion: c.wakingQuestion,
+          jungTeaser: c.jungTeaser || '',
+          freudTeaser: c.freudTeaser || ''
+        };
+      }
+    }
+  } catch (_) {}
+
+  const apiKey = VERTEX_AI_KEY();
+  if (!apiKey) {
+    throw new HttpsError('internal', 'AI service temporarily unavailable.');
+  }
+
+  const systemPrompt = lang === 'he'
+    ? `אתה פסיכולוג מעמקים קליני (יונג, פרויד וגשטאלט) ב-DreamCoach.
+קרא את החלום של הגולש והחזר JSON תקין בלבד (ללא סימני markdown) עם 5 שדות מדויקים בעברית טבעית, חדה ואמפתית (ללא מיסטיקה וללא מקף ארוך —):
+{
+  "archetype": "שם ארכיטיפ ומוטיב קצר ומדויק (3 עד 6 מילים)",
+  "emotionalCore": "תובנה פסיכולוגית ראשונית חדה ומפתיעה שמזהה את המתח הסמוי הספציפי בחלום הזה (2 משפטים, עד 230 תווים)",
+  "wakingQuestion": "שאלת גשטאלט נוקבת אחת שמתחברת לשבוע הנוכחי של החולם (משפט שאלה אחד, עד 150 תווים)",
+  "jungTeaser": "פתיח מסקרן של משפט וחצי לניתוח היונגיאני המלא של הסמלים בחלום...",
+  "freudTeaser": "פתיח מסקרן של משפט וחצי לרובד המשאלה הסמויה של פרויד בחלום..."
+}`
+    : `You are a clinical depth psychologist (Jungian, Freudian, and Gestalt) at DreamCoach.
+Read the visitor's dream and return strict JSON only (no markdown fences) with 5 perceptive, non-mystical fields:
+{
+  "archetype": "Crisp archetype & motif title (3 to 6 words)",
+  "emotionalCore": "Sharp, specific 2-sentence psychological insight naming the exact hidden tension in this dream (max 240 chars)",
+  "wakingQuestion": "One resonant Gestalt reflection question for the dreamer's waking week (max 160 chars)",
+  "jungTeaser": "Compelling 1.5-sentence opening of the full Jungian symbol analysis...",
+  "freudTeaser": "Compelling 1.5-sentence opening of the Freudian latent-wish reading..."
+}`;
+
+  try {
+    const res = await axios.post(
+      `${VERTEX_ENDPOINT}?key=${apiKey}`,
+      {
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: [{ role: 'user', parts: [{ text: cleanDesc }] }],
+        generationConfig: {
+          temperature: 0.55,
+          maxOutputTokens: 480,
+          responseMimeType: 'application/json',
+          thinkingConfig: { thinkingBudget: 0 }
+        }
+      },
+      { headers: { 'Content-Type': 'application/json' }, timeout: 18000 }
+    );
+
+    const rawJson = res.data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const parsed = JSON.parse(rawJson.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim());
+    const payload = {
+      archetype: String(parsed.archetype || (lang === 'he' ? 'סף המעבר והלא-מודע' : 'The Liminal Threshold')).slice(0, 90),
+      emotionalCore: String(parsed.emotionalCore || '').slice(0, 320),
+      wakingQuestion: String(parsed.wakingQuestion || '').slice(0, 220),
+      jungTeaser: String(parsed.jungTeaser || '').slice(0, 220),
+      freudTeaser: String(parsed.freudTeaser || '').slice(0, 220)
+    };
+
+    if (payload.emotionalCore && payload.wakingQuestion) {
+      await cacheRef.set({
+        ...payload,
+        lang,
+        createdAt: admin.firestore.FieldValue.serverTimestamp()
+      }).catch(() => {});
+    }
+
+    return payload;
+  } catch (err) {
+    console.error('[previewDreamArchetype] failed:', err.response?.data || err.message);
+    throw new HttpsError('unavailable', lang === 'he' ? 'לא ניתן היה ליצור תצוגה מקדימה כרגע.' : 'Preview temporarily unavailable.');
+  }
+});
+
 // Opinly-powered SSR blog helper module (kept exported so full function deploys stay in sync)
 Object.assign(exports, require('./blog.js'));
 

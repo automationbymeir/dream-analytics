@@ -55,6 +55,14 @@
     ],
     "rewrites": [
       {
+        "source": "/symbols",
+        "destination": "/symbols/index.html"
+      },
+      {
+        "source": "/he/symbols",
+        "destination": "/he/symbols/index.html"
+      },
+      {
         "source": "/blog",
         "destination": "/blog.html"
       },

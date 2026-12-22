@@ -31,6 +31,7 @@ const I18N = {
     langSwitchTitle: 'Switch to Hebrew',
     barGuestLinks: [
       { href: '/#how-it-works', label: 'How it works', match: [] },
+      { href: '/symbols/', label: 'Symbol Atlas', match: ['/symbols'] },
       { href: '/pricing.html', label: 'Plans', match: ['/pricing.html'] }
     ],
     barUserLinks: [
@@ -41,6 +42,7 @@ const I18N = {
     ],
     guestLinks: [
       { href: '/#how-it-works', label: 'How it works', match: [] },
+      { href: '/symbols/', label: 'Dream Symbol Atlas', match: ['/symbols'] },
       { href: '/#pioneers', label: 'Clinical roots', match: ['/jung.html', '/freud.html'] },
       { href: '/pricing.html', label: 'Plans & pricing', match: ['/pricing.html'] },
       { href: '/blog', label: 'Journal & essays', match: ['/blog', '/blog.html', '/blog-post.html'] },
@@ -71,6 +73,7 @@ const I18N = {
         title: 'Product',
         links: [
           { href: '/', label: 'Morning Journal' },
+          { href: '/symbols/', label: 'Dream Symbol Atlas' },
           { href: '/pricing.html', label: 'Plans & Pricing' },
           { href: '/blog', label: 'Essays' },
           { href: '/api-docs.html', label: 'Developer API' }
@@ -106,6 +109,7 @@ const I18N = {
     langSwitchTitle: 'Switch to English',
     barGuestLinks: [
       { href: '/he/#how-it-works', label: 'איך זה עובד', match: [] },
+      { href: '/he/symbols/', label: 'מילון סמלים', match: ['/he/symbols'] },
       { href: '/he/pricing.html', label: 'מסלולים', match: ['/he/pricing.html'] }
     ],
     barUserLinks: [
@@ -116,6 +120,7 @@ const I18N = {
     ],
     guestLinks: [
       { href: '/he/#how-it-works', label: 'איך זה עובד', match: [] },
+      { href: '/he/symbols/', label: 'אטלס סמלי חלומות', match: ['/he/symbols'] },
       { href: '/he/#pioneers', label: 'הגישות הפסיכולוגיות', match: ['/he/jung.html', '/he/freud.html'] },
       { href: '/he/pricing.html', label: 'מסלולים ומחירים', match: ['/he/pricing.html'] },
       { href: '/he/blog', label: 'מאמרים ומחקר', match: ['/he/blog', '/he/blog.html', '/he/blog-post.html'] },
@@ -146,6 +151,7 @@ const I18N = {
         title: 'המוצר',
         links: [
           { href: '/he/', label: 'כתיבת חלום' },
+          { href: '/he/symbols/', label: 'אטלס סמלי חלומות' },
           { href: '/he/pricing.html', label: 'מסלולים ומחירים' },
           { href: '/he/blog', label: 'מאמרים ומחקר' },
           { href: '/he/api-docs.html', label: 'תיעוד API' }
