@@ -1,7 +1,7 @@
 // compendium-renderer.js — Dynamic Fine-Art Hardcover & Multi-Spread Renderer for DreamCoach Editions
 import { db, fns } from './firebase-config.js';
 import { initAuthGuard, isPro, getUserData } from './auth.js';
-import { showToast, escapeHTML } from './ui-shell.js?v=9';
+import { showToast, escapeHTML } from './ui-shell.js?v=10';
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
 
 const SAMPLE_COMPENDIUM = {

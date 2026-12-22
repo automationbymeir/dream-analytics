@@ -630,7 +630,12 @@ function mountHeaderAndFooter() {
         </div>
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#F3F5F9]/55">
           <p class="m-0">${dict.copyright}</p>
-          <p class="m-0">${dict.byLine} <a href="https://www.automationbymeir.com" target="_blank" rel="noopener noreferrer" class="text-[#9DC0DF] hover:underline">Automation By Meir</a></p>
+          <span class="inline-flex items-center gap-1.5 whitespace-nowrap align-baseline">
+            <span>${dict.byLine}</span>
+            <a href="https://www.automationbymeir.com/" target="_blank" rel="noopener" aria-label="ABM - Automation by Meir" title="ABM - Automation by Meir" class="inline-flex items-center no-underline opacity-90 hover:opacity-100 transition-opacity">
+              <img src="/img/abm_logo.svg" alt="ABM" width="52" height="13" class="block h-[13px] w-auto translate-y-[1px]"/>
+            </a>
+          </span>
         </div>
       </div>
     `;
