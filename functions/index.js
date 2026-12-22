@@ -29,6 +29,50 @@ const FREE_TIER_LIMIT = 3;
 const GCP_PROJECT    = 'dreamanalysis-39322';
 const IMAGEN_MODEL   = 'imagen-3.0-fast-generate-001';
 
+// Strict CORS origin allowlist (blocks third-party cross-site abuse while allowing Web + Capacitor iOS/Android)
+const ALLOWED_ORIGINS = [
+  'https://www.dream-analytics.com',
+  'https://dream-analytics.com',
+  'https://dreamanalysis-39322.web.app',
+  'https://dreamanalysis-39322.firebaseapp.com',
+  'capacitor://localhost',
+  'ionic://localhost',
+  'http://localhost',
+  'http://localhost:5000'
+];
+
+// ─── Sliding-Window Rate Limiter (Firestore Admin SDK) ────────────────────────
+
+function getClientIp(rawReq) {
+  const xff = rawReq?.headers?.['x-forwarded-for'];
+  if (typeof xff === 'string' && xff.trim()) {
+    return xff.split(',')[0].trim();
+  }
+  return rawReq?.ip || 'unknown';
+}
+
+async function enforceRateLimit(bucketKey, maxHits, windowSeconds) {
+  const safeId = crypto.createHash('sha256').update(String(bucketKey)).digest('hex').slice(0, 40);
+  const ref = db.collection('rate_limits').doc(safeId);
+  const nowMs = Date.now();
+  const cutoffMs = nowMs - windowSeconds * 1000;
+
+  await db.runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    const prevHits = snap.exists && Array.isArray(snap.data().hits) ? snap.data().hits : [];
+    const recentHits = prevHits.filter((ts) => typeof ts === 'number' && ts > cutoffMs);
+    if (recentHits.length >= maxHits) {
+      throw new HttpsError('resource-exhausted', 'Too many requests. Please wait a few minutes and try again.');
+    }
+    recentHits.push(nowMs);
+    tx.set(ref, {
+      hits: recentHits,
+      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+      expiresAt: new Date(nowMs + windowSeconds * 2000)
+    });
+  });
+}
+
 // ─── Jungian Prompts ──────────────────────────────────────────────────────────
 const JUNGIAN_PROMPT = `You are a professional Jungian dream analyst and personal development coach.
 Analyze the user's dream, identifying symbols and archetypes from a Jungian perspective.
@@ -521,17 +565,21 @@ const PERSONAL_VIDEO_SECRETS = [
   "ELEVENLABS_API_KEY",
 ];
 
-exports.analyzeDream = onCall({ cors: true, memory: '512MiB', timeoutSeconds: 120, secrets: PERSONAL_VIDEO_SECRETS }, async (request) => {
+exports.analyzeDream = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10, memory: '512MiB', timeoutSeconds: 120, secrets: PERSONAL_VIDEO_SECRETS }, async (request) => {
   if (!request.auth) {
     throw new HttpsError('unauthenticated', 'Login required.');
   }
 
   const uid = request.auth.uid;
-  const { description, dreamDate, name, wakingContext } = request.data;
+  const { description, dreamDate, name, wakingContext } = request.data || {};
 
-  if (!description || description.trim().length < 20) {
+  if (!description || typeof description !== 'string' || description.trim().length < 20) {
     throw new HttpsError('invalid-argument', 'Please provide a fuller dream description (at least 20 characters).');
   }
+  if (description.length > 8000) {
+    throw new HttpsError('invalid-argument', 'Dream description is too long (maximum 8,000 characters).');
+  }
+  await enforceRateLimit(`analyzeDream:${uid}`, 12, 3600);
 
   // Sanitize optional Day-Residue wakingContext
   let cleanWakingContext = null;
@@ -702,11 +750,12 @@ exports.analyzeDream = onCall({ cors: true, memory: '512MiB', timeoutSeconds: 12
 
 // ─── ensureDreamImage (Backfills missing dream illustrations on existing entries) ─
 
-exports.ensureDreamImage = onCall({ cors: true, memory: '512MiB', timeoutSeconds: 90 }, async (request) => {
+exports.ensureDreamImage = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 8, memory: '512MiB', timeoutSeconds: 90 }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
   const uid = request.auth.uid;
   const { dreamId } = request.data || {};
-  if (!dreamId) throw new HttpsError('invalid-argument', 'Missing dreamId.');
+  if (!dreamId || typeof dreamId !== 'string' || dreamId.length > 128) throw new HttpsError('invalid-argument', 'Missing dreamId.');
+  await enforceRateLimit(`ensureDreamImage:${uid}`, 15, 3600);
 
   const dreamRef = db.doc(`dreams/${dreamId}`);
   const snap = await dreamRef.get();
@@ -727,15 +776,16 @@ exports.ensureDreamImage = onCall({ cors: true, memory: '512MiB', timeoutSeconds
 
 // ─── analyzeDreamTrends (Pro only) ───────────────────────────────────────────
 
-exports.analyzeDreamTrends = onCall({ cors: true, memory: '512MiB' }, async (request) => {
+exports.analyzeDreamTrends = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 8, memory: '512MiB' }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
 
   const uid = request.auth.uid;
-  const { prompt: userPrompt, dateFrom, dateTo } = request.data;
+  const { prompt: userPrompt, dateFrom, dateTo } = request.data || {};
 
-  if (!userPrompt || userPrompt.trim().length < 5) {
-    throw new HttpsError('invalid-argument', 'Please provide an analysis prompt.');
+  if (!userPrompt || typeof userPrompt !== 'string' || userPrompt.trim().length < 5 || userPrompt.length > 1500) {
+    throw new HttpsError('invalid-argument', 'Please provide a valid analysis prompt (5–1,500 characters).');
   }
+  await enforceRateLimit(`analyzeDreamTrends:${uid}`, 12, 3600);
 
   const userSnap = await db.doc(`users/${uid}`).get();
   if (!userSnap.exists) throw new HttpsError('not-found', 'User profile not found.');
@@ -788,7 +838,7 @@ ${dreams.join('\n\n')}`;
 
 // ─── verifyPayPalSubscription ─────────────────────────────────────────────────
 
-exports.verifyPayPalSubscription = onCall({ cors: true }, async (request) => {
+exports.verifyPayPalSubscription = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10 }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
 
   const uid = request.auth.uid;
@@ -922,7 +972,7 @@ exports.verifyPayPalSubscription = onCall({ cors: true }, async (request) => {
 
 // ─── cancelSubscription ───────────────────────────────────────────────────────
 
-exports.cancelSubscription = onCall({ cors: true }, async (request) => {
+exports.cancelSubscription = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10 }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
 
   const uid = request.auth.uid;
@@ -953,8 +1003,9 @@ exports.cancelSubscription = onCall({ cors: true }, async (request) => {
 
 // ─── setupPayPalPlans (HTTP – call once to create plans) ──────────────────────
 
-exports.setupPayPalPlans = onRequest({ cors: true }, async (req, res) => {
-  if (req.query.secret !== 'dreamcoach-setup-2024') {
+exports.setupPayPalPlans = onRequest({ cors: ALLOWED_ORIGINS, maxInstances: 2, secrets: ['ADMIN_SECRET_KEY'] }, async (req, res) => {
+  const adminKey = req.headers['x-admin-key'];
+  if (!process.env.ADMIN_SECRET_KEY || adminKey !== process.env.ADMIN_SECRET_KEY) {
     return res.status(403).json({ error: 'Forbidden' });
   }
   try {
@@ -1021,8 +1072,9 @@ exports.setupPayPalPlans = onRequest({ cors: true }, async (req, res) => {
 
 // ─── paypalWebhook ────────────────────────────────────────────────────────────
 
-exports.paypalWebhook = onRequest({ cors: true }, async (req, res) => {
-  const event = req.body;
+exports.paypalWebhook = onRequest({ cors: false, maxInstances: 10 }, async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).send('Method Not Allowed');
+  const event = req.body || {};
   const eventType = event.event_type;
   // For PAYMENT.SALE.COMPLETED, billing_agreement_id is the PayPal Subscription ID while id is the Sale Transaction ID!
   const subscriptionId = event.resource?.billing_agreement_id || event.resource?.id;
@@ -1030,7 +1082,7 @@ exports.paypalWebhook = onRequest({ cors: true }, async (req, res) => {
   console.log('PayPal webhook:', eventType, subscriptionId);
 
   try {
-    if (!subscriptionId) return res.status(200).send('OK');
+    if (!subscriptionId || typeof subscriptionId !== 'string') return res.status(200).send('OK');
 
     const usersSnap = await db.collection('users')
       .where('subscriptionId', '==', subscriptionId).limit(1).get();
@@ -1040,9 +1092,24 @@ exports.paypalWebhook = onRequest({ cors: true }, async (req, res) => {
     const userRef = userDoc.ref;
     const currentUserData = userDoc.data() || {};
 
+    // Cross-verify live subscription state directly against PayPal REST API so forged webhooks cannot escalate privileges
+    let liveSub = null;
+    try {
+      const ppToken = await getPayPalToken();
+      const subRes = await axios.get(
+        `${PAYPAL_BASE_URL}/v1/billing/subscriptions/${encodeURIComponent(subscriptionId)}`,
+        { headers: { Authorization: `Bearer ${ppToken}` }, timeout: 15000 }
+      );
+      liveSub = subRes.data;
+    } catch (verifyErr) {
+      console.warn('PayPal webhook live verification rejected:', verifyErr.response?.status || verifyErr.message);
+      return res.status(200).send('OK');
+    }
+
     switch (eventType) {
       case 'BILLING.SUBSCRIPTION.ACTIVATED': {
-        const planId = event.resource?.plan_id || '';
+        if (liveSub?.status !== 'ACTIVE') return res.status(200).send('OK');
+        const planId = liveSub.plan_id || event.resource?.plan_id || '';
         const isYearlyPlan = planId === 'P-53V92962U66334250NHNJPZA' || currentUserData.subscriptionStatus === 'pro_yearly';
         await userRef.update({
           subscriptionStatus: isYearlyPlan ? 'pro_yearly' : 'pro_monthly',
@@ -1051,6 +1118,7 @@ exports.paypalWebhook = onRequest({ cors: true }, async (req, res) => {
         break;
       }
       case 'BILLING.SUBSCRIPTION.CANCELLED':
+        if (liveSub?.status === 'ACTIVE') return res.status(200).send('OK');
         // User retains paid access through subscriptionExpiry
         await userRef.update({
           subscriptionCancelled: true,
@@ -1059,9 +1127,16 @@ exports.paypalWebhook = onRequest({ cors: true }, async (req, res) => {
         break;
       case 'BILLING.SUBSCRIPTION.EXPIRED':
       case 'BILLING.SUBSCRIPTION.SUSPENDED':
+        if (liveSub?.status === 'ACTIVE') return res.status(200).send('OK');
         await userRef.update({ subscriptionStatus: 'free', subscriptionId: null, subscriptionExpiry: null });
         break;
       case 'PAYMENT.SALE.COMPLETED': {
+        if (liveSub?.status !== 'ACTIVE') return res.status(200).send('OK');
+        const txIdCheck = String(event.resource?.id || '');
+        if (txIdCheck) {
+          const existingInv = await userRef.collection('invoices').doc(txIdCheck).get();
+          if (existingInv.exists) return res.status(200).send('OK – duplicate event');
+        }
         const userSnap = await userRef.get();
         const user = userSnap.data();
         const base = user.subscriptionExpiry ? user.subscriptionExpiry.toDate() : new Date();
@@ -1148,54 +1223,89 @@ exports.paypalWebhook = onRequest({ cors: true }, async (req, res) => {
   }
 });
 
-// ─── redeemCoupon ─────────────────────────────────────────────────────────────
+// ─── redeemCoupon (Firestore-managed coupons + brute-force protection) ────────
 
-const COUPON_CODES = {
-  'DREAMFREE':  { days: 30,  label: '30-day Pro access' },
-  'DREAMTEST':  { days: 30,  label: '30-day Pro access' },
-  'DREAMVIP':   { days: 365, label: '1-year Pro access' },
-};
-
-exports.redeemCoupon = onCall({ cors: true }, async (request) => {
+exports.redeemCoupon = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 5 }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
 
   const uid = request.auth.uid;
-  const code = (request.data.code || '').toUpperCase().trim();
+  const ip = getClientIp(request.rawRequest);
+  await enforceRateLimit(`redeemCoupon:uid:${uid}`, 5, 3600);
+  await enforceRateLimit(`redeemCoupon:ip:${ip}`, 8, 3600);
 
-  const coupon = COUPON_CODES[code];
-  if (!coupon) throw new HttpsError('not-found', 'Invalid or expired coupon code.');
+  const code = String(request.data?.code || '').toUpperCase().trim().slice(0, 40);
+  if (!code || !/^[A-Z0-9_-]{3,40}$/.test(code)) {
+    throw new HttpsError('not-found', 'Invalid or expired coupon code.');
+  }
 
+  // Coupons are stored server-side in Firestore `coupons/{CODE}` (not hardcoded in public source code)
+  const couponRef = db.collection('coupons').doc(code);
   const userRef = db.doc(`users/${uid}`);
-  const userSnap = await userRef.get();
-  if (userSnap.exists) {
-    const userData = userSnap.data();
+
+  const resultLabel = await db.runTransaction(async (tx) => {
+    const [couponSnap, userSnap] = await Promise.all([tx.get(couponRef), tx.get(userRef)]);
+    if (!couponSnap.exists) {
+      throw new HttpsError('not-found', 'Invalid or expired coupon code.');
+    }
+    const coupon = couponSnap.data() || {};
+    if (coupon.active === false) {
+      throw new HttpsError('not-found', 'Invalid or expired coupon code.');
+    }
+    if (coupon.expiresAt && coupon.expiresAt.toDate && coupon.expiresAt.toDate() < new Date()) {
+      throw new HttpsError('not-found', 'Invalid or expired coupon code.');
+    }
+    const maxUses = Number(coupon.maxUses || 0);
+    const usedCount = Number(coupon.usedCount || 0);
+    if (maxUses > 0 && usedCount >= maxUses) {
+      throw new HttpsError('not-found', 'This coupon has reached its redemption limit.');
+    }
+
+    const userData = userSnap.exists ? userSnap.data() : {};
     if (['pro_monthly', 'pro_yearly'].includes(userData.subscriptionStatus)) {
       throw new HttpsError('already-exists', 'You already have an active Pro subscription.');
     }
-  }
+    const redeemedList = Array.isArray(userData.redeemedCoupons) ? userData.redeemedCoupons : [];
+    if (redeemedList.includes(code)) {
+      throw new HttpsError('already-exists', 'You have already redeemed this coupon.');
+    }
 
-  const expiry = new Date();
-  expiry.setDate(expiry.getDate() + coupon.days);
+    const days = Math.min(366, Math.max(1, Number(coupon.days) || 30));
+    const expiry = new Date();
+    expiry.setDate(expiry.getDate() + days);
 
-  await userRef.set({
-    subscriptionStatus: 'pro_monthly',
-    subscriptionId: `coupon:${code}`,
-    subscriptionExpiry: admin.firestore.Timestamp.fromDate(expiry)
-  }, { merge: true });
+    tx.update(couponRef, {
+      usedCount: admin.firestore.FieldValue.increment(1),
+      lastRedeemedAt: admin.firestore.FieldValue.serverTimestamp()
+    });
+    tx.set(userRef, {
+      subscriptionStatus: 'pro_monthly',
+      subscriptionId: `coupon:${code}`,
+      subscriptionExpiry: admin.firestore.Timestamp.fromDate(expiry),
+      redeemedCoupons: admin.firestore.FieldValue.arrayUnion(code)
+    }, { merge: true });
 
-  return { success: true, message: `${coupon.label} activated! Enjoy DreamCoach Pro.` };
+    return coupon.label || `${days}-day Pro access`;
+  });
+
+  return { success: true, message: `${resultLabel} activated! Enjoy DreamCoach Pro.` };
 });
 
 // ─── sendWelcomeEmail ─────────────────────────────────────────────────────────
 
-exports.sendWelcomeEmail = onCall({ cors: true }, async (request) => {
+exports.sendWelcomeEmail = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 5 }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
   const email = request.auth.token.email;
   const uid = request.auth.uid;
   if (!email) return { success: false };
 
-  const userSnap = await db.doc(`users/${uid}`).get();
+  await enforceRateLimit(`sendWelcomeEmail:${uid}`, 2, 86400);
+  const userRef = db.doc(`users/${uid}`);
+  const userSnap = await userRef.get();
   const userData = userSnap.exists ? userSnap.data() : {};
+  if (userData.welcomeEmailSent) {
+    return { success: true, alreadySent: true };
+  }
+  await userRef.set({ welcomeEmailSent: true }, { merge: true });
   const isHebrew = userData.language === 'he' || /[\u0590-\u05FF]/.test(request.auth.token.name || '');
   const name = escapeEmailHTML(userData.displayName || request.auth.token.name || (isHebrew ? 'חולם/ת יקר/ה' : 'Dreamer'));
 
@@ -1238,9 +1348,29 @@ exports.sendWelcomeEmail = onCall({ cors: true }, async (request) => {
 
 // ─── downloadInvoicePdf (On-Demand PDF Receipt Generator for Settings) ────────
 
-exports.downloadInvoicePdf = onCall({ cors: true }, async (request) => {
+exports.generateDeveloperApiKey = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 5 }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
   const uid = request.auth.uid;
+  await enforceRateLimit(`generateDeveloperApiKey:${uid}`, 6, 3600);
+
+  const rawSecret = crypto.randomBytes(24).toString('hex');
+  const apiKey = `dc_live_${rawSecret}`;
+  const apiKeyHash = crypto.createHash('sha256').update(apiKey).digest('hex');
+
+  await ensureUserDoc(uid, request.auth.token);
+  await db.doc(`users/${uid}`).update({
+    apiKey,
+    apiKeyHash,
+    apiKeyCreatedAt: admin.firestore.FieldValue.serverTimestamp()
+  });
+
+  return { success: true, apiKey };
+});
+
+exports.downloadInvoicePdf = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 6 }, async (request) => {
+  if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
+  const uid = request.auth.uid;
+  await enforceRateLimit(`downloadInvoicePdf:${uid}`, 15, 3600);
   const userSnap = await db.doc(`users/${uid}`).get();
   if (!userSnap.exists) throw new HttpsError('not-found', 'User profile not found.');
 
@@ -1278,11 +1408,18 @@ exports.downloadInvoicePdf = onCall({ cors: true }, async (request) => {
 
 // ─── supportChat ──────────────────────────────────────────────────────────────
 
-exports.supportChat = onCall({ cors: true, memory: '512MiB' }, async (request) => {
-  const { message, history } = request.data;
-  if (!message || message.trim().length < 2) {
+exports.supportChat = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 6, memory: '512MiB' }, async (request) => {
+  const { message, history } = request.data || {};
+  if (!message || typeof message !== 'string' || message.trim().length < 2) {
     throw new HttpsError('invalid-argument', 'Please provide a message.');
   }
+  if (message.length > 800) {
+    throw new HttpsError('invalid-argument', 'Message is too long (maximum 800 characters).');
+  }
+  const ip = getClientIp(request.rawRequest);
+  const callerKey = request.auth?.uid ? `uid:${request.auth.uid}` : `ip:${ip}`;
+  await enforceRateLimit(`supportChat:${callerKey}`, 12, 600);
+  await enforceRateLimit(`supportChat:ip:${ip}`, 20, 600);
 
   const systemContext = `You are a friendly and knowledgeable customer support agent for DreamCoach Analytics, a web app built by Automation By Meir.
 
@@ -1297,8 +1434,10 @@ Be concise, warm, and helpful. If a user asks about a technical error, guide the
 
   const contents = [];
   if (history && Array.isArray(history)) {
-    history.forEach(h => {
-      contents.push({ role: h.role === 'model' ? 'model' : 'user', parts: [{ text: h.text }] });
+    history.slice(-6).forEach(h => {
+      if (h && typeof h.text === 'string') {
+        contents.push({ role: h.role === 'model' ? 'model' : 'user', parts: [{ text: h.text.slice(0, 800) }] });
+      }
     });
   }
   contents.push({ role: 'user', parts: [{ text: `${systemContext}\n\n---\nUser: ${message.trim()}` }] });
@@ -1425,8 +1564,9 @@ exports.monthlySummaryEmail = onSchedule({ schedule: '0 9 1 * *', timeZone: 'UTC
 
 // ─── Pro Feature: Extract Text from Docx ──────────────────────────────────────
 
-exports.extractTextFromDoc = onCall({ cors: true }, async (request) => {
+exports.extractTextFromDoc = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 5 }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
+  await enforceRateLimit(`extractTextFromDoc:${request.auth.uid}`, 15, 3600);
   
   const uid = request.auth.uid;
   const userSnap = await db.doc(`users/${uid}`).get();
@@ -1437,8 +1577,9 @@ exports.extractTextFromDoc = onCall({ cors: true }, async (request) => {
     throw new HttpsError('permission-denied', 'Uploading a doc file is a Pro feature.');
   }
 
-  const { fileBase64 } = request.data;
-  if (!fileBase64) throw new HttpsError('invalid-argument', 'No file provided.');
+  const { fileBase64 } = request.data || {};
+  if (!fileBase64 || typeof fileBase64 !== 'string') throw new HttpsError('invalid-argument', 'No file provided.');
+  if (fileBase64.length > 5 * 1024 * 1024) throw new HttpsError('invalid-argument', 'Document exceeds maximum size (3.5 MB).');
 
   try {
     const buffer = Buffer.from(fileBase64, 'base64');
@@ -1452,8 +1593,9 @@ exports.extractTextFromDoc = onCall({ cors: true }, async (request) => {
 
 // ─── Pro Feature: Email Dream Summary ─────────────────────────────────────────
 
-exports.emailDreamSummary = onCall({ cors: true }, async (request) => {
+exports.emailDreamSummary = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 5 }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
+  await enforceRateLimit(`emailDreamSummary:${request.auth.uid}`, 10, 3600);
 
   const uid = request.auth.uid;
   const userSnap = await db.doc(`users/${uid}`).get();
@@ -1464,11 +1606,14 @@ exports.emailDreamSummary = onCall({ cors: true }, async (request) => {
     throw new HttpsError('permission-denied', 'Emailing a dream summary is a Pro feature.');
   }
 
-  const { description, analysis, date } = request.data;
+  const { description, analysis, date } = request.data || {};
   const email = request.auth.token.email;
   
-  if (!email || !description || !analysis) {
+  if (!email || !description || !analysis || typeof description !== 'string' || typeof analysis !== 'string') {
     throw new HttpsError('invalid-argument', 'Missing details to send email.');
+  }
+  if (description.length > 10000 || analysis.length > 30000) {
+    throw new HttpsError('invalid-argument', 'Summary payload exceeds maximum length.');
   }
 
   try {
@@ -1522,15 +1667,16 @@ exports.emailDreamSummary = onCall({ cors: true }, async (request) => {
 
 // ─── askFollowUpQuestion ───────────────────────────────────────────────────────
 
-exports.askFollowUpQuestion = onCall({ cors: true }, async (request) => {
+exports.askFollowUpQuestion = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 8 }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
 
   const uid = request.auth.uid;
-  const { dreamId, question } = request.data;
+  const { dreamId, question } = request.data || {};
   
-  if (!dreamId || !question || question.trim().length < 2) {
-    throw new HttpsError('invalid-argument', 'Missing dream ID or question.');
+  if (!dreamId || !question || typeof question !== 'string' || question.trim().length < 2 || question.length > 1500) {
+    throw new HttpsError('invalid-argument', 'Please enter a valid question (2–1,500 characters).');
   }
+  await enforceRateLimit(`askFollowUpQuestion:${uid}`, 25, 3600);
 
   const dreamRef = db.doc(`dreams/${dreamId}`);
   const dreamSnap = await dreamRef.get();
@@ -1734,9 +1880,10 @@ async function callVertexJson(prompt, maxOutputTokens = 6144) {
 
 // ─── Tool 02: transcribeDreamAudio (3-Min Bedside Whisper Recorder) ───────────
 
-exports.transcribeDreamAudio = onCall({ cors: true, memory: '512MiB', timeoutSeconds: 120 }, async (request) => {
+exports.transcribeDreamAudio = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 8, memory: '512MiB', timeoutSeconds: 120 }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
   await assertProSubscriber(request.auth.uid, request.auth.token);
+  await enforceRateLimit(`transcribeDreamAudio:${request.auth.uid}`, 15, 3600);
 
   const { audioBase64, mimeType, language } = request.data || {};
   if (!audioBase64 || typeof audioBase64 !== 'string') {
@@ -1793,10 +1940,11 @@ exports.transcribeDreamAudio = onCall({ cors: true, memory: '512MiB', timeoutSec
 
 // ─── Tool 01: generateSymbolAtlas (Personal Symbol Atlas & Lucid Dream Sign) ──
 
-exports.generateSymbolAtlas = onCall({ cors: true, memory: '512MiB', timeoutSeconds: 120 }, async (request) => {
+exports.generateSymbolAtlas = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 8, memory: '512MiB', timeoutSeconds: 120 }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
   const uid = request.auth.uid;
   const { userRef, user } = await assertProSubscriber(uid, request.auth.token);
+  await enforceRateLimit(`generateSymbolAtlas:${uid}`, 12, 3600);
   const { language, forceRefresh } = request.data || {};
 
   const dreamsSnap = await db.collection('dreams')
@@ -1914,13 +2062,17 @@ Return STRICT JSON matching this exact schema:
 
 // ─── Tool 03A: gestaltDreamRoleplay (First-Person Symbol Dialogue) ────────────
 
-exports.gestaltDreamRoleplay = onCall({ cors: true, memory: '512MiB' }, async (request) => {
+exports.gestaltDreamRoleplay = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 8, memory: '512MiB' }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
   const uid = request.auth.uid;
   await assertProSubscriber(uid, request.auth.token);
+  await enforceRateLimit(`gestaltDreamRoleplay:${uid}`, 30, 3600);
 
   const { dreamId, symbolName, userMessage, action } = request.data || {};
   if (!dreamId) throw new HttpsError('invalid-argument', 'Missing dreamId.');
+  if ((symbolName && String(symbolName).length > 150) || (userMessage && String(userMessage).length > 1500)) {
+    throw new HttpsError('invalid-argument', 'Message exceeds maximum allowed length.');
+  }
 
   const dreamRef = db.doc(`dreams/${dreamId}`);
   const dreamSnap = await dreamRef.get();
@@ -1996,13 +2148,17 @@ ${isHe ? 'Output STRICT JSON in fluent, natural Hebrew:' : 'Output STRICT JSON i
 
 // ─── Tool 03B: generateDreamRescript (Clinical IRT Bedtime Re-Scripting) ──────
 
-exports.generateDreamRescript = onCall({ cors: true, memory: '512MiB' }, async (request) => {
+exports.generateDreamRescript = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 8, memory: '512MiB' }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
   const uid = request.auth.uid;
   await assertProSubscriber(uid, request.auth.token);
+  await enforceRateLimit(`generateDreamRescript:${uid}`, 20, 3600);
 
   const { dreamId, customDirection } = request.data || {};
   if (!dreamId) throw new HttpsError('invalid-argument', 'Missing dreamId.');
+  if (customDirection && String(customDirection).length > 800) {
+    throw new HttpsError('invalid-argument', 'Direction note is too long.');
+  }
 
   const dreamRef = db.doc(`dreams/${dreamId}`);
   const dreamSnap = await dreamRef.get();
@@ -2037,10 +2193,11 @@ ${isHe ? 'Return STRICT JSON in fluent, calm, natural Hebrew (present tense, fir
 
 // ─── Tool 04: generateDreamCompendium (Quarterly & Annual Dream Book Edition) ─
 
-exports.generateDreamCompendium = onCall({ cors: true, memory: '512MiB', timeoutSeconds: 120 }, async (request) => {
+exports.generateDreamCompendium = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 6, memory: '512MiB', timeoutSeconds: 120 }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
   const uid = request.auth.uid;
   const { userRef, user } = await assertProSubscriber(uid, request.auth.token);
+  await enforceRateLimit(`generateDreamCompendium:${uid}`, 10, 3600);
 
   const { period = 'quarter', language } = request.data || {};
   const now = new Date();

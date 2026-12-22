@@ -1,6 +1,64 @@
+# DreamCoach — Search Engine & Generative AI (GEO) Crawler Policy
+# Public essays, psychological guides, pricing, and /llms*.txt are explicitly open to search & AI answer engines.
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /admin/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+
 User-agent: *
 Allow: /
 Disallow: /admin/
-Disallow: /test-webhook.html
+Disallow: /dashboard.html
+Disallow: /he/dashboard.html
+Disallow: /settings.html
+Disallow: /he/settings.html
+Disallow: /analysis.html
+Disallow: /he/analysis.html
+Disallow: /compendium.html
+Disallow: /he/compendium.html
 
 Sitemap: https://www.dream-analytics.com/sitemap.xml

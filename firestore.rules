@@ -1,42 +1,309 @@
 rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: users
+// Document ID: {userId} (Firebase Auth UID)
+// Client-Writable Fields on Create:
+//   - email: string (required, <= 320 chars, empty or valid email) - Account email
+//   - displayName: string (required, <= 120 chars) - User display name
+//   - language: string (required, enum ['en', 'he']) - UI language preference
+//   - createdAt: timestamp (required, immutable) - Profile creation timestamp (client Date)
+//   - subscriptionStatus: string (optional on create, MUST equal 'free', immutable by client)
+//   - subscriptionId: null (optional on create, MUST equal null, immutable by client)
+//   - subscriptionExpiry: null (optional on create, MUST equal null, immutable by client)
+//   - monthlyUsage: number (optional on create, MUST equal 0, immutable by client)
+//   - monthlyUsageReset: string (optional on create, MUST equal '', immutable by client)
+//   - notificationsEnabled: bool (optional) - Push/notification opt-in flag
+//   - pushEnabled: bool (optional) - Native push preference flag
+//   - fcmToken: string | null (optional, <= 512 chars) - Device FCM push token
+// Client-Updatable Fields on Update:
+//   - displayName, language, notificationsEnabled, pushEnabled, fcmToken ONLY.
+// Server-Only Fields on users/{userId} (written exclusively via Admin SDK, immutable by client):
+//   - subscriptionStatus ('free' | 'pro_monthly' | 'pro_yearly'), subscriptionId,
+//     subscriptionExpiry, subscriptionCancelled, cancelledAt, monthlyUsage,
+//     monthlyUsageReset, apiKey, apiKeyHash, apiKeyPreview, apiKeyCreatedAt,
+//     symbolAtlas, symbolAtlasDreamCount, symbolAtlasUpdatedAt,
+//     latestCompendium, latestCompendiumUpdatedAt
+//
+// Subcollection: users/{userId}/invoices
+// Document ID: {invoiceId}
+// Fields: invoiceId, subscriptionId, planType, amount, currency, status, userName, userEmail, createdAt
+// Access: Read-only for authenticated owner when parent user doc exists; written only by Admin SDK.
+//
+// Subcollection: users/{userId}/monthlyVideos
+// Document ID: {monthKey}
+// Access: Server-only (Admin SDK). Denied to all clients.
+//
+// Collection: dreams
+// Document ID: {dreamId}
+// Fields:
+//   - userId: string (required, immutable, == request.auth.uid) - Owner UID
+//   - description: string (required, 1..15000 chars) - Dream narrative
+//   - dreamDate: string (optional, <= 32 chars) - ISO date string (YYYY-MM-DD)
+//   - name: string (optional, <= 120 chars) - Dreamer name snapshot
+//   - email: string (optional, <= 320 chars) - Dreamer email snapshot
+//   - timestamp: timestamp (optional) - Entry creation timestamp
+//   - wakingContext: map | null (optional) - Day-residue tags (<= 8 strings <= 60 chars),
+//     stressLevel (1..5), clarityLevel (1..5), note (<= 240 chars)
+// Server-Only Fields on dreams/{dreamId} (forbidden on client create; client update is disabled):
+//   - analysis, imageUrl, videoUrl, videoStatus, followUps, gestaltDialogue, irtScript
+//
+// Collection: config
+// Document ID: {doc} ('paypal' holds public PayPal subscription plan IDs)
+// Access: Authenticated read allowed ONLY for doc == 'paypal'; writes denied.
+//
+// Server-Only Internal Collections (all client reads & writes explicitly denied):
+//   - social_posts/{postId}
+//   - social_topic_ledger/{docId}
+//   - rate_limits/{docId}
+//   - coupons/{code}
+//   - api_keys/{key}
+//   - veo_cache/{cacheKey}
+//
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function isAuth() {
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
       return request.auth != null;
     }
 
-    function isOwner(uid) {
-      return request.auth.uid == uid;
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
     }
 
-    // Users: read own doc; client cannot write subscription fields
+    function isDocOwner() {
+      return isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+
+    function uidUnchanged() {
+      return !('userId' in request.resource.data)
+        || request.resource.data.userId == request.auth.uid;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() <= 320
+        && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // ===============================================================
+    // Domain Validators (Applied across create and update)
+    // ===============================================================
+
+    // Validates user profile field types and size bounds (called on BOTH create and update)
+    function isValidUserProfile(data) {
+      return (!('email' in data)
+          || (data.email is string && data.email.size() <= 320 && (data.email == '' || isValidEmail(data.email))))
+        && (!('displayName' in data)
+          || (data.displayName is string && data.displayName.size() <= 120))
+        && (!('language' in data)
+          || (data.language is string && data.language in ['en', 'he']))
+        && (!('notificationsEnabled' in data)
+          || (data.notificationsEnabled is bool))
+        && (!('pushEnabled' in data)
+          || (data.pushEnabled is bool))
+        && (!('fcmToken' in data)
+          || data.fcmToken == null
+          || (data.fcmToken is string && data.fcmToken.size() <= 512))
+        && (!('createdAt' in data)
+          || (data.createdAt is timestamp));
+    }
+
+    // Ensures client-created user profiles cannot self-assign Pro tiers or non-zero quota state
+    function hasSafeInitialBillingState(data) {
+      return (!('subscriptionStatus' in data) || data.subscriptionStatus == 'free')
+        && (!('subscriptionId' in data) || data.subscriptionId == null)
+        && (!('subscriptionExpiry' in data) || data.subscriptionExpiry == null)
+        && (!('monthlyUsage' in data) || (data.monthlyUsage is number && data.monthlyUsage == 0))
+        && (!('monthlyUsageReset' in data) || (data.monthlyUsageReset is string && data.monthlyUsageReset == ''));
+    }
+
+    // Deep inspection of optional wakingContext tags list (max 8 string tags, <= 60 chars each)
+    function isValidWakingTags(tags) {
+      return tags is list
+        && tags.size() <= 8
+        && (tags.size() <= 0 || (tags[0] is string && tags[0].size() <= 60))
+        && (tags.size() <= 1 || (tags[1] is string && tags[1].size() <= 60))
+        && (tags.size() <= 2 || (tags[2] is string && tags[2].size() <= 60))
+        && (tags.size() <= 3 || (tags[3] is string && tags[3].size() <= 60))
+        && (tags.size() <= 4 || (tags[4] is string && tags[4].size() <= 60))
+        && (tags.size() <= 5 || (tags[5] is string && tags[5].size() <= 60))
+        && (tags.size() <= 6 || (tags[6] is string && tags[6].size() <= 60))
+        && (tags.size() <= 7 || (tags[7] is string && tags[7].size() <= 60));
+    }
+
+    function isValidWakingContext(wc) {
+      return wc is map
+        && wc.keys().hasOnly(['tags', 'stressLevel', 'clarityLevel', 'note'])
+        && (!('tags' in wc) || isValidWakingTags(wc.tags))
+        && (!('stressLevel' in wc) || wc.stressLevel == null || (wc.stressLevel is number && wc.stressLevel >= 1 && wc.stressLevel <= 5))
+        && (!('clarityLevel' in wc) || wc.clarityLevel == null || (wc.clarityLevel is number && wc.clarityLevel >= 1 && wc.clarityLevel <= 5))
+        && (!('note' in wc) || (wc.note is string && wc.note.size() <= 240));
+    }
+
+    // Validates client-created dream entries (forbids server-generated analysis/media fields)
+    function isValidDreamData(data) {
+      return hasOnlyAllowedFields(['userId', 'description', 'dreamDate', 'name', 'email', 'timestamp', 'wakingContext'])
+        && hasRequiredFields(['userId', 'description'])
+        && !('analysis' in data)
+        && data.userId is string
+        && data.userId.size() <= 128
+        && data.description is string
+        && data.description.size() >= 1
+        && data.description.size() <= 15000
+        && (!('dreamDate' in data) || (data.dreamDate is string && data.dreamDate.size() <= 32))
+        && (!('name' in data) || (data.name is string && data.name.size() <= 120))
+        && (!('email' in data) || (data.email is string && data.email.size() <= 320 && (data.email == '' || isValidEmail(data.email))))
+        && (!('timestamp' in data) || (data.timestamp is timestamp))
+        && (!('wakingContext' in data) || data.wakingContext == null || isValidWakingContext(data.wakingContext));
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Users: strict owner-only access; zero client write access to billing, quota, or API key fields
     match /users/{userId} {
-      allow read: if isAuth() && isOwner(userId);
-      allow create: if isAuth() && isOwner(userId);
-      allow update: if isAuth() && isOwner(userId)
-        && !request.resource.data.diff(resource.data).affectedKeys()
-            .hasAny(['subscriptionStatus', 'subscriptionId', 'subscriptionExpiry',
-                     'monthlyUsage', 'monthlyUsageReset']);
+      allow read: if isOwner(userId);
+
+      allow create: if isOwner(userId)
+        && hasOnlyAllowedFields([
+          'email',
+          'displayName',
+          'language',
+          'subscriptionStatus',
+          'subscriptionId',
+          'subscriptionExpiry',
+          'monthlyUsage',
+          'monthlyUsageReset',
+          'notificationsEnabled',
+          'pushEnabled',
+          'fcmToken',
+          'createdAt'
+        ])
+        && hasRequiredFields(['email', 'displayName', 'language', 'createdAt'])
+        && isValidUserProfile(request.resource.data)
+        && hasSafeInitialBillingState(request.resource.data);
+
+      allow update: if isOwner(userId)
+        && areImmutableFieldsUnchanged([
+          'subscriptionStatus',
+          'subscriptionId',
+          'subscriptionExpiry',
+          'subscriptionCancelled',
+          'cancelledAt',
+          'monthlyUsage',
+          'monthlyUsageReset',
+          'apiKey',
+          'apiKeyHash',
+          'apiKeyPreview',
+          'apiKeyCreatedAt',
+          'symbolAtlas',
+          'symbolAtlasDreamCount',
+          'symbolAtlasUpdatedAt',
+          'latestCompendium',
+          'latestCompendiumUpdatedAt',
+          'createdAt',
+          'email'
+        ])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName',
+          'language',
+          'notificationsEnabled',
+          'pushEnabled',
+          'fcmToken'
+        ])
+        && (!('displayName' in resource.data) || 'displayName' in request.resource.data)
+        && (!('language' in resource.data) || 'language' in request.resource.data)
+        && isValidUserProfile(request.resource.data);
+
+      // Required for client-side account deletion in settings.html / he/settings.html
+      allow delete: if isOwner(userId);
+
+      // Invoices subcollection: owner read-only (if parent profile exists); written exclusively by server
+      match /invoices/{invoiceId} {
+        allow read: if isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow write: if false;
+      }
+
+      // Monthly recap video tracking: server-only
+      match /monthlyVideos/{monthKey} {
+        allow read, write: if false;
+      }
     }
 
-    // Dreams: flat collection, userId field used for ownership
+    // Dreams: flat collection scoped by userId; created/enriched by Admin SDK, read/deleted by owner
     match /dreams/{dreamId} {
-      allow read: if isAuth() && resource.data.userId == request.auth.uid;
-      allow create: if isAuth()
+      allow read: if isDocOwner();
+
+      allow create: if isAuthenticated()
+        && uidUnchanged()
         && request.resource.data.userId == request.auth.uid
-        && !('analysis' in request.resource.data);
-      allow delete: if isAuth() && resource.data.userId == request.auth.uid;
+        && isValidDreamData(request.resource.data);
+
+      allow update: if false;
+
+      allow delete: if isDocOwner();
     }
 
-    // App config (plan IDs, etc.) — read-only for all authenticated users
+    // App configuration: authenticated clients may only read config/paypal; all writes denied
     match /config/{doc} {
-      allow read: if isAuth();
+      allow read: if isAuthenticated() && doc == 'paypal';
+      allow write: if false;
     }
 
-    // Social posts log — read-only for authenticated users (admin dashboard)
+    // Internal / Server-Only Collections (Admin SDK only)
     match /social_posts/{postId} {
-      allow read: if isAuth();
+      allow read, write: if false;
+    }
+
+    match /social_topic_ledger/{docId} {
+      allow read, write: if false;
+    }
+
+    match /rate_limits/{docId} {
+      allow read, write: if false;
+    }
+
+    match /coupons/{code} {
+      allow read, write: if false;
+    }
+
+    match /api_keys/{key} {
+      allow read, write: if false;
+    }
+
+    match /veo_cache/{cacheKey} {
+      allow read, write: if false;
+    }
+
+    // Explicit root default-deny fallback for all other paths
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

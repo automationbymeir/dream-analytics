@@ -1,13 +1,21 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
-    // Dream images are publicly readable (no auth needed to display them)
+    // Generated dream illustrations (written exclusively by Cloud Functions Admin SDK)
     match /dream-images/{allPaths=**} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if false;
     }
+
+    // Social Reel/Short temporary render plates & TTS audio (written exclusively by Admin SDK)
+    match /social-renders/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Default deny all direct client reads and writes on every other path
     match /{allPaths=**} {
-      allow read, write: if request.auth != null;
+      allow read, write: if false;
     }
   }
 }

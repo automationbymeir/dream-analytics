@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Rubik:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="stylesheet" href="/css/tailwind.min.css?v=10"/>
   <link rel="stylesheet" href="/css/dreamcoach.css?v=9"/>
   <link rel="expect" href="#main-content" blocking="render"/>
 </head>
@@ -438,13 +438,18 @@
     });
 
     async function performGenerateKey() {
-      const newKey = 'dc_live_' + crypto.randomUUID().replace(/-/g, '') + Math.random().toString(36).substring(2, 8);
+      const btn = document.getElementById('generateApiBtn');
+      if (btn) btn.disabled = true;
       try {
-        await updateDoc(doc(db, 'users', currentUser.uid), { apiKey: newKey });
+        const genFn = httpsCallable(fns, 'generateDeveloperApiKey');
+        const res = await genFn({});
+        const newKey = res.data?.apiKey || '';
         document.getElementById('apiKeyValue').value = newKey;
         showToast('מפתח API חדש הופק בהצלחה!', 'success');
       } catch (err) {
-        showToast('שגיאה בהפקת מפתח API: ' + err.message, 'error');
+        showToast('שגיאה בהפקת מפתח API: ' + (err.message || err), 'error');
+      } finally {
+        if (btn) btn.disabled = false;
       }
     }
 
