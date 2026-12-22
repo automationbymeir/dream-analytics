@@ -185,7 +185,13 @@
               </div>
 
               <div class="space-y-2">
-                <span class="font-mono-meta text-[#6C768C] block">INITIAL PSYCHOLOGICAL INSIGHT</span>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono-meta text-[#6C768C] block">INITIAL PSYCHOLOGICAL INSIGHT</span>
+                  <button type="button" onclick="shareTeaserStoryCard()" class="dc-lang-btn !min-h-[30px] !py-1 !px-3 !text-xs !border-[#2E466E]/30 !text-[#2E466E] cursor-pointer">
+                    <span class="material-symbols-outlined text-sm" aria-hidden="true">ios_share</span>
+                    <span>9:16 Story Card</span>
+                  </button>
+                </div>
                 <p id="teaser-insight" class="text-base text-[#111420] leading-relaxed m-0 font-medium"></p>
               </div>
 
@@ -1179,6 +1185,18 @@
         rawAnalysis: lastRawAnalysis || document.getElementById('analysisText')?.innerText || '',
         imageUrl: lastImageUrl || document.getElementById('resultImageEl')?.src || '',
         dreamDate: lastDreamDate,
+        isHe: false,
+        showToast
+      });
+    };
+
+    window.shareTeaserStoryCard = function() {
+      const ins = document.getElementById('teaser-insight')?.textContent || '';
+      const q = document.getElementById('teaser-question')?.textContent || '';
+      openDreamShareCardModal({
+        rawAnalysis: `${ins}\n\n${q}`,
+        imageUrl: '/img/surreal-dawn-horizon.jpg',
+        dreamDate: new Date().toISOString().slice(0, 10),
         isHe: false,
         showToast
       });
