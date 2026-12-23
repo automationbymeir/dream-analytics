@@ -46,8 +46,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Rubik:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="/css/tailwind.min.css?v=10"/>
-  <link rel="stylesheet" href="/css/dreamcoach.css?v=9"/>
+  <link rel="stylesheet" href="/css/tailwind.min.css?v=12"/>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=12"/>
   <link rel="expect" href="#main-content" blocking="render"/>
   <style>
     #paypal-monthly-btn iframe, #paypal-yearly-btn iframe { border-radius: 0.75rem !important; }
@@ -345,7 +345,7 @@
     import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
     import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
     import { isPro } from '/js/auth.js';
-    import { showToast } from '/js/ui-shell.js?v=10';
+    import { showToast } from '/js/ui-shell.js?v=12';
 
     let MONTHLY_PLAN_ID = 'P-1GD73035X2279093SNHNJPZA';
     let YEARLY_PLAN_ID  = 'P-53V92962U66334250NHNJPZA';
@@ -495,6 +495,6 @@
       }
     };
   </script>
-  <script src="/js/native-overrides.js"></script>
+  <script src="/js/native-overrides.js?v=12"></script>
 </body>
 </html>

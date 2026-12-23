@@ -47,8 +47,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="/css/tailwind.min.css?v=10"/>
-  <link rel="stylesheet" href="/css/dreamcoach.css?v=9"/>
+  <link rel="stylesheet" href="/css/tailwind.min.css?v=12"/>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=12"/>
   <link rel="expect" href="#hero-stage" blocking="render"/>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
@@ -854,8 +854,8 @@
     import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
     import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
     import { isPro } from '/js/auth.js';
-    import { showToast, formatAnalysisHTML } from '/js/ui-shell.js?v=11';
-    import { mountBedsideWhisperRecorder, mountDayResidueBridge } from '/js/pro-suite.js?v=9';
+    import { showToast, formatAnalysisHTML } from '/js/ui-shell.js?v=12';
+    import { mountBedsideWhisperRecorder, mountDayResidueBridge } from '/js/pro-suite.js?v=12';
     import { openDreamShareCardModal } from '/js/dream-share-card.js?v=11';
 
     initSurrealHorizon('surreal-horizon-canvas');
@@ -1242,6 +1242,6 @@
       });
     };
   </script>
-  <script src="/js/native-overrides.js"></script>
+  <script src="/js/native-overrides.js?v=12"></script>
 </body>
 </html>
