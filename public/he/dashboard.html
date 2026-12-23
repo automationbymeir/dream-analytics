@@ -401,8 +401,10 @@
       document.getElementById('statMonth').textContent = monthSnap.data().count;
 
       if (isPro(userData)) {
-        document.getElementById('statPlan').textContent =
-          userData.subscriptionStatus === 'pro_yearly' ? 'Pro שנתי' : 'Pro חודשי';
+        const isLifetime = String(userData.subscriptionId || '').startsWith('coupon:') && !userData.subscriptionExpiry;
+        document.getElementById('statPlan').textContent = isLifetime
+          ? 'Pro לכל החיים'
+          : (userData.subscriptionStatus === 'pro_yearly' ? 'Pro שנתי' : 'Pro חודשי');
         document.getElementById('proUnlimitedLabel').classList.remove('hidden');
       } else {
         document.getElementById('statPlan').textContent = 'חינמי';

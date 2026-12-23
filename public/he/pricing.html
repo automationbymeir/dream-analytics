@@ -352,10 +352,26 @@
     let currentUser = null;
 
     window.promptLoginForPlan = function() {
-      sessionStorage.setItem('returnUrl', '/he/pricing.html');
+      const typedCoupon = (document.getElementById('couponInput')?.value || '').trim().toUpperCase();
+      const qs = typedCoupon ? `?coupon=${encodeURIComponent(typedCoupon)}` : location.search;
+      sessionStorage.setItem('returnUrl', '/he/pricing.html' + qs);
       const modal = document.getElementById('loginModal');
       if (modal && !modal.open) modal.showModal();
     };
+
+    // Auto-open & pre-fill promo code when arriving via ?coupon=CODE gift link
+    (function prefillCouponFromQuery() {
+      const urlCode = new URLSearchParams(location.search).get('coupon');
+      if (!urlCode) return;
+      const inp = document.getElementById('couponInput');
+      if (!inp) return;
+      inp.value = urlCode.trim().toUpperCase();
+      const det = inp.closest('details');
+      if (det) {
+        det.open = true;
+        setTimeout(() => det.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+      }
+    })();
 
     async function loadPlanIdsWithTimeout() {
       try {
@@ -482,7 +498,7 @@
       msg.classList.add('hidden');
       try {
         const fn = httpsCallable(fns, 'redeemCoupon');
-        const res = await fn({ code });
+        const res = await fn({ code, lang: 'he' });
         msg.textContent = res.data.message || 'גישת Pro הופעלה בהצלחה!';
         msg.className = 'text-sm font-medium text-[#2B5C6B]';
         showToast('הקופון מומש בהצלחה! ברוכים הבאים ל-Pro.', 'success');

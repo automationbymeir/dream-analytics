@@ -1261,7 +1261,13 @@ exports.redeemCoupon = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 5 }, async 
     }
 
     const userData = userSnap.exists ? userSnap.data() : {};
-    if (['pro_monthly', 'pro_yearly'].includes(userData.subscriptionStatus)) {
+    const isLifetimeCoupon = coupon.lifetime === true;
+    const alreadyLifetime =
+      ['pro_monthly', 'pro_yearly'].includes(userData.subscriptionStatus) &&
+      String(userData.subscriptionId || '').startsWith('coupon:') &&
+      !userData.subscriptionExpiry;
+
+    if (alreadyLifetime || (!isLifetimeCoupon && ['pro_monthly', 'pro_yearly'].includes(userData.subscriptionStatus))) {
       throw new HttpsError('already-exists', 'You already have an active Pro subscription.');
     }
     const redeemedList = Array.isArray(userData.redeemedCoupons) ? userData.redeemedCoupons : [];
@@ -1269,25 +1275,42 @@ exports.redeemCoupon = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 5 }, async 
       throw new HttpsError('already-exists', 'You have already redeemed this coupon.');
     }
 
-    const days = Math.min(366, Math.max(1, Number(coupon.days) || 30));
-    const expiry = new Date();
-    expiry.setDate(expiry.getDate() + days);
+    let subStatus = 'pro_monthly';
+    let subExpiry = null;
+    let defaultLabel = 'Lifetime DreamCoach Pro';
+
+    if (!isLifetimeCoupon) {
+      const days = Math.min(3660, Math.max(1, Number(coupon.days) || 30));
+      const expiry = new Date();
+      expiry.setDate(expiry.getDate() + days);
+      subExpiry = admin.firestore.Timestamp.fromDate(expiry);
+      defaultLabel = `${days}-day Pro access`;
+    } else {
+      subStatus = 'pro_yearly';
+      subExpiry = null;
+    }
 
     tx.update(couponRef, {
       usedCount: admin.firestore.FieldValue.increment(1),
       lastRedeemedAt: admin.firestore.FieldValue.serverTimestamp()
     });
     tx.set(userRef, {
-      subscriptionStatus: 'pro_monthly',
+      subscriptionStatus: subStatus,
       subscriptionId: `coupon:${code}`,
-      subscriptionExpiry: admin.firestore.Timestamp.fromDate(expiry),
+      subscriptionExpiry: subExpiry,
       redeemedCoupons: admin.firestore.FieldValue.arrayUnion(code)
     }, { merge: true });
 
-    return coupon.label || `${days}-day Pro access`;
+    const isHeUser = request.data?.lang === 'he' || userData.language === 'he';
+    if (isHeUser && coupon.labelHe) return { label: coupon.labelHe, he: true };
+    return { label: coupon.label || defaultLabel, he: isHeUser };
   });
 
-  return { success: true, message: `${resultLabel} activated! Enjoy DreamCoach Pro.` };
+  const msg = resultLabel.he
+    ? `${resultLabel.label} הופעלה בהצלחה! תהני מכל כלי DreamCoach Pro.`
+    : `${resultLabel.label} activated! Enjoy DreamCoach Pro.`;
+
+  return { success: true, message: msg };
 });
 
 // ─── sendWelcomeEmail ─────────────────────────────────────────────────────────

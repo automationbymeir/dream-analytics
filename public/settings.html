@@ -374,15 +374,21 @@
       }
 
       if (isPro(userData)) {
+        const isLifetime = String(userData.subscriptionId || '').startsWith('coupon:') && !userData.subscriptionExpiry;
         document.getElementById('planBadge').innerHTML =
-          '<span class="px-3 py-1 rounded-full bg-[#2E466E]/12 border border-[#2E466E]/40 text-[#2E466E] text-xs font-bold uppercase tracking-wider">PRO</span>';
-        document.getElementById('planName').textContent =
-          userData.subscriptionStatus === 'pro_yearly' ? 'Architect — Yearly ($192/yr)' : 'Voyager — Monthly ($20/mo)';
+          '<span class="px-3 py-1 rounded-full bg-[#2E466E]/12 border border-[#2E466E]/40 text-[#2E466E] text-xs font-bold uppercase tracking-wider">' + (isLifetime ? 'PRO LIFETIME' : 'PRO') + '</span>';
+        document.getElementById('planName').textContent = isLifetime
+          ? 'DreamCoach Pro — Lifetime Access'
+          : (userData.subscriptionStatus === 'pro_yearly' ? 'Architect — Yearly ($192/yr)' : 'Voyager — Monthly ($20/mo)');
         document.getElementById('planDetail').textContent = 'Unlimited dream interpretations, cinematic reels & longitudinal pattern lab.';
         document.getElementById('proPanel').classList.remove('hidden');
         document.getElementById('freeUsagePanel').classList.add('hidden');
         document.getElementById('subId').textContent = userData.subscriptionId || '—';
-        if (userData.subscriptionExpiry?.toDate) {
+        if (isLifetime) {
+          document.getElementById('subExpiry').textContent = 'Lifetime (Never Expires)';
+          document.getElementById('downloadReceiptBtn')?.classList.add('hidden');
+          document.getElementById('cancelSubBtn')?.classList.add('hidden');
+        } else if (userData.subscriptionExpiry?.toDate) {
           document.getElementById('subExpiry').textContent = userData.subscriptionExpiry
             .toDate()
             .toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });

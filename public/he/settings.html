@@ -375,15 +375,21 @@
       }
 
       if (isPro(userData)) {
+        const isLifetime = String(userData.subscriptionId || '').startsWith('coupon:') && !userData.subscriptionExpiry;
         document.getElementById('planBadge').innerHTML =
-          '<span class="px-3 py-1 rounded-full bg-[#2E466E]/12 border border-[#2E466E]/40 text-[#2E466E] text-xs font-bold">PRO</span>';
-        document.getElementById('planName').textContent =
-          userData.subscriptionStatus === 'pro_yearly' ? 'מסלול Pro שנתי ($192 לשנה)' : 'מסלול Pro חודשי ($20 לחודש)';
+          '<span class="px-3 py-1 rounded-full bg-[#2E466E]/12 border border-[#2E466E]/40 text-[#2E466E] text-xs font-bold">' + (isLifetime ? 'PRO לכל החיים' : 'PRO') + '</span>';
+        document.getElementById('planName').textContent = isLifetime
+          ? 'מסלול DreamCoach Pro — גישה לכל החיים'
+          : (userData.subscriptionStatus === 'pro_yearly' ? 'מסלול Pro שנתי ($192 לשנה)' : 'מסלול Pro חודשי ($20 לחודש)');
         document.getElementById('planDetail').textContent = 'ניתוחי חלומות ללא הגבלה, סרטוני המחשה ומעבדת דפוסים רב-חודשית.';
         document.getElementById('proPanel').classList.remove('hidden');
         document.getElementById('freeUsagePanel').classList.add('hidden');
         document.getElementById('subId').textContent = userData.subscriptionId || '—';
-        if (userData.subscriptionExpiry?.toDate) {
+        if (isLifetime) {
+          document.getElementById('subExpiry').textContent = 'לכל החיים (ללא תאריך תפוגה)';
+          document.getElementById('downloadReceiptBtn')?.classList.add('hidden');
+          document.getElementById('cancelSubBtn')?.classList.add('hidden');
+        } else if (userData.subscriptionExpiry?.toDate) {
           document.getElementById('subExpiry').textContent = userData.subscriptionExpiry
             .toDate()
             .toLocaleDateString('he-IL', { year: 'numeric', month: 'long', day: 'numeric' });
