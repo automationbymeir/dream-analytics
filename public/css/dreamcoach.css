@@ -769,12 +769,34 @@ textarea:-webkit-autofill {
   color: var(--brass-bright);
 }
 
+@media (max-width: 639px) {
+  .dc-header-inner {
+    padding: 0.62rem 0.85rem;
+    gap: 0.5rem;
+  }
+  .dc-brand {
+    gap: 0.42rem;
+  }
+  .dc-brand-logo {
+    inline-size: 1.82rem;
+    block-size: 1.82rem;
+  }
+  .dc-brand-text {
+    font-size: 1.1rem;
+  }
+  .dc-menu-pill,
+  .dc-lang-btn {
+    min-block-size: 34px;
+    padding: 0.28rem 0.66rem;
+  }
+}
+
 .dc-desktop-only {
   display: none !important;
 }
 
 @media (min-width: 900px) {
-  .dc-desktop-only {
+  .dc-desktop-only:not([hidden]):not(.hidden) {
     display: inline-flex !important;
   }
 }
@@ -1132,4 +1154,10 @@ details.dc-accordion[open]::details-content {
   color: var(--brass);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Guarantee hidden utility / attribute always wins over component display rules (.btn-gold, etc.) */
+[hidden],
+.hidden {
+  display: none !important;
 }

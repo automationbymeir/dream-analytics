@@ -465,7 +465,7 @@ function mountHeaderAndFooter() {
             <span id="dc-user-chip" class="px-3 py-1 rounded-full bg-[#111420]/5 border border-[#111420]/12 !text-[11px] font-medium text-[#111420] max-w-[130px] truncate hidden xl:inline-block"></span>
             <button type="button" id="dc-logout-btn" class="dc-lang-btn hover:!text-[#111420] hover:!border-[#111420] cursor-pointer">
               <span class="material-symbols-outlined text-base" aria-hidden="true">logout</span>
-              <span class="hidden sm:inline">${dict.signOut}</span>
+              <span>${dict.signOut}</span>
             </button>
           </div>
         </div>
@@ -570,7 +570,7 @@ function mountHeaderAndFooter() {
       toggleVis(guestLinks, !isLogged);
       toggleVis(userLinks, isLogged);
       toggleVis(guestActions, !isLogged, 'dc-desktop-only');
-      toggleVis(userActions, isLogged, 'inline-flex');
+      toggleVis(userActions, isLogged, 'dc-desktop-only');
       toggleVis(mGuestLinks, !isLogged);
       toggleVis(mUserLinks, isLogged);
       toggleVis(mGuestCta, !isLogged, 'flex');

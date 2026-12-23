@@ -7,7 +7,7 @@
 
 const STRINGS = {
   he: {
-    whisperBtn: 'הקלטת לילה רציפה (3 דק׳)',
+    whisperBtn: 'הקלטה רציפה (3 דק׳)',
     whisperStop: 'סיום ותמלול',
     whisperTranscribing: 'מתמלל ומנקה הקלטה…',
     whisperReadyToast: 'הקלטת הבוקר תומללה ונוספה לסיפור החלום.',
@@ -128,7 +128,7 @@ export function mountBedsideWhisperRecorder({
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.id = 'proWhisperBtn';
-  btn.className = 'px-3.5 py-1.5 rounded-full bg-[#2E466E]/10 border border-[#2E466E]/30 text-[#2E466E] hover:bg-[#2E466E]/18 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer';
+  btn.className = 'px-3.5 py-1.5 rounded-full bg-[#2E466E]/10 border border-[#2E466E]/30 text-[#2E466E] hover:bg-[#2E466E]/18 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer';
   btn.innerHTML = `
     <span class="material-symbols-outlined text-base" id="proWhisperIcon" aria-hidden="true">graphic_eq</span>
     <span id="proWhisperLabel">${t.whisperBtn}</span>
