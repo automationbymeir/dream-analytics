@@ -5,6 +5,9 @@
 // 3. Interactive First-Person Gestalt Symbol Dialogue -> gestaltDreamRoleplay
 // 4. Clinical IRT 60-Second Bedtime Recurring Dream Re-Scripting -> generateDreamRescript
 
+const IS_NATIVE_CAP = () =>
+  Boolean(window.Capacitor && (window.Capacitor.isNative || window.Capacitor.isNativePlatform?.()));
+
 const STRINGS = {
   he: {
     whisperBtn: 'הקלטה רציפה (3 דק׳)',
@@ -12,6 +15,7 @@ const STRINGS = {
     whisperTranscribing: 'מתמלל ומנקה הקלטה…',
     whisperReadyToast: 'הקלטת הבוקר תומללה ונוספה לסיפור החלום.',
     whisperProToast: 'הקלטת לילה רציפה עד 3 דקות זמינה למנויי Pro. <a href="/he/pricing.html" class="underline font-bold">לשדרוג ←</a>',
+    whisperNativeToast: 'הקלטה רציפה של 3 דקות זמינה בחשבונות הסטודיו המורחב. ניתן להשתמש בהקלטה הקולית הרגילה.',
     whisperMicErr: 'לא ניתן היה לגשת למיקרופון בדפדפן זה.',
     whisperHint: 'הקלטה רציפה ללא ניתוק בעצירות מחשבה · ניקוי ותמלול אוטומטי',
     bridgeSummary: 'גשר "שאריות היום" למציאות (אופציונלי · 5 שניות)',
@@ -63,6 +67,7 @@ const STRINGS = {
     whisperTranscribing: 'Transcribing audio…',
     whisperReadyToast: 'Morning whisper transcribed into your dream entry.',
     whisperProToast: '3-minute continuous bedside recording is a Pro tool. <a href="/pricing.html" class="underline font-bold">Upgrade →</a>',
+    whisperNativeToast: '3-minute continuous recording is part of Extended Studio. Standard Voice Dictation is available right beside it.',
     whisperMicErr: 'Could not access your microphone in this browser.',
     whisperHint: 'Continuous 3-minute audio memo that never cuts off during morning pauses',
     bridgeSummary: 'Day-Residue & Waking Context Bridge (Optional · 5 sec)',
@@ -172,7 +177,11 @@ export function mountBedsideWhisperRecorder({
 
   btn.addEventListener('click', async () => {
     if (!getIsPro || !getIsPro()) {
-      showToast(t.whisperProToast, 'warning', { trustedHTML: true });
+      if (IS_NATIVE_CAP()) {
+        showToast(t.whisperNativeToast, 'info');
+      } else {
+        showToast(t.whisperProToast, 'warning', { trustedHTML: true });
+      }
       return;
     }
     if (mediaRecorder && mediaRecorder.state === 'recording') {
@@ -639,9 +648,11 @@ export function mountDreamModalProTools({
   return {
     syncForDream(dream) {
       const proActive = Boolean(getIsPro && getIsPro());
-      proWrap.querySelector('#gestaltLockedBox').classList.toggle('hidden', proActive);
+      // Inside native iOS/Android wrapper, hide locked Pro upsell cards completely for non-Pro accounts (Apple Guideline 3.1.1)
+      proWrap.classList.toggle('hidden', IS_NATIVE_CAP() && !proActive);
+      proWrap.querySelector('#gestaltLockedBox').classList.toggle('hidden', proActive || IS_NATIVE_CAP());
       proWrap.querySelector('#gestaltInteractiveBox').classList.toggle('hidden', !proActive);
-      proWrap.querySelector('#irtLockedBox').classList.toggle('hidden', proActive);
+      proWrap.querySelector('#irtLockedBox').classList.toggle('hidden', proActive || IS_NATIVE_CAP());
       proWrap.querySelector('#irtInteractiveBox').classList.toggle('hidden', !proActive);
 
       // Waking context badges
