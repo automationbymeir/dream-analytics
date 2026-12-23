@@ -22,6 +22,8 @@ functions/dreamcoach_yt_tokens.json
 video-generator/
 android/
 public/_social-preview/
+play-store-assets/
+google-play-upload/
 
 # Claude Code
 .claude/

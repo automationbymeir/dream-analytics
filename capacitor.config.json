@@ -1,12 +1,14 @@
 {
   "appId": "com.automationbymeir.dreamanalytics",
-  "appName": "Dream Analytics",
+  "appName": "DreamCoach",
   "webDir": "public",
   "server": {
     "url": "https://dreamanalysis-39322.web.app",
-    "cleartext": true,
+    "cleartext": false,
     "allowNavigation": [
-      "dreamanalysis-39322.web.app"
+      "dreamanalysis-39322.web.app",
+      "www.dream-analytics.com",
+      "dream-analytics.com"
     ]
   },
   "plugins": {
