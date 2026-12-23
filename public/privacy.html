@@ -95,8 +95,8 @@
       <h2>3. Cloud Storage &amp; Security</h2>
       <p>Your journal is stored on <strong>Google Firebase (Cloud Firestore &amp; Cloud Storage)</strong>. Access is strictly isolated by Firebase Security Rules so that each authenticated user can read and manage only their own dream entries. All data is encrypted in transit via HTTPS/TLS and encrypted at rest.</p>
 
-      <h2>4. AI Processing</h2>
-      <p>Dream descriptions submitted for interpretation are processed via <strong>Google Cloud / Gemini APIs</strong> solely to generate your requested analysis and artwork. Under paid API data-governance terms, your private prompts are not used to train public foundation models.</p>
+      <h2>4. AI Processing &amp; Voice Dictation</h2>
+      <p>When you request a dream reflection or tap Voice Dictation, only your dream narrative text, optional waking context tags, and (if initiated by you) voice dictation audio are transmitted over encrypted HTTPS to <strong>Google Cloud / Google Gemini APIs</strong> via our secure Firebase backend, strictly to transcribe your voice memo into text and generate your requested psychological reflection and dream artwork. Raw voice audio is processed transiently for transcription and is never permanently stored. Your email address, password, and account identifiers are never shared with the AI model. Under paid enterprise API data-governance terms, your private dream content and voice audio are never used to train public foundation models or for advertising.</p>
 
       <h2>5. Data Sharing</h2>
       <p>We never sell, rent, or trade your personal information or dream content to advertisers or data brokers. Data is shared strictly with essential infrastructure providers:</p>
@@ -132,6 +132,6 @@
   <footer class="dc-footer"></footer>
 
   <script type="module" src="/js/ui-shell.js?v=12"></script>
-  <script src="/js/native-overrides.js?v=13"></script>
+  <script src="/js/native-overrides.js?v=14"></script>
 </body>
 </html>

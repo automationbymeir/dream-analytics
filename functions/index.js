@@ -1881,16 +1881,26 @@ async function callVertexJson(prompt, maxOutputTokens = 6144) {
 // ─── Tool 02: transcribeDreamAudio (3-Min Bedside Whisper Recorder) ───────────
 
 exports.transcribeDreamAudio = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 8, memory: '512MiB', timeoutSeconds: 120 }, async (request) => {
-  if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
-  await assertProSubscriber(request.auth.uid, request.auth.token);
-  await enforceRateLimit(`transcribeDreamAudio:${request.auth.uid}`, 15, 3600);
-
   const { audioBase64, mimeType, language } = request.data || {};
   if (!audioBase64 || typeof audioBase64 !== 'string') {
     throw new HttpsError('invalid-argument', 'Missing recorded audio data.');
   }
   if (audioBase64.length > 14 * 1024 * 1024) {
     throw new HttpsError('invalid-argument', 'Audio recording exceeds maximum size (3 minutes).');
+  }
+
+  // Short <=60s voice dictation (<= 4 MB base64) is open to all iOS/iPadOS/Web users with rate limits;
+  // Extended 3-minute continuous bedside recordings (> 4 MB) require an active Pro subscription.
+  const isExtendedRecording = audioBase64.length > 4 * 1024 * 1024;
+  if (isExtendedRecording) {
+    if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
+    await assertProSubscriber(request.auth.uid, request.auth.token);
+    await enforceRateLimit(`transcribeDreamAudio:${request.auth.uid}`, 15, 3600);
+  } else if (request.auth) {
+    await enforceRateLimit(`transcribeDreamAudioShort:${request.auth.uid}`, 20, 3600);
+  } else {
+    const ip = getClientIp(request.rawRequest);
+    await enforceRateLimit(`transcribeDreamAudioGuest:${ip}`, 8, 3600);
   }
 
   const key = VERTEX_AI_KEY();
