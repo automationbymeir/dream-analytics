@@ -300,7 +300,7 @@ function buildSymbolPageHTML(sym, lang) {
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "sxaf839npz");
+      })(window, document, "clarity", "script", "zyapn20xxm");
     }
   </script>
   <meta charset="utf-8"/>
@@ -726,7 +726,7 @@ function buildAtlasHubHTML(lang) {
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "sxaf839npz");
+      })(window, document, "clarity", "script", "zyapn20xxm");
     }
   </script>
   <meta charset="utf-8"/>

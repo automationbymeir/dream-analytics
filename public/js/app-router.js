@@ -21,14 +21,14 @@
   const isApp = window.Capacitor || (navigator.userAgent && navigator.userAgent.includes('Capacitor'));
   const isHebrewSite = window.location.pathname.startsWith('/he');
 
-  // Microsoft Clarity (sxaf839npz) — web only (excluded inside native Capacitor App Store builds)
+  // Microsoft Clarity (zyapn20xxm) — web only (excluded inside native Capacitor App Store builds)
   if (!isApp && !window.clarity) {
     try {
       (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, 'clarity', 'script', 'sxaf839npz');
+      })(window, document, 'clarity', 'script', 'zyapn20xxm');
     } catch (e) {
       console.warn('Clarity init error', e);
     }
