@@ -9,6 +9,16 @@
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-5QQXB6LT');</script>
   <!-- End Google Tag Manager -->
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    if (!window.clarity && !(window.Capacitor || (navigator.userAgent && navigator.userAgent.includes("Capacitor")))) {
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "sxaf839npz");
+    }
+  </script>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="color-scheme" content="light"/>
@@ -501,7 +511,7 @@
           </div>
 
           <div class="relative">
-            <textarea id="description" name="description" rows="6" required minlength="20" aria-describedby="desc-helper"
+            <textarea id="description" data-clarity-mask="true" name="description" rows="6" required minlength="20" aria-describedby="desc-helper"
               placeholder="הלכתי ברחוב מוכר מילדותי, אלא שהבניינים ניצבו בתוך מים שקטים כמראה…"
               class="w-full input-dream rounded-2xl px-4 py-3.5 leading-relaxed"></textarea>
             <div id="docLoading" class="hidden absolute inset-0 bg-white/92 backdrop-blur-sm rounded-2xl flex items-center justify-center border border-[#111420]/15">
@@ -554,7 +564,7 @@
           <img id="resultImageEl" src="" alt="איור החלום שנוצר" class="w-full max-h-80 object-cover block"/>
         </div>
 
-        <div id="analysisText" class="rounded-2xl bg-[#F6F8FB] p-5 sm:p-7 border border-[#111420]/10"></div>
+        <div id="analysisText" data-clarity-mask="true" class="rounded-2xl bg-[#F6F8FB] p-5 sm:p-7 border border-[#111420]/10"></div>
 
         <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
           <button id="newDreamBtn" type="button" class="btn-ghost flex-1">
