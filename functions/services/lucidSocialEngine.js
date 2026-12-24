@@ -35,6 +35,7 @@ const { google } = require('googleapis');
 const { renderMediaOnLambda, getRenderProgress } = require('@remotion/lambda/client');
 const { logger } = require('firebase-functions');
 const { CURRICULUM_TOPICS, VISUAL_WORLDS } = require('./socialCurriculum');
+const { postGeminiGenerateContent } = require('./geminiClient');
 
 function getDb() {
   return admin.firestore();
@@ -264,7 +265,6 @@ async function selectUniqueTopicAndWorld(lang) {
 }
 
 async function synthesizeFreshCurriculumTopic(lang, usedTopicIds, history, recentCategories) {
-  const key = process.env.GEMINI_API_KEY;
   const recentHooks = history.slice(-40).map((h) => `- ${h.hookText}`).join('\n');
   const prompt = `Invent ONE specific, relatable, psychologically rich dream phenomenon or REM sleep insight that is COMPLETELY DIFFERENT from all previously covered topics below.
 Avoid categories: ${recentCategories.join(', ')}.
@@ -279,14 +279,14 @@ Return STRICT JSON:
   "he": "תיאור הנושא בעברית",
   "en": "Topic summary in English"
 }`;
-  const res = await axios.post(
-    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_TEXT_MODEL}:generateContent?key=${key}`,
-    {
+  const res = await postGeminiGenerateContent({
+    modelKind: 'text',
+    payload: {
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
       generationConfig: { responseMimeType: 'application/json', temperature: 0.85, thinkingConfig: { thinkingBudget: 0 } }
     },
-    { timeout: 30000 }
-  );
+    timeoutMs: 30000
+  });
   const parsed = JSON.parse(res.data.candidates[0].content.parts[0].text);
   const slug = usedTopicIds.has(parsed.id) ? `${parsed.id}_${Date.now().toString(36)}` : parsed.id;
   return { ...parsed, id: slug };
@@ -295,9 +295,6 @@ Return STRICT JSON:
 // ─── Script Authoring with Novelty Verification ──────────────────────────────
 
 async function authorVerifiedUnbrandedScript({ lang, topic, backupTopics = [], history }) {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new Error('GEMINI_API_KEY not set');
-
   const isHe = lang === 'he';
   const forbiddenSummary = history
     .slice(-30)
@@ -347,9 +344,9 @@ Return STRICT JSON with this exact structure:
   "socialCaption": "Rich 3-4 line social caption summarizing the insight + soft invitation to try 3 free readings at www.dream-analytics.com${isHe ? '/he' : ''} + 5 relevant hashtags"
 }`;
 
-    const res = await axios.post(
-      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_TEXT_MODEL}:generateContent?key=${key}`,
-      {
+    const res = await postGeminiGenerateContent({
+      modelKind: 'text',
+      payload: {
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
         generationConfig: {
           responseMimeType: 'application/json',
@@ -358,8 +355,8 @@ Return STRICT JSON with this exact structure:
           thinkingConfig: { thinkingBudget: 0 }
         }
       },
-      { timeout: 45000 }
-    );
+      timeoutMs: 45000
+    });
 
     const script = JSON.parse(res.data.candidates[0].content.parts[0].text);
     const novelty = checkScriptNovelty(script, history);
@@ -372,8 +369,6 @@ Return STRICT JSON with this exact structure:
 }
 
 async function authorVerifiedProduct3LensScript({ lang, topic, backupTopics = [], history }) {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new Error('GEMINI_API_KEY not set');
   const isHe = lang === 'he';
   const forbiddenSummary = history.slice(-25).map((h) => `• [${h.topicId}] ${h.hookText}`).join('\n');
 
@@ -402,14 +397,14 @@ Return STRICT JSON:
   "socialCaption": "Engaging caption comparing Jung, Freud & Gestalt on this dream + www.dream-analytics.com${isHe ? '/he' : ''} + 5 hashtags"
 }`;
 
-    const res = await axios.post(
-      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_TEXT_MODEL}:generateContent?key=${key}`,
-      {
+    const res = await postGeminiGenerateContent({
+      modelKind: 'text',
+      payload: {
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
         generationConfig: { responseMimeType: 'application/json', temperature: 0.75 + attempt * 0.08, thinkingConfig: { thinkingBudget: 0 } }
       },
-      { timeout: 40000 }
-    );
+      timeoutMs: 40000
+    });
     const script = JSON.parse(res.data.candidates[0].content.parts[0].text);
     const novelty = checkScriptNovelty({
       hookMain: script.hookHeadline,
@@ -444,30 +439,29 @@ async function uploadBufferToFirebaseStorage(buffer, destPath, contentType) {
 }
 
 async function generateVerticalPlate(prompt, runId, idx) {
-  const key = process.env.GEMINI_API_KEY;
   const fullPrompt = `Vertical 9:16 portrait photography, no text, no watermarks. ${prompt}`;
   let res;
   try {
-    res = await axios.post(
-      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_IMAGE_MODEL}:generateContent?key=${key}`,
-      {
-        contents: [{ parts: [{ text: fullPrompt }] }],
+    res = await postGeminiGenerateContent({
+      modelKind: 'image',
+      payload: {
+        contents: [{ role: 'user', parts: [{ text: fullPrompt }] }],
         generationConfig: {
           responseModalities: ['IMAGE'],
           imageConfig: { aspectRatio: '9:16' }
         }
       },
-      { timeout: 45000 }
-    );
+      timeoutMs: 55000
+    });
   } catch (_) {
-    res = await axios.post(
-      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_IMAGE_MODEL}:generateContent?key=${key}`,
-      {
-        contents: [{ parts: [{ text: fullPrompt }] }],
+    res = await postGeminiGenerateContent({
+      modelKind: 'image',
+      payload: {
+        contents: [{ role: 'user', parts: [{ text: fullPrompt }] }],
         generationConfig: { responseModalities: ['IMAGE'] }
       },
-      { timeout: 45000 }
-    );
+      timeoutMs: 55000
+    });
   }
   const part = (res.data?.candidates?.[0]?.content?.parts || []).find((p) => p.inlineData?.data);
   if (!part) throw new Error('No image returned by gemini-2.5-flash-image');
@@ -478,18 +472,17 @@ async function generateVerticalPlate(prompt, runId, idx) {
 }
 
 async function generateGeminiTtsWav(text, voiceName, runId, beatIdx) {
-  const key = process.env.GEMINI_API_KEY;
-  const res = await axios.post(
-    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_TTS_MODEL}:generateContent?key=${key}`,
-    {
-      contents: [{ parts: [{ text }] }],
+  const res = await postGeminiGenerateContent({
+    modelKind: 'tts',
+    payload: {
+      contents: [{ role: 'user', parts: [{ text }] }],
       generationConfig: {
         responseModalities: ['AUDIO'],
         speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
       }
     },
-    { timeout: 40000 }
-  );
+    timeoutMs: 45000
+  });
   const inline = res.data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
   if (!inline?.data) throw new Error(`Gemini TTS returned empty audio for beat ${beatIdx}`);
   const pcmBuf = Buffer.from(inline.data, 'base64');
