@@ -657,8 +657,22 @@ export function initCompendiumPage({ isHe = false }) {
     generateLiveEdition(selectedPeriod);
   });
 
+  // Render sample monograph immediately so logged-out visitors and search crawlers see the full typeset book with zero spinner wait
+  loadingBox?.classList.add('hidden');
+  proToolbar?.classList.add('hidden');
+  freeBanner?.classList.remove('hidden');
+  stageContainer?.classList.remove('hidden');
+  buildBookSpreadsHTML(SAMPLE_COMPENDIUM[isHe ? 'he' : 'en']);
+
   initAuthGuard(async (user) => {
-    if (!user) return;
+    if (!user) {
+      loadingBox?.classList.add('hidden');
+      proToolbar?.classList.add('hidden');
+      freeBanner?.classList.remove('hidden');
+      stageContainer?.classList.remove('hidden');
+      if (!activeCompendium) buildBookSpreadsHTML(SAMPLE_COMPENDIUM[isHe ? 'he' : 'en']);
+      return;
+    }
     const userData = await getUserData(user.uid);
     if (isPro(userData)) {
       freeBanner?.classList.add('hidden');

@@ -35,7 +35,7 @@ const { google } = require('googleapis');
 const { renderMediaOnLambda, getRenderProgress } = require('@remotion/lambda/client');
 const { logger } = require('firebase-functions');
 const { CURRICULUM_TOPICS, VISUAL_WORLDS } = require('./socialCurriculum');
-const { postGeminiGenerateContent } = require('./geminiClient');
+const { postGeminiGenerateContent, getVertexAccessToken } = require('./geminiClient');
 
 function getDb() {
   return admin.firestore();
@@ -438,36 +438,131 @@ async function uploadBufferToFirebaseStorage(buffer, destPath, contentType) {
   return `https://firebasestorage.googleapis.com/v0/b/${STORAGE_BUCKET}/o/${encodeURIComponent(destPath)}?alt=media&token=${token}`;
 }
 
-async function generateVerticalPlate(prompt, runId, idx) {
-  const fullPrompt = `Vertical 9:16 portrait photography, no text, no watermarks. ${prompt}`;
-  let res;
-  try {
-    res = await postGeminiGenerateContent({
-      modelKind: 'image',
-      payload: {
-        contents: [{ role: 'user', parts: [{ text: fullPrompt }] }],
-        generationConfig: {
-          responseModalities: ['IMAGE'],
-          imageConfig: { aspectRatio: '9:16' }
-        }
-      },
-      timeoutMs: 55000
-    });
-  } catch (_) {
-    res = await postGeminiGenerateContent({
-      modelKind: 'image',
-      payload: {
-        contents: [{ role: 'user', parts: [{ text: fullPrompt }] }],
-        generationConfig: { responseModalities: ['IMAGE'] }
-      },
-      timeoutMs: 55000
-    });
+const IMAGE_SAFETY_SETTINGS = [
+  { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
+  { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_NONE' },
+  { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
+  { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+];
+
+const SYMBOL_DEEP_LINK_RULES = [
+  { slug: 'teeth-falling-out', rx: /\b(teeth|tooth|dental|crumbling)\b/i },
+  { slug: 'dreaming-about-an-ex', rx: /\b(ex\b|former partner|old flame|breakup)/i },
+  { slug: 'hidden-rooms-in-house', rx: /\b(hidden room|extra room|secret room|unseen wing|attic)/i },
+  { slug: 'being-chased', rx: /\b(chased|pursuer|running away|pursuit)/i },
+  { slug: 'falling', rx: /\b(falling|free[- ]?fall|hypnic|cliff|ledge)\b/i },
+  { slug: 'flying', rx: /\b(flying|floating|levitat|gliding)\b/i },
+  { slug: 'ocean-and-tidal-waves', rx: /\b(tidal|tsunami|ocean|giant wave|sea wave)/i },
+  { slug: 'failing-brakes-out-of-control-car', rx: /\b(brake|back seat|steering|out of control car)/i },
+  { slug: 'elevator-falling-or-rising', rx: /\b(elevator|lift)\b/i },
+  { slug: 'missing-flight-or-train', rx: /\b(missed flight|missing flight|departing train|missed train|airport)/i },
+  { slug: 'paralysis-or-losing-voice', rx: /\b(scream|voice|paralys|mute|frozen)/i },
+  { slug: 'deceased-loved-one', rx: /\b(deceased|visitation|departed|late parent|grief)/i },
+  { slug: 'pregnancy-and-birth', rx: /\b(pregnan|birth|labor)\b/i },
+  { slug: 'baby-or-lost-child', rx: /\b(baby|newborn|infant|forgotten child)\b/i },
+  { slug: 'lost-phone-or-broken-screen', rx: /\b(phone|dial|texting|screen)\b/i },
+  { slug: 'doors-and-keys', rx: /\b(door|key|lock|threshold)\b/i },
+  { slug: 'stairs-and-bridges', rx: /\b(stair|bridge)\b/i },
+  { slug: 'unprepared-for-exam', rx: /\b(exam|test|school|classroom)\b/i },
+  { slug: 'naked-in-public', rx: /\b(naked|unclothed|exposed in public)\b/i },
+  { slug: 'snake', rx: /\b(snake|serpent)\b/i },
+  { slug: 'dog', rx: /\b(dog|puppy)\b/i },
+  { slug: 'cat', rx: /\b(cat|kitten)\b/i },
+  { slug: 'fire-and-burning-house', rx: /\b(fire|burning|smoke|flame)\b/i },
+  { slug: 'drowning-or-underwater', rx: /\b(underwater|drown|submerg)\b/i },
+  { slug: 'clear-vs-murky-water', rx: /\b(clear water|murky water|flooded|plumbing|water)\b/i },
+  { slug: 'childhood-home', rx: /\b(childhood home|old house|family house)\b/i },
+  { slug: 'broken-glass-or-mirror', rx: /\b(mirror|broken glass|reflection)\b/i },
+  { slug: 'hair-loss-or-cutting', rx: /\b(hair)\b/i },
+  { slug: 'late-for-important-event', rx: /\b(running late|late for)\b/i },
+  { slug: 'partner-cheating', rx: /\b(cheating|infidelity|betrayal)\b/i },
+  { slug: 'wedding-or-commitment', rx: /\b(wedding|marriag|bride|groom)\b/i },
+  { slug: 'money-gold-or-lost-wallet', rx: /\b(wallet|money|coins|passport)\b/i },
+  { slug: 'clothes-and-shoes', rx: /\b(shoes|barefoot|wrong clothes|wardrobe)\b/i },
+  { slug: 'hospital-or-healing', rx: /\b(hospital|wound|healing)\b/i },
+  { slug: 'losing-way-or-maze', rx: /\b(lost in|maze|labyrinth)\b/i },
+  { slug: 'storm-and-lightning', rx: /\b(storm|lightning|thunder)\b/i },
+  { slug: 'dark-forest-or-night-path', rx: /\b(forest|woods|night path)\b/i },
+  { slug: 'birds-and-owls', rx: /\b(bird|owl|wing)\b/i },
+  { slug: 'spiders-and-insects', rx: /\b(spider|insect|web)\b/i },
+  { slug: 'death-and-ending', rx: /\b(symbolic death|ending)\b/i },
+  { slug: 'earthquake-or-collapsing-ground', rx: /\b(earthquake|collapsing ground)\b/i },
+  { slug: 'stranger-or-shadow-figure', rx: /\b(shadow|stranger|archetype)\b/i },
+];
+
+function resolveSymbolDeepLink(topic, lang) {
+  const hay = `${topic?.id || ''} ${topic?.en || ''} ${topic?.angle || ''}`.replace(/_/g, ' ');
+  const prefix = lang === 'he' ? 'https://www.dream-analytics.com/he/symbols' : 'https://www.dream-analytics.com/symbols';
+  for (const rule of SYMBOL_DEEP_LINK_RULES) {
+    if (rule.rx.test(hay)) return `${prefix}/${rule.slug}/`;
   }
-  const part = (res.data?.candidates?.[0]?.content?.parts || []).find((p) => p.inlineData?.data);
-  if (!part) throw new Error('No image returned by gemini-2.5-flash-image');
-  const mime = part.inlineData.mimeType || 'image/png';
+  return `${prefix}/`;
+}
+
+async function generateVerticalPlate(prompt, runId, idx, cleanWorldFallbackPrompt = '') {
+  const promptsToTry = [
+    `Vertical 9:16 editorial architectural & atmospheric fine-art photography, calm natural morning light, no people in distress, no text, no watermarks. ${prompt}`,
+  ];
+  if (cleanWorldFallbackPrompt) {
+    promptsToTry.push(
+      `Vertical 9:16 calm surreal architectural & nature photography at dawn, museum fine-art aesthetic, no text, no watermarks. ${cleanWorldFallbackPrompt}`
+    );
+  }
+
+  for (const candidatePrompt of promptsToTry) {
+    try {
+      const res = await postGeminiGenerateContent({
+        modelKind: 'image',
+        payload: {
+          contents: [{ role: 'user', parts: [{ text: candidatePrompt }] }],
+          safetySettings: IMAGE_SAFETY_SETTINGS,
+          generationConfig: {
+            responseModalities: ['IMAGE'],
+            imageConfig: { aspectRatio: '9:16' }
+          }
+        },
+        timeoutMs: 55000
+      });
+      const part = (res.data?.candidates?.[0]?.content?.parts || []).find((p) => p.inlineData?.data);
+      if (part) {
+        const mime = part.inlineData.mimeType || 'image/png';
+        const ext = mime.includes('jpeg') || mime.includes('jpg') ? 'jpg' : 'png';
+        const buf = Buffer.from(part.inlineData.data, 'base64');
+        return uploadBufferToFirebaseStorage(buf, `social-renders/${runId}/plate_${idx}.${ext}`, mime);
+      }
+    } catch (err) {
+      logger.warn(`[lucidSocialEngine] gemini-2.5-flash-image attempt failed on plate ${idx}: ${err.message}`);
+    }
+  }
+
+  // Secondary Vertex AI Imagen 3 (9:16) fallback so image safety filters never abort a scheduled Reel
+  const fallbackText = cleanWorldFallbackPrompt || prompt.replace(/^Subtle symbolic connection to:[^.]+\.\s*/i, '');
+  const token = await getVertexAccessToken();
+  const imagenRes = await axios.post(
+    'https://us-central1-aiplatform.googleapis.com/v1/projects/dreamanalysis-39322/locations/us-central1/publishers/google/models/imagen-3.0-generate-002:predict',
+    {
+      instances: [{
+        prompt: `Vertical 9:16 serene fine-art architectural and coastal dawn photography, natural film grain, no text, no watermarks. ${fallbackText}`
+      }],
+      parameters: {
+        sampleCount: 1,
+        aspectRatio: '9:16',
+        safetySetting: 'block_only_high',
+        personGeneration: 'allow_adult'
+      }
+    },
+    {
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      timeout: 55000
+    }
+  );
+  const pred = imagenRes.data?.predictions?.[0];
+  if (!pred?.bytesBase64Encoded) {
+    throw new Error('No image returned by gemini-2.5-flash-image or Vertex Imagen 3 fallback');
+  }
+  const mime = pred.mimeType || 'image/png';
   const ext = mime.includes('jpeg') || mime.includes('jpg') ? 'jpg' : 'png';
-  const buf = Buffer.from(part.inlineData.data, 'base64');
+  const buf = Buffer.from(pred.bytesBase64Encoded, 'base64');
   return uploadBufferToFirebaseStorage(buf, `social-renders/${runId}/plate_${idx}.${ext}`, mime);
 }
 
@@ -703,17 +798,6 @@ async function runLucidSocialPost({
     createdAt: new Date().toISOString()
   });
 
-  // Update permanent anti-repetition ledger
-  const updatedHistory = [...history.slice(-140), newLedgerEntry];
-  await ledgerRef.set({
-    language: lang,
-    totalPublished: postCounter + 1,
-    lastTopicId: selectedTopic.id,
-    lastCategory: selectedTopic.category,
-    updatedAt: new Date().toISOString(),
-    history: updatedHistory
-  }, { merge: true });
-
   try {
     let compositionId;
     let inputProps;
@@ -722,9 +806,9 @@ async function runLucidSocialPost({
       // Generate 3 vertical 9:16 plates + 4 Gemini TTS WAV beats in parallel!
       const topicMood = `Subtle symbolic connection to: ${selectedTopic.en}. `;
       const [plate1, plate2, plate3, vo1, vo2, vo3, vo4] = await Promise.all([
-        generateVerticalPlate(topicMood + selectedWorld.shots[0], runId, 1),
-        generateVerticalPlate(topicMood + selectedWorld.shots[1], runId, 2),
-        generateVerticalPlate(topicMood + selectedWorld.shots[2], runId, 3),
+        generateVerticalPlate(topicMood + selectedWorld.shots[0], runId, 1, selectedWorld.shots[0]),
+        generateVerticalPlate(topicMood + selectedWorld.shots[1], runId, 2, selectedWorld.shots[1]),
+        generateVerticalPlate(topicMood + selectedWorld.shots[2], runId, 3, selectedWorld.shots[2]),
         generateGeminiTtsWav(script.voBeat1, selectedVoice, runId, 1),
         generateGeminiTtsWav(script.voBeat2, selectedVoice, runId, 2),
         generateGeminiTtsWav(script.voBeat3, selectedVoice, runId, 3),
@@ -799,7 +883,12 @@ async function runLucidSocialPost({
       };
     } else {
       // 16s 3-Psychologist Product Showcase format
-      const plate1 = await generateVerticalPlate(`Subtle symbolic connection to: ${selectedTopic.en}. ` + selectedWorld.shots[0], runId, 1);
+      const plate1 = await generateVerticalPlate(
+        `Subtle symbolic connection to: ${selectedTopic.en}. ` + selectedWorld.shots[0],
+        runId,
+        1,
+        selectedWorld.shots[0]
+      );
       compositionId = isHe ? 'LucidSocialReelHe' : 'LucidSocialReelEn';
       inputProps = {
         language: lang,
@@ -841,13 +930,33 @@ async function runLucidSocialPost({
     const videoUrl = await renderOnRemotionLambda(compositionId, inputProps);
     await logRef.update({ status: 'rendered', videoUrl });
 
+    // Commit permanent anti-repetition ledger now that assets & render succeeded
+    const updatedHistory = [...history.slice(-140), newLedgerEntry];
+    await ledgerRef.set({
+      language: lang,
+      totalPublished: postCounter + 1,
+      lastTopicId: selectedTopic.id,
+      lastCategory: selectedTopic.category,
+      updatedAt: new Date().toISOString(),
+      history: updatedHistory
+    }, { merge: true });
+
+    const symbolDeepLink = resolveSymbolDeepLink(selectedTopic, lang);
+    const homeDeepLink = isHe ? 'https://www.dream-analytics.com/he/' : 'https://www.dream-analytics.com/';
+    const youtubeSeoFooter = isHe
+      ? `\n\nמדריך פסיכולוגי מלא לסמל החלום: ${symbolDeepLink}\nיומן חלומות בוקר (3 פירושים בחינם מדי חודש): ${homeDeepLink}`
+      : `\n\nFull psychological symbol guide: ${symbolDeepLink}\nMorning Dream Journal (3 free readings/mo): ${homeDeepLink}`;
+    const igSeoLine = isHe
+      ? `\nמדריך הסמלים המלא: ${symbolDeepLink.replace('https://', '')}`
+      : `\nSymbol Atlas guide: ${symbolDeepLink.replace('https://', '')}`;
+
     const publishResults = {};
     if (!skipPublish) {
       try {
         publishResults.youtube = await publishToYouTubeShorts({
           videoUrl,
           title: script.youtubeTitle,
-          description: script.socialCaption,
+          description: `${script.socialCaption}${youtubeSeoFooter}`,
           lang
         });
       } catch (ytErr) {
@@ -858,7 +967,7 @@ async function runLucidSocialPost({
       try {
         publishResults.instagram = await publishToInstagramReels({
           videoUrl,
-          caption: script.socialCaption
+          caption: `${script.socialCaption}${igSeoLine}`
         });
       } catch (igErr) {
         logger.error('[lucidSocialEngine] Instagram publish error:', igErr.message);

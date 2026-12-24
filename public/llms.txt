@@ -33,6 +33,7 @@
 ## Key Pages (English)
 - [Home — Morning Dream Journal](https://www.dream-analytics.com/)
 - [Plans & Pricing](https://www.dream-analytics.com/pricing.html)
+- [DreamCoach Editions — Quarterly & Annual Printed Dream Book](https://www.dream-analytics.com/compendium.html)
 - [Carl Gustav Jung & Analytical Dream Psychology](https://www.dream-analytics.com/jung.html)
 - [Sigmund Freud & Psychoanalytic Dream Theory](https://www.dream-analytics.com/freud.html)
 - [The Subconscious Journal — Essays & Guides](https://www.dream-analytics.com/blog)
@@ -43,6 +44,7 @@
 ## עמודים מרכזיים (עברית)
 - [דף הבית — יומן חלומות בוקר ופרשנות פסיכולוגית](https://www.dream-analytics.com/he/)
 - [מסלולים ומחירים](https://www.dream-analytics.com/he/pricing.html)
+- [מהדורת ספר החלומות האישי להדפסה (PDF)](https://www.dream-analytics.com/he/compendium.html)
 - [מאמרים ומחקר — כתב העת של תת-המודע](https://www.dream-analytics.com/he/blog)
 - [קארל גוסטב יונג ופסיכולוגיה אנליטית](https://www.dream-analytics.com/he/jung.html)
 - [זיגמונד פרויד ומלאכת החלום](https://www.dream-analytics.com/he/freud.html)
@@ -50,15 +52,31 @@
 - [מרכז תמיכה ושאלות נפוצות](https://www.dream-analytics.com/he/support.html)
 - [תיעוד API למפתחים](https://www.dream-analytics.com/he/api-docs.html)
 
-## Featured Psychological Essays (English & Hebrew)
-- [Decoding the Shadow, Anima & Self: A Practical Guide to Jungian Dream Archetypes](https://www.dream-analytics.com/blog/jungian-archetypes-shadow-anima-self)
-- [Falling, Flying & Hidden Rooms: What Classic Recurring Dreams Reveal](https://www.dream-analytics.com/blog/why-we-dream-of-falling-flying-hidden-rooms)
-- [The 5-Minute Window: Neuroscience-Backed Habits for Vivid Dream Recall](https://www.dream-analytics.com/blog/morning-dream-recall-ritual-neuroscience)
-- [Manifest Plot vs. Latent Wish: Understanding Freudian Dream-Work Today](https://www.dream-analytics.com/blog/freud-manifest-vs-latent-dream-work-explained)
-- [הצל, הפרסונה והעצמי: מדריך מעשי לארכיטיפים של יונג בחלומות](https://www.dream-analytics.com/he/blog/jungian-archetypes-shadow-anima-self)
-- [נפילה, תעופה וחדרים נסתרים: מה מגלים החלומות הנפוצים ביותר](https://www.dream-analytics.com/he/blog/why-we-dream-of-falling-flying-hidden-rooms)
-- [חלון חמש הדקות: הרגלי בוקר מוכחים מדעית לזכירת חלומות חדה](https://www.dream-analytics.com/he/blog/morning-dream-recall-ritual-neuroscience)
-- [הסיפור הגלוי והמשאלה הסמויה: מלאכת החלום של פרויד בגובה העיניים](https://www.dream-analytics.com/he/blog/freud-manifest-vs-latent-dream-work-explained)
+## Featured Psychological Essays (12 Bilingual Guides — English & Hebrew)
+- [Why You Still Dream About an Ex Years Later (Even in a Happy Relationship)](https://www.dream-analytics.com/blog/dreaming-about-an-ex-years-later-psychology/): Depth psychology explains why former partners appear in dreams years after a breakup, how Jung reads an ex as an inner figure rather than secret longing, and how to decode what woke the memory.
+- [How to Stop Recurring Nightmares: A Clinical Guide to Imagery Rehearsal Therapy (IRT)](https://www.dream-analytics.com/blog/recurring-nightmares-imagery-rehearsal-therapy-irt/): Learn the evidence-based Imagery Rehearsal Therapy (IRT) protocol used by sleep clinicians to soften recurring nightmares of being chased, falling, or losing your voice without suppressing emotion.
+- [Pregnancy, Birth & Baby Dreams When You Are Not Pregnant: The Archetype of New Beginnings](https://www.dream-analytics.com/blog/pregnancy-birth-baby-dreams-jungian-meaning/): Why people of every gender and age dream vividly of pregnancy, labor, or caring for a forgotten newborn, and how Jungian psychology reads gestation dreams during creative and personal transitions.
+- [How to Lucid Dream Naturally Using Personal Dream Signs and a Morning Journal](https://www.dream-analytics.com/blog/how-to-lucid-dream-dream-signs-morning-journal/): Discover Dr. Stephen LaBerge’s MILD method and how tracking your recurring personal Dream Signs (phones, mirrors, doorways, and flight) triggers calm lucid awareness without disrupting deep sleep.
+- [Visitation Dreams of Deceased Loved Ones: Continuing Bonds & Grief Psychology](https://www.dream-analytics.com/blog/visitation-dreams-deceased-loved-ones-grief-psychology/): Why dreams of a late parent, grandparent, or friend feel hyper-clear and peaceful, how bereavement researchers understand visitation dreams, and how to honor them in your journal.
+- [Gestalt Dreamwork Explained: Why Speaking "As" Your Dream Symbol Unlocks Instant Clarity](https://www.dream-analytics.com/blog/gestalt-dreamwork-fritz-perls-speaking-as-dream-symbols/): Move beyond static dream dictionaries with Fritz Perls’s Gestalt first-person technique: speak in the present tense as the train, locked room, or animal in your dream to reclaim disowned energy.
+- [Failing Brakes, Rogue Elevators & Missed Flights: Decoding High-Achiever Control Dreams](https://www.dream-analytics.com/blog/losing-control-dreams-failing-brakes-elevators-missed-flights/): Why conscientious professionals dream of steering from the back seat, elevators shooting through the roof, or arriving unprepared for an exam, and how your psyche signals burnout early.
+- [Water Dreams Decoded: What Calm Seas, Tidal Waves & Flooded Rooms Reveal About Your Emotional State](https://www.dream-analytics.com/blog/water-dreams-calm-sea-tidal-waves-flooding-unconscious/): In Jungian and psychoanalytic dream interpretation, water is the primary mirror of emotion and the unconscious. Learn how depth, clarity, waves, and breathing underwater change the meaning.
+- [Decoding the Shadow, Anima & Self: A Practical Guide to Jungian Dream Archetypes](https://www.dream-analytics.com/blog/jungian-archetypes-shadow-anima-self/): Learn how Carl Jung mapped recurring dream figures onto universal archetypes, and how recognizing the Shadow in your dreams unlocks waking emotional clarity.
+- [Falling, Flying & Hidden Rooms: What Classic Recurring Dreams Reveal](https://www.dream-analytics.com/blog/why-we-dream-of-falling-flying-hidden-rooms/): From sudden free-falls to discovering an unknown sunlit wing in your apartment, explore how Freudian and Gestalt lenses read humanity’s most common dreams.
+- [The 5-Minute Window: Neuroscience-Backed Habits for Vivid Dream Recall](https://www.dream-analytics.com/blog/morning-dream-recall-ritual-neuroscience/): Why 90% of dream memory vanishes within minutes of waking, and four simple bedside habits that double your morning recall within a single week.
+- [Manifest Plot vs. Latent Wish: Understanding Freudian Dream-Work Today](https://www.dream-analytics.com/blog/freud-manifest-vs-latent-dream-work-explained/): A clear, modern look at Sigmund Freud’s condensation and displacement mechanisms, and how to separate a dream’s surface story from what sits underneath.
+- [למה חולמים על האקס שנים אחרי הפרידה (גם כשנמצאים בזוגיות טובה)](https://www.dream-analytics.com/he/blog/dreaming-about-an-ex-years-later-psychology/): מדריך פסיכולוגי מעמיק המסביר מדוע בני זוג לשעבר מופיעים בחלומות שנים אחרי הקשר, כיצד יונג קורא את האקס כדמות פנימית ולא כגעגוע סמוי, ואיך לזהות מה העיר את הזיכרון.
+- [איך להרגיע חלומות רעים חוזרים: מדריך מעשי לשיטת השכתוב המודע (IRT)](https://www.dream-analytics.com/he/blog/recurring-nightmares-imagery-rehearsal-therapy-irt/): הכירו את פרוטוקול Imagery Rehearsal Therapy (IRT) מתוך רפואת השינה המודרנית לשחרור סיוטים וחלומות חוזרים על מרדף, נפילה או איבוד קול בלי להדחיק את המסר הרגשי.
+- [חלומות על הריון, לידה ותינוק גם כשלא מתכננים ילד: הפסיכולוגיה של התחלה חדשה](https://www.dream-analytics.com/he/blog/pregnancy-birth-baby-dreams-jungian-meaning/): מדוע נשים וגברים בכל גיל חולמים באופן מוחשי על הריון, חדר לידה או טיפול בתינוק שנשכח, וכיצד הפסיכולוגיה היונגיאנית קוראת את סמל ההבשלה הפנימית.
+- [איך להגיע לחלום צלול באופן טבעי בעזרת סימני חלום אישיים ויומן בוקר](https://www.dream-analytics.com/he/blog/how-to-lucid-dream-dream-signs-morning-journal/): מדריך מעשי ומאוזן לחלימה צלולה לפי שיטת MILD של ד"ר סטיבן לה-ברז׳: איך לזהות את סימני החלום החוזרים שלכם (טלפון, מראות, דלתות ותעופה) מבלי לפגוע באיכות השינה.
+- [חלומות ביקור של אדם קרוב שנפטר: פסיכולוגיית האבל והקשר המתמשך](https://www.dream-analytics.com/he/blog/visitation-dreams-deceased-loved-ones-grief-psychology/): מדוע חלומות שבהם מופיעים הורה, סב או חבר שנפטרו נחווים בצלילות יוצאת דופן ובשלווה עמוקה, מה אומר מחקר האבל העכשווי על "חלומות ביקור" ואיך לתעד אותם נכון.
+- [שיטת הגשטאלט לפירוש חלומות: איך דיאלוג בגוף ראשון עם סמלי החלום פותח תובנות מיידיות](https://www.dream-analytics.com/he/blog/gestalt-dreamwork-fritz-perls-speaking-as-dream-symbols/): מעבר למילוני סמלים קבועים: הכירו את טכניקת הגוף הראשון של פריץ פרלס בגשטאלט, שבה מדברים בהווה מתוך קולו של החפץ, החדר או החיה בחלום כדי להשיב אנרגיה ובהירות.
+- [רכב בלי בלמים, מעלית שדוהרת ופספוס טיסה: הפסיכולוגיה של חלומות אובדן שליטה ועומס](https://www.dream-analytics.com/he/blog/losing-control-dreams-failing-brakes-elevators-missed-flights/): למה אנשים אחראיים והישגיים חולמים דווקא על נהיגה מהמושב האחורי, מעלית שלא עוצרת בקומה הנכונה או מבחן שלא התכוננו אליו, ואיך לזהות את איתות השחיקה בזמן.
+- [חלומות על מים, ים סוער, גלי ענק והצפה: המצפן המדויק ביותר למצב הרגשי שלכם](https://www.dream-analytics.com/he/blog/water-dreams-calm-sea-tidal-waves-flooding-unconscious/): בפסיכולוגיה היונגיאנית והאנליטית המים הם הראי הישיר ביותר של עולם הרגש ותת-המודע. כך קוראים את ההבדל בין מים צלולים ועכורים, גלי צונאמי, הצפה בבית ונשימה מתחת למים.
+- [הצל, הפרסונה והעצמי: מדריך מעשי לארכיטיפים של יונג בחלומות](https://www.dream-analytics.com/he/blog/jungian-archetypes-shadow-anima-self/): כיצד קארל יונג מיפה דמויות חוזרות בחלום לארכיטיפים אוניברסליים, ואיך זיהוי "הצל" מוביל לבהירות רגשית בחיי היומיום.
+- [נפילה, תעופה וחדרים נסתרים: מה מגלים החלומות הנפוצים ביותר](https://www.dream-analytics.com/he/blog/why-we-dream-of-falling-flying-hidden-rooms/): מנפילה פתאומית ועד גילוי חדר מואר שלא ידעתם שקיים בביתכם: כך קוראים פרויד, יונג וגשטאלט את המוטיבים שחוזרים אצל כולנו.
+- [חלון חמש הדקות: הרגלי בוקר מוכחים מדעית לזכירת חלומות חדה](https://www.dream-analytics.com/he/blog/morning-dream-recall-ritual-neuroscience/): למה 90% מזיכרון החלום מתפוגג בדקות הראשונות מהיקיצה, וארבעה הרגלים פשוטים שמכפילים את זכירת החלומות תוך שבוע.
+- [הסיפור הגלוי והמשאלה הסמויה: מלאכת החלום של פרויד בגובה העיניים](https://www.dream-analytics.com/he/blog/freud-manifest-vs-latent-dream-work-explained/): מבט בהיר ועדכני על מנגנוני העיבוי וההתקה של זיגמונד פרויד, וכיצד להבחין בין עלילת החלום לבין מה שמסתתר מתחתיה.
 
 ## Clinical Dream Symbol Atlas (42 Bilingual Guides — Jungian, Freudian & Gestalt)
 - [Dream Symbol Atlas Hub (English)](https://www.dream-analytics.com/symbols/)

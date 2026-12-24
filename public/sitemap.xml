@@ -50,70 +50,242 @@
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
+  <!-- DREAM_BLOG_CLUSTERS_START -->
+  <url>
+    <loc>https://www.dream-analytics.com/compendium.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/compendium.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/compendium.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/compendium.html"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/he/compendium.html</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/compendium.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/compendium.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/compendium.html"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/blog/dreaming-about-an-ex-years-later-psychology/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/dreaming-about-an-ex-years-later-psychology/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/dreaming-about-an-ex-years-later-psychology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/dreaming-about-an-ex-years-later-psychology/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/he/blog/dreaming-about-an-ex-years-later-psychology/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/dreaming-about-an-ex-years-later-psychology/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/dreaming-about-an-ex-years-later-psychology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/dreaming-about-an-ex-years-later-psychology/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/blog/recurring-nightmares-imagery-rehearsal-therapy-irt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/recurring-nightmares-imagery-rehearsal-therapy-irt/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/recurring-nightmares-imagery-rehearsal-therapy-irt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/recurring-nightmares-imagery-rehearsal-therapy-irt/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/he/blog/recurring-nightmares-imagery-rehearsal-therapy-irt/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/recurring-nightmares-imagery-rehearsal-therapy-irt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/recurring-nightmares-imagery-rehearsal-therapy-irt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/recurring-nightmares-imagery-rehearsal-therapy-irt/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/blog/pregnancy-birth-baby-dreams-jungian-meaning/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/pregnancy-birth-baby-dreams-jungian-meaning/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/pregnancy-birth-baby-dreams-jungian-meaning/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/pregnancy-birth-baby-dreams-jungian-meaning/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/he/blog/pregnancy-birth-baby-dreams-jungian-meaning/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/pregnancy-birth-baby-dreams-jungian-meaning/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/pregnancy-birth-baby-dreams-jungian-meaning/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/pregnancy-birth-baby-dreams-jungian-meaning/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/blog/how-to-lucid-dream-dream-signs-morning-journal/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/how-to-lucid-dream-dream-signs-morning-journal/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/how-to-lucid-dream-dream-signs-morning-journal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/how-to-lucid-dream-dream-signs-morning-journal/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/he/blog/how-to-lucid-dream-dream-signs-morning-journal/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/how-to-lucid-dream-dream-signs-morning-journal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/how-to-lucid-dream-dream-signs-morning-journal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/how-to-lucid-dream-dream-signs-morning-journal/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/blog/visitation-dreams-deceased-loved-ones-grief-psychology/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/visitation-dreams-deceased-loved-ones-grief-psychology/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/visitation-dreams-deceased-loved-ones-grief-psychology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/visitation-dreams-deceased-loved-ones-grief-psychology/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/he/blog/visitation-dreams-deceased-loved-ones-grief-psychology/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/visitation-dreams-deceased-loved-ones-grief-psychology/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/visitation-dreams-deceased-loved-ones-grief-psychology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/visitation-dreams-deceased-loved-ones-grief-psychology/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/blog/gestalt-dreamwork-fritz-perls-speaking-as-dream-symbols/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/gestalt-dreamwork-fritz-perls-speaking-as-dream-symbols/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/gestalt-dreamwork-fritz-perls-speaking-as-dream-symbols/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/gestalt-dreamwork-fritz-perls-speaking-as-dream-symbols/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/he/blog/gestalt-dreamwork-fritz-perls-speaking-as-dream-symbols/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/gestalt-dreamwork-fritz-perls-speaking-as-dream-symbols/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/gestalt-dreamwork-fritz-perls-speaking-as-dream-symbols/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/gestalt-dreamwork-fritz-perls-speaking-as-dream-symbols/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/blog/losing-control-dreams-failing-brakes-elevators-missed-flights/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/losing-control-dreams-failing-brakes-elevators-missed-flights/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/losing-control-dreams-failing-brakes-elevators-missed-flights/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/losing-control-dreams-failing-brakes-elevators-missed-flights/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/he/blog/losing-control-dreams-failing-brakes-elevators-missed-flights/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/losing-control-dreams-failing-brakes-elevators-missed-flights/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/losing-control-dreams-failing-brakes-elevators-missed-flights/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/losing-control-dreams-failing-brakes-elevators-missed-flights/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/blog/water-dreams-calm-sea-tidal-waves-flooding-unconscious/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/water-dreams-calm-sea-tidal-waves-flooding-unconscious/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/water-dreams-calm-sea-tidal-waves-flooding-unconscious/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/water-dreams-calm-sea-tidal-waves-flooding-unconscious/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.dream-analytics.com/he/blog/water-dreams-calm-sea-tidal-waves-flooding-unconscious/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/water-dreams-calm-sea-tidal-waves-flooding-unconscious/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/water-dreams-calm-sea-tidal-waves-flooding-unconscious/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/water-dreams-calm-sea-tidal-waves-flooding-unconscious/"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://www.dream-analytics.com/blog/jungian-archetypes-shadow-anima-self/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/jungian-archetypes-shadow-anima-self/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/jungian-archetypes-shadow-anima-self/"/>
-    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/jungian-archetypes-shadow-anima-self/"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.dream-analytics.com/he/blog/jungian-archetypes-shadow-anima-self/</loc>
     <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/jungian-archetypes-shadow-anima-self/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/jungian-archetypes-shadow-anima-self/"/>
-    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/jungian-archetypes-shadow-anima-self/"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.dream-analytics.com/blog/why-we-dream-of-falling-flying-hidden-rooms/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/why-we-dream-of-falling-flying-hidden-rooms/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/why-we-dream-of-falling-flying-hidden-rooms/"/>
-    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/why-we-dream-of-falling-flying-hidden-rooms/"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.dream-analytics.com/he/blog/why-we-dream-of-falling-flying-hidden-rooms/</loc>
     <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/why-we-dream-of-falling-flying-hidden-rooms/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/why-we-dream-of-falling-flying-hidden-rooms/"/>
-    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/why-we-dream-of-falling-flying-hidden-rooms/"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.dream-analytics.com/blog/morning-dream-recall-ritual-neuroscience/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/morning-dream-recall-ritual-neuroscience/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/morning-dream-recall-ritual-neuroscience/"/>
-    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/morning-dream-recall-ritual-neuroscience/"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.dream-analytics.com/he/blog/morning-dream-recall-ritual-neuroscience/</loc>
     <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/morning-dream-recall-ritual-neuroscience/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/morning-dream-recall-ritual-neuroscience/"/>
-    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/morning-dream-recall-ritual-neuroscience/"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.dream-analytics.com/blog/freud-manifest-vs-latent-dream-work-explained/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/freud-manifest-vs-latent-dream-work-explained/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/freud-manifest-vs-latent-dream-work-explained/"/>
-    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/freud-manifest-vs-latent-dream-work-explained/"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.dream-analytics.com/he/blog/freud-manifest-vs-latent-dream-work-explained/</loc>
     <xhtml:link rel="alternate" hreflang="he" href="https://www.dream-analytics.com/he/blog/freud-manifest-vs-latent-dream-work-explained/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/blog/freud-manifest-vs-latent-dream-work-explained/"/>
-    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dream-analytics.com/blog/freud-manifest-vs-latent-dream-work-explained/"/>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
+  <!-- DREAM_BLOG_CLUSTERS_END -->
   <url>
     <loc>https://www.dream-analytics.com/jung.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dream-analytics.com/jung.html"/>

@@ -58,7 +58,5 @@ Disallow: /settings.html
 Disallow: /he/settings.html
 Disallow: /analysis.html
 Disallow: /he/analysis.html
-Disallow: /compendium.html
-Disallow: /he/compendium.html
 
 Sitemap: https://www.dream-analytics.com/sitemap.xml

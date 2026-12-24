@@ -173,7 +173,7 @@
 
   <script type="module">
     import { escapeHTML, setSanitizedHTML } from '/js/ui-shell.js?v=12';
-    import { BLOG_POSTS } from '/js/blog-fallback.js?v=9';
+    import { BLOG_POSTS } from '/js/blog-fallback.js?v=10';
 
     const params = new URLSearchParams(window.location.search);
     const pathParts = window.location.pathname.split('/').filter(Boolean);
@@ -199,7 +199,7 @@
 
     function renderArticle(post) {
       const fullTitle = `${post.title} | DreamCoach`;
-      const canonUrl = `https://www.dream-analytics.com/blog/${encodeURIComponent(post.slug)}`;
+      const canonUrl = `https://www.dream-analytics.com/blog/${encodeURIComponent(post.slug)}/`;
       const absImage = post.hero_image.startsWith('http')
         ? post.hero_image
         : `https://www.dream-analytics.com${post.hero_image}`;
