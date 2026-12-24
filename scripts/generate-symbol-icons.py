@@ -65,11 +65,45 @@ SYMBOL_MOTIFS = {
     "hospital-or-healing": "a smooth medical cross emblem intertwined with a living leaf sprout, sculpted from translucent silk-glass",
     "wedding-or-commitment": "two intertwined infinity wedding bands crowned by a tiny glowing heart-gem, sculpted from translucent silk-glass",
     "losing-way-or-maze": "a minimalist four-point compass star inside a delicate circular ring, sculpted from translucent silk-glass",
-    "earthquake-or-collapsing-ground": "a minimalist classical column /mountain peak splitting cleanly with a glowing light seam down the middle, sculpted from translucent silk-glass"
+    "earthquake-or-collapsing-ground": "a minimalist classical column /mountain peak splitting cleanly with a glowing light seam down the middle, sculpted from translucent silk-glass",
+    # Wave 2 (30 High-Volume Israeli & Global Dream Symbols)
+    "siren-missiles-or-war": "a protective arched architectural dome shielding a tiny warm glowing light orb beneath three concentric sound-wave arcs, sculpted from translucent silk-glass",
+    "military-service-or-reserve-duty": "a minimalist geometric shield emblem intertwined with a peaceful olive-branch ribbon, sculpted from translucent silk-glass",
+    "intruder-or-break-in": "an arched keyhole shield with a glowing protective inner latch, sculpted from translucent layered silk-glass",
+    "blood-or-bleeding": "a single sculptural ruby-coral teardrop cradling a warm glowing pearl of life inside, sculpted from translucent silk-glass",
+    "fish-and-aquarium": "a graceful minimalist koi fish curving in an upward arc with flowing ribbon fins, sculpted from translucent silk-glass",
+    "cockroaches-or-bugs-in-house": "a faceted minimalist scarab beetle silhouette with folded crystalline wings, sculpted from smooth translucent silk-glass",
+    "mice-or-rats": "a cute minimalist small mouse silhouette in profile with large round ears and a slender curved ribbon tail, sculpted from translucent silk-glass",
+    "horses-running": "a noble minimalist leaping horse head and flowing mane in side profile, sculpted from sweeping translucent silk-glass ribbons",
+    "lion-or-tiger": "a majestic symmetrical minimalist lion head with a crown of flowing petal-like mane ribbons, sculpted from translucent silk-glass",
+    "crying-or-tears-in-dream": "a serene closed-eye lash curve with a single luminous crystalline teardrop floating gently below it, sculpted from translucent silk-glass",
+    "stolen-car-or-missing-vehicle": "a sleek minimalist coupe car silhouette fading into graceful airy ribbon trails, sculpted from translucent silk-glass",
+    "winning-lottery-or-treasure": "an open minimalist treasure chest releasing three floating glowing star-gems upward, sculpted from translucent silk-glass",
+    "someone-elses-wedding": "two graceful champagne flutes clinking gently with tiny rising prism bubbles, sculpted from translucent silk-glass",
+    "prayer-synagogue-or-sacred-space": "two slender lit candles with a single peaceful warm flame halo uniting above them inside an arched alcove, sculpted from translucent silk-glass",
+    "rain-and-rainbow": "a graceful semicircular rainbow ribbon arc floating above three delicate falling rain droplets, sculpted from translucent silk-glass",
+    "snow-and-ice": "a symmetrical six-pointed crystalline snowflake with soft rounded petal facets, sculpted from translucent silk-glass",
+    "swimming-pool": "a minimalist pool ladder descending into two calm horizontal aqua water-wave ribbons, sculpted from translucent silk-glass",
+    "packing-suitcase-or-moving-house": "a charming vintage travel suitcase standing upright with a soft ribbon tag, sculpted from smooth translucent silk-glass",
+    "dirty-or-public-restroom": "a minimalist frosted privacy screen folding in three graceful vertical panels with clean water droplets beside it, sculpted from translucent silk-glass",
+    "being-fired-or-workplace-conflict": "a minimalist briefcase opening to release a soaring paper-bird ribbon upward, sculpted from translucent silk-glass",
+    "celebrity-or-leader-encounter": "a radiant five-point star poised above a minimalist spotlight beam pedestal, sculpted from translucent silk-glass",
+    "twins-or-doppelganger": "two identical symmetrical crescent-profile masks mirroring each other face to face in balance, sculpted from translucent silk-glass",
+    "blindness-or-blurry-vision": "a serene minimalist almond eye half-veiled by a soft frosted silk-glass ribbon wave, sculpted from translucent silk-glass",
+    "hugging-or-reconciliation": "two sweeping ribbon arms curving around each other in a warm protective circular embrace, sculpted from translucent silk-glass",
+    "climbing-mountain-or-cliff": "a tall twin-peaked mountain summit with a windingribbon trail ascending to a tiny star at the peak, sculpted from translucent silk-glass",
+    "train-station-or-crossroads": "two sleek intersecting railway ribbon arcs meeting at a luminous compass junction point, sculpted from translucent silk-glass",
+    "ring-or-broken-jewelry": "a solitaire ring band holding a luminous faceted gem slightly levitating above its prongs, sculpted from translucent silk-glass",
+    "eating-food-or-feast": "a graceful footed bowl holding three round luminous fruit orbs, sculpted from smooth translucent silk-glass",
+    "wolves-or-wild-pack": "a noble minimalist wolf head in profile looking upward toward a tiny crescent orb, sculpted from translucent silk-glass",
+    "sunrise-light-or-golden-sky": "a radiant half-sun rising above two calm horizon wave ribbons with five soft light-petal rays, sculpted from translucent silk-glass"
 }
 
 
 def load_api_key():
+    vtoken = os.environ.get("VERTEX_ACCESS_TOKEN", "").strip()
+    if vtoken:
+        return "VERTEX:" + vtoken
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if key:
         return key
@@ -81,7 +115,7 @@ def load_api_key():
                     val = line.split("=", 1)[1].strip().strip('"').strip("'")
                     if val:
                         return val
-    raise RuntimeError("GEMINI_API_KEY not found in environment or functions/.env")
+    raise RuntimeError("VERTEX_ACCESS_TOKEN or GEMINI_API_KEY not found")
 
 
 def prepare_reference_b64():
@@ -184,20 +218,34 @@ def generate_one(slug, motif, api_key, ref_b64, force=False):
         "No square app-icon box, no background card, no floor shadow, no text, no letters, no numbers."
     )
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key={api_key}"
+    if api_key.startswith("VERTEX:"):
+        vtok = api_key.split(":", 1)[1]
+        url = "https://us-central1-aiplatform.googleapis.com/v1beta1/projects/dreamanalysis-39322/locations/us-central1/publishers/google/models/gemini-2.5-flash-image:generateContent"
+        req_headers = {"Content-Type": "application/json", "Authorization": f"Bearer {vtok}"}
+    else:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key={api_key}"
+        req_headers = {"Content-Type": "application/json"}
+
     body = json.dumps({
         "contents": [{
+            "role": "user",
             "parts": [
                 {"inlineData": {"mimeType": "image/png", "data": ref_b64}},
                 {"text": prompt}
             ]
         }],
+        "safetySettings": [
+            {"category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_NONE"},
+            {"category": "HARM_CATEGORY_HATE_SPEECH", "threshold": "BLOCK_NONE"},
+            {"category": "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold": "BLOCK_NONE"},
+            {"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE"},
+        ],
         "generationConfig": {"responseModalities": ["IMAGE"]}
     }).encode("utf-8")
 
     for attempt in range(3):
         try:
-            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+            req = urllib.request.Request(url, data=body, headers=req_headers, method="POST")
             with urllib.request.urlopen(req, timeout=55) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])

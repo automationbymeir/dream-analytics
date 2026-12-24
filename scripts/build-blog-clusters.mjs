@@ -906,7 +906,7 @@ function renderSymbolClusterBlock(essay, isHe) {
   const chips = essay.related_symbols
     .map(
       (s) =>
-        `<a href="${prefix}/${s.slug}/" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#F6F8FB] hover:bg-[#EBEEF5] border border-[#111420]/10 text-xs font-semibold text-[#111420] no-underline transition-colors"><img src="/img/symbols/${s.slug}.png" alt="" width="22" height="22" loading="lazy" class="w-5 h-5 object-contain"/><span>${esc(isHe ? s.he : s.en)}</span></a>`
+        `<a href="${prefix}/${s.slug}/" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#F6F8FB] hover:bg-[#EBEEF5] border border-[#111420]/10 text-xs font-semibold text-[#111420] no-underline transition-colors"><img src="/img/symbols/${s.slug}.webp" alt="" width="22" height="22" loading="lazy" decoding="async" class="w-5 h-5 object-contain"/><span>${esc(isHe ? s.he : s.en)}</span></a>`
     )
     .join('');
   return `
@@ -1195,7 +1195,7 @@ function buildArticlePageHTML(post, isHe) {
       </p>
       <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
         <a href="${isHe ? '/he/' : '/'}" class="btn-gold">${isHe ? 'פתיחת יומן הבוקר' : 'Open Morning Journal'}</a>
-        <a href="${isHe ? '/he/symbols/' : '/symbols/'}" class="btn-ghost">${isHe ? 'אטלס 42 הסמלים' : '42-Symbol Atlas'}</a>
+        <a href="${isHe ? '/he/symbols/' : '/symbols/'}" class="btn-ghost">${isHe ? 'אטלס 72 הסמלים' : '72-Symbol Atlas'}</a>
         <a href="${isHe ? '/he/blog' : '/blog'}" class="btn-ghost">${isHe ? 'לכל המאמרים ←' : '← All Essays'}</a>
       </div>
     </section>

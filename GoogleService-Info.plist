@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>222523234712-vjh31ik9vbpvjjkvqf4ftr257o44oorf.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.222523234712-vjh31ik9vbpvjjkvqf4ftr257o44oorf</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>222523234712-r4gosro7k6ti9jqb1fuic04m83ivhud2.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyB25wPle4F74jJQm8j3iwX6hLf7IdsQeVk</string>
+	<key>GCM_SENDER_ID</key>
+	<string>222523234712</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.automationbymeir.dreamanalytics</string>
+	<key>PROJECT_ID</key>
+	<string>dreamanalysis-39322</string>
+	<key>STORAGE_BUCKET</key>
+	<string>dreamanalysis-39322.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:222523234712:ios:cf8c69281e22b14e4133ed</string>
+</dict>
+</plist>
