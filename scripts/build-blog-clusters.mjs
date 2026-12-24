@@ -1077,7 +1077,7 @@ function buildArticlePageHTML(post, isHe) {
   return `<!DOCTYPE html>
 <html lang="${isHe ? 'he' : 'en'}"${isHe ? ' dir="rtl"' : ''}>
 <head>
-  <script src="/js/app-router.js?v=9"></script>
+  <script src="/js/app-router.js?v=10"></script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
