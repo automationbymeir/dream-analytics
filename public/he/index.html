@@ -541,7 +541,7 @@
           <div class="flex items-center gap-2">
             <button type="button" onclick="shareLatestDreamCard()" class="btn-gold !py-1.5 !px-3.5 !min-h-[36px] !text-xs">
               <span class="material-symbols-outlined text-sm" aria-hidden="true">ios_share</span>
-              <span>כרטיס שיתוף לסטורי</span>
+              <span>שיתוף החלום והפירוש</span>
             </button>
             <button type="button" onclick="copyAnalysisResult()" class="btn-ghost !py-1.5 !px-3.5 !min-h-[36px] !text-xs">
               <span class="material-symbols-outlined text-sm" aria-hidden="true">content_copy</span>
@@ -864,12 +864,13 @@
     import { isPro } from '/js/auth.js';
     import { showToast, formatAnalysisHTML } from '/js/ui-shell.js?v=12';
     import { mountBedsideWhisperRecorder, mountDayResidueBridge } from '/js/pro-suite.js?v=13';
-    import { openDreamShareCardModal } from '/js/dream-share-card.js?v=11';
+    import { openDreamShareCardModal } from '/js/dream-share-card.js?v=12';
 
     initSurrealHorizon('surreal-horizon-canvas');
 
     let currentUser = null;
     let isUserPro = false;
+    let lastDreamDescription = '';
     let lastRawAnalysis = '';
     let lastImageUrl = '';
     let lastDreamDate = '';
@@ -1176,6 +1177,7 @@
         const analyzeDream = httpsCallable(fns, 'analyzeDream');
         const result = await analyzeDream({ description, dreamDate, name, wakingContext });
         const { analysis, imageUrl, remainingFree } = result.data;
+        lastDreamDescription = description;
         lastRawAnalysis = analysis || '';
         lastImageUrl = imageUrl || '';
         lastDreamDate = dreamDate || '';
@@ -1230,9 +1232,11 @@
 
     window.shareLatestDreamCard = function() {
       openDreamShareCardModal({
+        dreamDescription: lastDreamDescription || descEl?.value?.trim() || '',
         rawAnalysis: lastRawAnalysis || document.getElementById('analysisText')?.innerText || '',
         imageUrl: lastImageUrl || document.getElementById('resultImageEl')?.src || '',
         dreamDate: lastDreamDate,
+        defaultMode: 'full',
         isHe: true,
         showToast
       });

@@ -1,13 +1,20 @@
-// dream-share-card.js — Privacy-First 9:16 Story & WhatsApp Dream Insight Card Generator
-// Renders a 1080x1920 Lucid Dawn fine-art poster containing ONLY the dream artwork + distilled psychological
-// insight / reflection question (NEVER the private dream narrative).
+// dream-share-card.js — Dual-Mode Dream Sharing Studio:
+// Mode 1 ("full"): Shares the complete Dream Narrative (optional toggle) + Full Psychological Reading
+//                  as clean, un-truncated WhatsApp/Message text OR as a full-length illustrated scroll PNG.
+// Mode 2 ("story"): Privacy-First 9:16 Story Card containing dream artwork + a real distilled insight quote.
 
-const SHARE_SITE_EN = 'https://www.dream-analytics.com/?utm_source=dream_card&utm_medium=share';
-const SHARE_SITE_HE = 'https://www.dream-analytics.com/he/?utm_source=dream_card&utm_medium=share';
+const SHARE_SITE_EN = 'https://www.dream-analytics.com/?utm_source=dream_share&utm_medium=whatsapp';
+const SHARE_SITE_HE = 'https://www.dream-analytics.com/he/?utm_source=dream_share&utm_medium=whatsapp';
+
+const GENERIC_PREAMBLE_RE =
+  /(כמאמן|כאנליסט|אני ניגש לחלום|ניגש לחלום שלך|תודה ששיתפת|תודה על השיתוף|החלום ששיתפת|החלום שתיארת הוא|לא רק כרצף של אירועים|כהודעה מהלא-מודע שמנסה לעזור|נצלול יחד|בוא נצלול|בואי נצלול|נתבונן בחלום שלך משלוש|as a personal|as a .*coach|as a .*analyst|as a jungian|i approach your dream|thank you for sharing|thanks for sharing|let['’]?s explore your dream|not merely as a sequence of events)/i;
+
+const SECTION_HEADER_ONLY_RE =
+  /^(jungian|freudian|alternative|gestalt|reflection questions|summary|core archetype|ניתוח יונג|זווית יונג|פירוש יונג|זווית פרויד|ניתוח פרויד|פרשנויות|גשטאלט|גישת הגשטאלט|שאלות למחשבה|שאלות התבוננות|לסיכום)/i;
 
 function cleanMarkdownLine(line) {
   return String(line || '')
-    .replace(/^#{1,4}\s+/, '')
+    .replace(/^#{1,6}\s+/, '')
     .replace(/^[-*•]\s+/, '')
     .replace(/^\d+[.)]\s+/, '')
     .replace(/\*\*(.+?)\*\*/g, '$1')
@@ -20,27 +27,36 @@ export function extractShareableQuotes(rawAnalysis, isHe = false) {
   const lines = String(rawAnalysis || '')
     .split(/\r?\n/)
     .map(cleanMarkdownLine)
-    .filter((l) => l.length >= 32);
+    .filter((l) => l.length >= 30);
 
   const insights = [];
   const questions = [];
 
   for (const line of lines) {
-    // Skip section header lines
-    if (/^(jungian|freudian|alternative|gestalt|reflection questions|ניתוח יונג|פרשנויות|שאלות למחשבה|שאלות התבוננות)/i.test(line) && line.length < 65) {
+    if (SECTION_HEADER_ONLY_RE.test(line) && line.length < 75) {
       continue;
     }
     if (line.includes('?')) {
       const qSentences = line.match(/[^.!?]*\?/g) || [line];
       for (const qs of qSentences) {
         const cleanQ = qs.trim().replace(/^[-–—:\s]+/, '');
-        if (cleanQ.length >= 28 && cleanQ.length <= 210) questions.push(cleanQ);
+        if (cleanQ.length >= 28 && cleanQ.length <= 220 && !GENERIC_PREAMBLE_RE.test(cleanQ)) {
+          questions.push(cleanQ);
+        }
       }
     } else {
       const sentences = line.split(/(?<=[.!])\s+/);
       for (const s of sentences) {
-        const cleanS = s.trim();
-        if (cleanS.length >= 45 && cleanS.length <= 220) insights.push(cleanS);
+        // Strip leading inline subhead like "הצל והפרסונה: ..." if short prefix
+        const cleanS = s.trim().replace(/^[^:]{2,28}:\s+/, '').trim();
+        if (
+          cleanS.length >= 45 &&
+          cleanS.length <= 225 &&
+          !GENERIC_PREAMBLE_RE.test(cleanS) &&
+          !SECTION_HEADER_ONLY_RE.test(cleanS)
+        ) {
+          insights.push(cleanS);
+        }
       }
     }
   }
@@ -52,11 +68,86 @@ export function extractShareableQuotes(rawAnalysis, isHe = false) {
     ? 'איזה מסר מתוך הלילה הזה מבקש מכם תשומת לב עדינה היום?'
     : 'Which quiet signal from last night asks for gentle room in your waking day?';
 
+  const uniqueInsights = [...new Set(insights)];
+
   return {
-    insight: insights[0] || lines[0]?.slice(0, 200) || fallbackInsight,
-    altInsight: insights[1] || insights[0] || fallbackInsight,
+    insights: uniqueInsights.length ? uniqueInsights.slice(0, 6) : [fallbackInsight],
+    insight: uniqueInsights[0] || fallbackInsight,
+    altInsight: uniqueInsights[1] || uniqueInsights[0] || fallbackInsight,
     question: questions[0] || fallbackQuestion
   };
+}
+
+/**
+ * Formats the complete dream + full interpretation cleanly for WhatsApp, iMessage, Telegram, or Email.
+ * Uses native WhatsApp bold (*heading*) for headers and strips noisy raw Markdown tokens.
+ */
+export function buildFullReadingShareText({
+  dreamDescription = '',
+  includeDream = true,
+  rawAnalysis = '',
+  dreamDate = '',
+  isHe = false
+}) {
+  const shareUrl = isHe ? SHARE_SITE_HE : SHARE_SITE_EN;
+  const dateLabel = dreamDate ? ` (${dreamDate})` : '';
+  const parts = [];
+
+  if (isHe) {
+    parts.push(`*פירוש חלום מלא מתוך DreamCoach${dateLabel}*`);
+  } else {
+    parts.push(`*Full Dream Reflection via DreamCoach${dateLabel}*`);
+  }
+
+  const cleanDream = String(dreamDescription || '').trim();
+  if (includeDream && cleanDream) {
+    parts.push(isHe ? `*החלום:*\n${cleanDream}` : `*The Dream:*\n${cleanDream}`);
+  }
+
+  const rawLines = String(rawAnalysis || '').split(/\r?\n/);
+  const formattedLines = [];
+
+  for (const rawLine of rawLines) {
+    const trimmed = rawLine.trim();
+    if (!trimmed) {
+      if (formattedLines.length && formattedLines[formattedLines.length - 1] !== '') {
+        formattedLines.push('');
+      }
+      continue;
+    }
+    if (/^---+$/.test(trimmed)) continue;
+
+    // Markdown headings -> clean WhatsApp bold line
+    const headingMatch = trimmed.match(/^#{1,6}\s+(.+)$/);
+    if (headingMatch) {
+      const hText = headingMatch[1].replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*/g, '').trim();
+      if (formattedLines.length && formattedLines[formattedLines.length - 1] !== '') {
+        formattedLines.push('');
+      }
+      formattedLines.push(`*${hText}*`);
+      continue;
+    }
+
+    // Convert **bold** to WhatsApp *bold* and normalize bullets
+    let line = trimmed
+      .replace(/^[-*]\s+/, '• ')
+      .replace(/\*\*(.+?)\*\*/g, '*$1*');
+
+    formattedLines.push(line);
+  }
+
+  const cleanAnalysis = formattedLines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  if (cleanAnalysis) {
+    parts.push(isHe ? `*הפירוש הפסיכולוגי:*\n${cleanAnalysis}` : `*Psychological Reflection:*\n${cleanAnalysis}`);
+  }
+
+  parts.push(
+    isHe
+      ? `נוצר ב-DreamCoach (יומן ופירוש חלומות לפי יונג, פרויד וגשטאלט):\n${shareUrl}`
+      : `Created with DreamCoach (Jungian, Freudian & Gestalt dream journal):\n${shareUrl}`
+  );
+
+  return parts.join('\n\n');
 }
 
 function loadCorsImage(src) {
@@ -113,18 +204,242 @@ function wrapCanvasText(ctx, text, maxWidth, maxLines = 6) {
     } else {
       lines.push(current);
       current = word;
-      if (lines.length >= maxLines - 1) break;
+      if (maxLines && lines.length >= maxLines - 1) break;
     }
   }
   if (current) {
-    if (lines.length === maxLines - 1 && words.length > 0) {
-      while (ctx.measureText(current).width > maxWidth && current.length > 10) {
-        current = current.slice(0, -4).trim() + '…';
+    if (maxLines && lines.length === maxLines - 1 && words.length > 0) {
+      const remainingIdx = words.join(' ').length;
+      if (remainingIdx > 0 && lines.join(' ').length + current.length < String(text || '').trim().length) {
+        while (ctx.measureText(current).width > maxWidth && current.length > 10) {
+          current = current.slice(0, -4).trim() + '…';
+        }
       }
     }
     lines.push(current);
   }
-  return lines.slice(0, maxLines);
+  return maxLines ? lines.slice(0, maxLines) : lines;
+}
+
+function wrapParagraphUnbounded(ctx, text, maxWidth) {
+  const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const lines = [];
+  let current = '';
+  for (const word of words) {
+    const test = current ? `${current} ${word}` : word;
+    if (ctx.measureText(test).width <= maxWidth || !current) {
+      current = test;
+    } else {
+      lines.push(current);
+      current = word;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
+/**
+ * Renders a full-length dynamic-height illustrated reading scroll PNG (1080 x dynamic H)
+ * containing the artwork + optional full dream narrative + complete psychological interpretation.
+ */
+export async function renderFullReadingScrollCanvas({
+  imageUrl = '',
+  dreamDescription = '',
+  includeDream = true,
+  rawAnalysis = '',
+  dreamDate = '',
+  isHe = false
+}) {
+  if (document.fonts && document.fonts.ready) {
+    try { await document.fonts.ready; } catch (_) {}
+  }
+
+  const W = 1080;
+  const padX = 84;
+  const contentW = W - padX * 2;
+  const measureCanvas = document.createElement('canvas');
+  const mCtx = measureCanvas.getContext('2d');
+
+  const bodyFont = isHe
+    ? '400 28px "Rubik", "Montserrat", sans-serif'
+    : '400 28px "Plus Jakarta Sans", -apple-system, sans-serif';
+  const boldFont = isHe
+    ? '700 31px "Montserrat", "Rubik", sans-serif'
+    : '700 32px "Plus Jakarta Sans", -apple-system, sans-serif';
+  const lineH = 44;
+
+  // Parse blocks for layout + exact height measurement
+  const cleanDream = includeDream ? String(dreamDescription || '').trim() : '';
+  let dreamLines = [];
+  if (cleanDream) {
+    mCtx.font = bodyFont;
+    for (const para of cleanDream.split(/\r?\n/).filter((p) => p.trim())) {
+      dreamLines.push(...wrapParagraphUnbounded(mCtx, para, contentW - 72));
+    }
+  }
+
+  const analysisBlocks = [];
+  for (const rawLine of String(rawAnalysis || '').split(/\r?\n/)) {
+    const t = rawLine.trim();
+    if (!t || /^---+$/.test(t)) continue;
+    const hMatch = t.match(/^#{1,6}\s+(.+)$/);
+    if (hMatch) {
+      mCtx.font = boldFont;
+      const hClean = hMatch[1].replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*/g, '').trim();
+      analysisBlocks.push({ type: 'heading', lines: wrapParagraphUnbounded(mCtx, hClean, contentW) });
+    } else {
+      const pClean = t
+        .replace(/^[-*]\s+/, '• ')
+        .replace(/\*\*(.+?)\*\*/g, '$1')
+        .replace(/\*(.+?)\*/g, '$1');
+      const isShortBoldHeader = /^\*\*[^*]+\*\*:?$/.test(t) && pClean.length < 75;
+      mCtx.font = isShortBoldHeader ? boldFont : bodyFont;
+      analysisBlocks.push({
+        type: isShortBoldHeader ? 'heading' : 'para',
+        lines: wrapParagraphUnbounded(mCtx, pClean, contentW)
+      });
+    }
+  }
+
+  let totalH = 220; // masthead
+  totalH += 560 + 44; // artwork plate
+  if (dreamLines.length) {
+    totalH += 90 + dreamLines.length * lineH + 44;
+  }
+  totalH += 56; // section title
+  for (const b of analysisBlocks) {
+    totalH += (b.type === 'heading' ? 26 : 14) + b.lines.length * lineH;
+  }
+  totalH += 170; // footer
+  totalH = Math.min(Math.max(totalH, 1400), 9600);
+
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = totalH;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  const bgGrad = ctx.createLinearGradient(0, 0, W, totalH);
+  bgGrad.addColorStop(0, '#F6F8FC');
+  bgGrad.addColorStop(0.5, '#EFF3FA');
+  bgGrad.addColorStop(1, '#F7F8FC');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, totalH);
+
+  ctx.strokeStyle = 'rgba(17, 20, 32, 0.10)';
+  ctx.lineWidth = 2;
+  drawRoundedRect(ctx, 36, 36, W - 72, totalH - 72, 42);
+  ctx.stroke();
+
+  // Masthead
+  let logoImg = null;
+  try { logoImg = await loadCorsImage('/img/logo-crescent.png'); } catch (_) {}
+  ctx.direction = 'ltr';
+  ctx.font = '700 36px "Montserrat", -apple-system, sans-serif';
+  const brandTitle = 'DreamCoach';
+  const titleW = ctx.measureText(brandTitle).width;
+  const logoSize = 44;
+  const totalBrandW = logoImg ? logoSize + 14 + titleW : titleW;
+  const startBrandX = (W - totalBrandW) / 2;
+  if (logoImg) ctx.drawImage(logoImg, startBrandX, 82, logoSize, logoSize);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#111420';
+  ctx.fillText(brandTitle, logoImg ? startBrandX + logoSize + 14 : startBrandX, 117);
+
+  ctx.textAlign = 'center';
+  ctx.font = isHe ? '600 22px "Montserrat", "Rubik", sans-serif' : '600 20px "JetBrains Mono", sans-serif';
+  ctx.fillStyle = '#2E466E';
+  const dateTag = dreamDate ? ` · ${dreamDate}` : '';
+  ctx.fillText(
+    isHe ? `פירוש חלום פסיכולוגי מלא${dateTag}` : `COMPLETE DEPTH-PSYCHOLOGY READING${dateTag}`,
+    W / 2,
+    162
+  );
+
+  let y = 204;
+
+  // Artwork
+  let artworkImg = null;
+  if (imageUrl) {
+    try { artworkImg = await loadCorsImage(imageUrl); } catch (_) {}
+  }
+  if (!artworkImg) {
+    try { artworkImg = await loadCorsImage('/img/surreal-dawn-horizon.jpg'); } catch (_) {}
+  }
+  if (artworkImg) {
+    drawCoverImage(ctx, artworkImg, padX, y, contentW, 540, 32);
+  }
+  y += 584;
+
+  const textX = isHe ? W - padX : padX;
+  ctx.direction = isHe ? 'rtl' : 'ltr';
+  ctx.textAlign = isHe ? 'right' : 'left';
+
+  // Dream Narrative Box
+  if (dreamLines.length) {
+    const boxH = 82 + dreamLines.length * lineH;
+    ctx.fillStyle = '#FFFFFF';
+    drawRoundedRect(ctx, padX, y, contentW, boxH, 28);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(46, 70, 110, 0.18)';
+    ctx.lineWidth = 2;
+    drawRoundedRect(ctx, padX, y, contentW, boxH, 28);
+    ctx.stroke();
+
+    const innerX = isHe ? W - padX - 36 : padX + 36;
+    ctx.font = isHe ? '700 23px "Montserrat", "Rubik", sans-serif' : '700 22px "Plus Jakarta Sans", sans-serif';
+    ctx.fillStyle = '#2E466E';
+    ctx.fillText(isHe ? 'סיפור החלום:' : 'THE DREAM:', innerX, y + 44);
+
+    ctx.font = bodyFont;
+    ctx.fillStyle = '#1E2536';
+    let dy = y + 88;
+    for (const dl of dreamLines) {
+      ctx.fillText(dl, innerX, dy);
+      dy += lineH;
+    }
+    y += boxH + 44;
+  }
+
+  // Analysis Heading
+  ctx.font = boldFont;
+  ctx.fillStyle = '#2E466E';
+  ctx.fillText(isHe ? 'העיון הפסיכולוגי (יונג · פרויד · גשטאלט):' : 'Psychological Reflection (Jung · Freud · Gestalt):', textX, y + 24);
+  y += 54;
+
+  for (const b of analysisBlocks) {
+    if (y > totalH - 150) break;
+    if (b.type === 'heading') {
+      y += 22;
+      ctx.font = boldFont;
+      ctx.fillStyle = '#111420';
+    } else {
+      y += 12;
+      ctx.font = bodyFont;
+      ctx.fillStyle = '#2B3346';
+    }
+    for (const l of b.lines) {
+      if (y > totalH - 140) break;
+      ctx.fillText(l, textX, y + 24);
+      y += lineH;
+    }
+  }
+
+  // Footer
+  ctx.direction = 'ltr';
+  ctx.textAlign = 'center';
+  ctx.strokeStyle = 'rgba(17,20,32,0.10)';
+  ctx.beginPath();
+  ctx.moveTo(padX, totalH - 118);
+  ctx.lineTo(W - padX, totalH - 118);
+  ctx.stroke();
+
+  ctx.font = '700 26px "Montserrat", sans-serif';
+  ctx.fillStyle = '#2E466E';
+  ctx.fillText('DreamCoach · www.dream-analytics.com', W / 2, totalH - 70);
+
+  return canvas;
 }
 
 export async function renderDreamShareCanvas({
@@ -132,7 +447,7 @@ export async function renderDreamShareCanvas({
   quoteText = '',
   reflectionQuestion = '',
   dreamDate = '',
-  theme = 'dawn', // 'dawn' | 'noir'
+  theme = 'dawn',
   isHe = false
 }) {
   if (document.fonts && document.fonts.ready) {
@@ -147,7 +462,6 @@ export async function renderDreamShareCanvas({
   const ctx = canvas.getContext('2d');
   const isNoir = theme === 'noir';
 
-  // 1. Background Surface (Lucid Dawn Alabaster or Chamber Noir)
   const bgGrad = ctx.createLinearGradient(0, 0, W, H);
   if (isNoir) {
     bgGrad.addColorStop(0, '#0D101B');
@@ -161,7 +475,6 @@ export async function renderDreamShareCanvas({
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, W, H);
 
-  // Subtle ambient dawn aura glow
   const aura = ctx.createRadialGradient(W * 0.72, 260, 40, W * 0.65, 340, 560);
   aura.addColorStop(0, isNoir ? 'rgba(91, 134, 198, 0.22)' : 'rgba(130, 158, 224, 0.22)');
   aura.addColorStop(0.6, isNoir ? 'rgba(210, 145, 132, 0.08)' : 'rgba(235, 182, 168, 0.16)');
@@ -169,13 +482,11 @@ export async function renderDreamShareCanvas({
   ctx.fillStyle = aura;
   ctx.fillRect(0, 0, W, 980);
 
-  // Outer fine-art card border
   ctx.strokeStyle = isNoir ? 'rgba(243, 245, 249, 0.14)' : 'rgba(17, 20, 32, 0.10)';
   ctx.lineWidth = 2;
   drawRoundedRect(ctx, 44, 44, W - 88, H - 88, 48);
   ctx.stroke();
 
-  // 2. Centered Masthead
   let logoImg = null;
   try { logoImg = await loadCorsImage('/img/logo-crescent.png'); } catch (_) {}
 
@@ -205,7 +516,6 @@ export async function renderDreamShareCanvas({
     178
   );
 
-  // 3. Surreal Dream Plate (904 x 660)
   const plateX = 88;
   const plateY = 224;
   const plateW = W - 176;
@@ -231,7 +541,6 @@ export async function renderDreamShareCanvas({
   drawRoundedRect(ctx, plateX, plateY, plateW, plateH, 36);
   ctx.stroke();
 
-  // 4. Clinical Lens Pill
   const pillY = 934;
   const pillText = isHe ? 'יונג · פרויד · גשטאלט' : 'JUNGIAN · FREUDIAN · GESTALT';
   ctx.font = isHe ? '700 22px "Montserrat", "Rubik", sans-serif' : '600 20px "JetBrains Mono", sans-serif';
@@ -243,7 +552,6 @@ export async function renderDreamShareCanvas({
   ctx.textAlign = 'center';
   ctx.fillText(pillText, W / 2, pillY + 33);
 
-  // 5. Primary Distilled Insight Quote
   ctx.direction = isHe ? 'rtl' : 'ltr';
   ctx.textAlign = isHe ? 'right' : 'left';
   const textX = isHe ? W - 104 : 104;
@@ -262,7 +570,6 @@ export async function renderDreamShareCanvas({
     cursorY += quoteLineH;
   }
 
-  // 6. Waking Reflection Question Box
   if (reflectionQuestion) {
     const boxY = Math.max(cursorY + 24, 1410);
     const boxH = 230;
@@ -297,7 +604,6 @@ export async function renderDreamShareCanvas({
     }
   }
 
-  // 7. Bottom Colophon & Organic Discovery URL
   ctx.direction = 'ltr';
   ctx.textAlign = 'center';
   ctx.strokeStyle = isNoir ? 'rgba(255,255,255,0.12)' : 'rgba(17,20,32,0.10)';
@@ -333,65 +639,106 @@ function ensureShareDialog(isHe) {
   dlg.setAttribute('closedby', 'any');
   dlg.dir = isHe ? 'rtl' : 'ltr';
   dlg.innerHTML = `
-    <div class="p-5 sm:p-7 space-y-5 text-start max-w-xl mx-auto">
-      <div class="flex items-start justify-between gap-3 pb-3.5 border-b border-[#111420]/10">
+    <div class="p-5 sm:p-7 space-y-4 text-start max-w-xl mx-auto">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-[#111420]/10">
         <div>
           <span class="text-xs font-bold text-[#2E466E] uppercase tracking-wider">
-            ${isHe ? 'שיתוף אנונימי לסטורי ולוואטסאפ · 100% פרטיות' : 'ANONYMOUS STORY & WHATSAPP CARD · 100% PRIVATE'}
+            ${isHe ? 'שיתוף לוואטסאפ, הודעות וסטורי' : 'SHARE TO WHATSAPP, MESSAGES & STORY'}
           </span>
           <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] m-0 mt-0.5">
-            ${isHe ? 'כרטיס התובנה מהחלום שלך' : 'Your Shareable Dream Insight Card'}
+            ${isHe ? 'שיתוף החלום והפירוש שלך' : 'Share Your Dream & Reading'}
           </h2>
-          <p class="text-xs text-[#6C768C] m-0 mt-1">
-            ${isHe ? 'טקסט החלום האישי אינו מופיע בכרטיס — רק האיור ומשפט התובנה שתבחרו.' : 'Your private dream text is never shown — only your dream artwork and selected insight.'}
-          </p>
         </div>
         <button type="button" id="dcShareCloseBtn" class="dc-mobile-toggle !inline-flex shrink-0" aria-label="${isHe ? 'סגירה' : 'Close'}">
           <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
         </button>
       </div>
 
-      <!-- Theme Switcher + Editable Quote -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <button type="button" id="dcThemeDawnBtn" class="waking-state-pill !py-1.5 !px-3.5 !text-xs cursor-pointer" aria-pressed="true">
-            ${isHe ? 'שחר בהיר (Lucid Dawn)' : 'Lucid Dawn (Light)'}
+      <!-- Mode Switcher: Full Dream + Solution vs Short Story Card -->
+      <div id="dcShareModeTabs" class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#EBEEF5] border border-[#111420]/10">
+        <button type="button" id="dcModeFullBtn" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white text-[#111420] shadow-sm">
+          ${isHe ? 'החלום והפירוש המלא' : 'Full Dream & Reading'}
+        </button>
+        <button type="button" id="dcModeStoryBtn" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer text-[#465066] hover:text-[#111420]">
+          ${isHe ? 'כרטיס תובנה קצר לסטורי' : 'Short 9:16 Story Card'}
+        </button>
+      </div>
+
+      <!-- PANEL 1: Full Dream & Complete Interpretation -->
+      <div id="dcPanelFull" class="space-y-3.5">
+        <label id="dcIncludeDreamWrap" class="flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 bg-[#F6F8FB] border border-[#111420]/10 cursor-pointer select-none">
+          <span class="text-xs sm:text-sm font-medium text-[#111420]">
+            ${isHe ? 'לכלול בשיתוף גם את סיפור החלום עצמו' : 'Include my dream narrative alongside the full reading'}
+          </span>
+          <input type="checkbox" id="dcIncludeDreamToggle" checked class="w-4 h-4 rounded accent-[#2E466E] cursor-pointer"/>
+        </label>
+
+        <div class="rounded-2xl bg-[#F6F8FB] border border-[#111420]/10 p-3.5 max-h-[250px] overflow-y-auto">
+          <pre id="dcFullSharePreview" class="whitespace-pre-wrap font-sans text-xs sm:text-[13px] text-[#2B3346] leading-relaxed m-0"></pre>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5">
+          <button type="button" id="dcShareFullNativeBtn" class="btn-gold !py-3 !px-5 !text-sm w-full">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">send</span>
+            <span>${isHe ? 'שיתוף החלום והפירוש המלא (וואטסאפ / הודעות)' : 'Share Full Dream & Reading (WhatsApp / Apps)'}</span>
           </button>
-          <button type="button" id="dcThemeNoirBtn" class="waking-state-pill !py-1.5 !px-3.5 !text-xs cursor-pointer" aria-pressed="false">
-            ${isHe ? 'לילה עמוק (Noir)' : 'Chamber Noir (Dark)'}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" id="dcShareFullScrollImgBtn" class="btn-ghost !py-2.5 !px-4 !text-xs sm:!text-sm w-full">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">image</span>
+              <span>${isHe ? 'שיתוף כתמונה מעוצבת מלאה' : 'Share Full Illustrated Image'}</span>
+            </button>
+            <button type="button" id="dcCopyFullTextBtn" class="btn-ghost !py-2.5 !px-4 !text-xs sm:!text-sm w-full">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">content_copy</span>
+              <span>${isHe ? 'העתקת הטקסט המלא' : 'Copy Full Reading'}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-0.5 text-xs text-[#6C768C]">
+          <a id="dcFullWhatsappDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="text-[#2E466E] font-semibold hover:underline no-underline">
+            ${isHe ? 'שליחה ישירה של הכל בוואטסאפ ←' : 'Open directly in WhatsApp →'}
+          </a>
+          <span>${isHe ? 'נשלח במלואו ללא קיצור' : 'Sent in full without truncation'}</span>
+        </div>
+      </div>
+
+      <!-- PANEL 2: Anonymous 9:16 Story Card -->
+      <div id="dcPanelStory" class="hidden space-y-3.5">
+        <p class="text-xs text-[#6C768C] m-0">
+          ${isHe ? 'בכרטיס הסטורי טקסט החלום נשאר פרטי — מופיעים רק איור החלום ומשפט תובנה נבחר.' : 'Story mode keeps your dream narrative private — showing only your dream artwork and a single insight.'}
+        </p>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button type="button" id="dcThemeDawnBtn" class="waking-state-pill !py-1.5 !px-3.5 !text-xs cursor-pointer" aria-pressed="true">
+              ${isHe ? 'שחר בהיר (Lucid Dawn)' : 'Lucid Dawn (Light)'}
+            </button>
+            <button type="button" id="dcThemeNoirBtn" class="waking-state-pill !py-1.5 !px-3.5 !text-xs cursor-pointer" aria-pressed="false">
+              ${isHe ? 'לילה עמוק (Noir)' : 'Chamber Noir (Dark)'}
+            </button>
+          </div>
+          <button type="button" id="dcSwapQuoteBtn" class="dc-lang-btn !min-h-[32px] !py-1 !px-3 !text-xs cursor-pointer">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">refresh</span>
+            <span>${isHe ? 'החלפת משפט' : 'Swap quote'}</span>
           </button>
         </div>
-        <button type="button" id="dcSwapQuoteBtn" class="dc-lang-btn !min-h-[32px] !py-1 !px-3 !text-xs cursor-pointer">
-          <span class="material-symbols-outlined text-sm" aria-hidden="true">refresh</span>
-          <span>${isHe ? 'החלפת משפט' : 'Swap quote'}</span>
-        </button>
-      </div>
 
-      <!-- Live 9:16 Poster Preview -->
-      <div class="rounded-2xl bg-[#EBEEF5] p-3 border border-[#111420]/10 flex items-center justify-center">
-        <img id="dcSharePreviewImg" alt="${isHe ? 'תצוגה מקדימה של כרטיס החלום' : 'Dream insight card preview'}"
-          class="max-h-[420px] w-auto rounded-xl shadow-md border border-[#111420]/10 object-contain"/>
-      </div>
+        <div class="rounded-2xl bg-[#EBEEF5] p-3 border border-[#111420]/10 flex items-center justify-center">
+          <img id="dcSharePreviewImg" alt="${isHe ? 'תצוגה מקדימה של כרטיס החלום' : 'Dream insight card preview'}"
+            class="max-h-[370px] w-auto rounded-xl shadow-md border border-[#111420]/10 object-contain"/>
+        </div>
 
-      <!-- Action Buttons -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <button type="button" id="dcNativeShareBtn" class="btn-gold !py-3 !px-5 !text-sm w-full">
-          <span class="material-symbols-outlined text-base" aria-hidden="true">ios_share</span>
-          <span>${isHe ? 'שיתוף לסטורי / וואטסאפ' : 'Share to Story / WhatsApp'}</span>
-        </button>
-        <button type="button" id="dcDownloadPngBtn" class="btn-ghost !py-3 !px-5 !text-sm w-full">
-          <span class="material-symbols-outlined text-base" aria-hidden="true">download</span>
-          <span>${isHe ? 'הורדת תמונת 9:16' : 'Download 9:16 PNG'}</span>
-        </button>
-      </div>
-
-      <div class="flex items-center justify-between gap-2 pt-1 text-xs text-[#6C768C]">
-        <a id="dcWhatsappTextLink" href="#" target="_blank" rel="noopener noreferrer" class="text-[#2E466E] font-semibold hover:underline no-underline">
-          ${isHe ? 'שליחה מהירה בוואטסאפ עם קישור ←' : 'Quick send via WhatsApp Web →'}
-        </a>
-        <button type="button" id="dcCopyShareLinkBtn" class="text-[#465066] hover:text-[#111420] font-semibold cursor-pointer bg-transparent border-0 p-0 underline">
-          ${isHe ? 'העתקת קישור להזמנת חברים' : 'Copy invite link'}
-        </button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" id="dcNativeShareBtn" class="btn-gold !py-3 !px-5 !text-sm w-full">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">ios_share</span>
+            <span>${isHe ? 'שיתוף כרטיס לסטורי' : 'Share Story Card'}</span>
+          </button>
+          <button type="button" id="dcDownloadPngBtn" class="btn-ghost !py-3 !px-5 !text-sm w-full">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">download</span>
+            <span>${isHe ? 'הורדת תמונת 9:16' : 'Download 9:16 PNG'}</span>
+          </button>
+        </div>
       </div>
     </div>
   `;
@@ -404,24 +751,72 @@ function ensureShareDialog(isHe) {
 }
 
 export async function openDreamShareCardModal({
+  dreamDescription = '',
   rawAnalysis = '',
   imageUrl = '',
   dreamDate = '',
+  defaultMode = '', // 'full' | 'story' (auto-selects 'full' when full reading exists)
   isHe = false,
   showToast = null
 }) {
   const dlg = ensureShareDialog(isHe);
   const extracted = extractShareableQuotes(rawAnalysis, isHe);
-  const quoteOptions = [extracted.insight, extracted.altInsight].filter(Boolean);
+  const quoteOptions = extracted.insights;
   let quoteIdx = 0;
   let activeTheme = 'dawn';
-  let latestBlob = null;
+  let latestStoryBlob = null;
+
+  const hasDreamText = Boolean(String(dreamDescription || '').trim());
+  const isFullCapable = hasDreamText || String(rawAnalysis || '').trim().length > 260;
+
+  const modeTabs = dlg.querySelector('#dcShareModeTabs');
+  const btnModeFull = dlg.querySelector('#dcModeFullBtn');
+  const btnModeStory = dlg.querySelector('#dcModeStoryBtn');
+  const panelFull = dlg.querySelector('#dcPanelFull');
+  const panelStory = dlg.querySelector('#dcPanelStory');
+
+  const includeWrap = dlg.querySelector('#dcIncludeDreamWrap');
+  const includeToggle = dlg.querySelector('#dcIncludeDreamToggle');
+  const fullPreviewEl = dlg.querySelector('#dcFullSharePreview');
+  const fullWaLink = dlg.querySelector('#dcFullWhatsappDirectLink');
 
   const previewImg = dlg.querySelector('#dcSharePreviewImg');
   const btnDawn = dlg.querySelector('#dcThemeDawnBtn');
   const btnNoir = dlg.querySelector('#dcThemeNoirBtn');
-  const waLink = dlg.querySelector('#dcWhatsappTextLink');
   const shareUrl = isHe ? SHARE_SITE_HE : SHARE_SITE_EN;
+
+  includeWrap.classList.toggle('hidden', !hasDreamText);
+  includeToggle.checked = hasDreamText;
+  modeTabs.classList.toggle('hidden', !isFullCapable);
+
+  function setMode(mode) {
+    const showFull = mode === 'full' && isFullCapable;
+    panelFull.classList.toggle('hidden', !showFull);
+    panelStory.classList.toggle('hidden', showFull);
+    if (showFull) {
+      btnModeFull.className = 'py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white text-[#111420] shadow-sm';
+      btnModeStory.className = 'py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer text-[#465066] hover:text-[#111420]';
+    } else {
+      btnModeStory.className = 'py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white text-[#111420] shadow-sm';
+      btnModeFull.className = 'py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer text-[#465066] hover:text-[#111420]';
+    }
+  }
+
+  function currentFullText() {
+    return buildFullReadingShareText({
+      dreamDescription,
+      includeDream: hasDreamText && includeToggle.checked,
+      rawAnalysis,
+      dreamDate,
+      isHe
+    });
+  }
+
+  function refreshFullPreview() {
+    const txt = currentFullText();
+    fullPreviewEl.textContent = txt;
+    fullWaLink.href = `https://wa.me/?text=${encodeURIComponent(txt)}`;
+  }
 
   async function refreshPoster() {
     const quoteText = quoteOptions[quoteIdx % quoteOptions.length] || extracted.insight;
@@ -435,13 +830,76 @@ export async function openDreamShareCardModal({
     });
     const dataUrl = canvas.toDataURL('image/png');
     previewImg.src = dataUrl;
-    latestBlob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
-
-    const waText = isHe
-      ? `תובנה פסיכולוגית שעלתה לי הבוקר ב-DreamCoach:\n"${quoteText}"\n\nאפשר לפרש 3 חלומות בחינם כאן: ${shareUrl}`
-      : `A morning reflection from my DreamCoach journal:\n"${quoteText}"\n\nTry 3 free psychological dream readings: ${shareUrl}`;
-    waLink.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+    latestStoryBlob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
   }
+
+  btnModeFull.onclick = () => setMode('full');
+  btnModeStory.onclick = () => setMode('story');
+  includeToggle.onchange = () => refreshFullPreview();
+
+  // Full Text Native Share (sends pure text so WhatsApp never truncates at 1024-char image caption limit!)
+  dlg.querySelector('#dcShareFullNativeBtn').onclick = async () => {
+    const txt = currentFullText();
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: isHe ? 'החלום והפירוש שלי ב-DreamCoach' : 'My DreamCoach Reading',
+          text: txt
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+  };
+
+  // Full Illustrated Scroll Image Share (renders artwork + dream + entire solution into one long high-res PNG)
+  dlg.querySelector('#dcShareFullScrollImgBtn').onclick = async () => {
+    const btn = dlg.querySelector('#dcShareFullScrollImgBtn');
+    const origHTML = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = isHe ? 'מכין תמונה מלאה…' : 'Rendering full image…';
+    try {
+      const scrollCanvas = await renderFullReadingScrollCanvas({
+        imageUrl,
+        dreamDescription,
+        includeDream: hasDreamText && includeToggle.checked,
+        rawAnalysis,
+        dreamDate,
+        isHe
+      });
+      const blob = await new Promise((res) => scrollCanvas.toBlob(res, 'image/png'));
+      const file = blob ? new File([blob], `dreamcoach-full-reading-${dreamDate || 'dream'}.png`, { type: 'image/png' }) : null;
+      if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: isHe ? 'החלום והפירוש המלא · DreamCoach' : 'Full Dream Reading · DreamCoach'
+        });
+        return;
+      }
+      // Download fallback
+      const a = document.createElement('a');
+      a.href = scrollCanvas.toDataURL('image/png');
+      a.download = `dreamcoach-full-reading-${dreamDate || 'dream'}.png`;
+      a.click();
+      if (showToast) showToast(isHe ? 'תמונת הפירוש המלא נשמרה למכשיר!' : 'Full reading image downloaded!', 'success');
+    } catch (err) {
+      if (!err || err.name !== 'AbortError') {
+        if (showToast) showToast(isHe ? 'לא ניתן היה לשתף תמונה כעת, נסו שיתוף טקסט מלא.' : 'Could not share image; try Share Full Text.', 'warning');
+      }
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = origHTML;
+    }
+  };
+
+  dlg.querySelector('#dcCopyFullTextBtn').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(currentFullText());
+      if (showToast) showToast(isHe ? 'החלום והפירוש המלא הועתקו ללוח!' : 'Full dream & reading copied!', 'success');
+    } catch (_) {}
+  };
 
   btnDawn.onclick = () => {
     activeTheme = 'dawn';
@@ -471,20 +929,20 @@ export async function openDreamShareCardModal({
 
   dlg.querySelector('#dcNativeShareBtn').onclick = async () => {
     const quoteText = quoteOptions[quoteIdx % quoteOptions.length] || extracted.insight;
-    const file = latestBlob ? new File([latestBlob], 'dreamcoach-story.png', { type: 'image/png' }) : null;
+    const file = latestStoryBlob ? new File([latestStoryBlob], 'dreamcoach-story.png', { type: 'image/png' }) : null;
     if (navigator.share) {
       try {
         if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({
             files: [file],
             title: 'DreamCoach',
-            text: isHe ? `"${quoteText}" — DreamCoach` : `"${quoteText}" — DreamCoach`
+            text: `"${quoteText}" — DreamCoach\n${shareUrl}`
           });
           return;
         }
         await navigator.share({
           title: 'DreamCoach',
-          text: isHe ? `"${quoteText}"` : `"${quoteText}"`,
+          text: `"${quoteText}"`,
           url: shareUrl
         });
         return;
@@ -492,17 +950,11 @@ export async function openDreamShareCardModal({
         if (err && err.name === 'AbortError') return;
       }
     }
-    // Desktop fallback: download PNG automatically + copy link
     dlg.querySelector('#dcDownloadPngBtn').click();
   };
 
-  dlg.querySelector('#dcCopyShareLinkBtn').onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      if (showToast) showToast(isHe ? 'הקישור הועתק ללוח!' : 'Invite link copied!', 'success');
-    } catch (_) {}
-  };
-
+  refreshFullPreview();
+  setMode(defaultMode || (isFullCapable ? 'full' : 'story'));
   await refreshPoster();
   if (!dlg.open) dlg.showModal();
 }

@@ -304,7 +304,7 @@
         <div class="flex flex-wrap gap-2.5">
           <button type="button" onclick="shareCurrentDreamCard()" class="btn-gold !py-2 !px-4 !min-h-[40px] !text-xs">
             <span class="material-symbols-outlined text-sm" aria-hidden="true">ios_share</span>
-            <span>כרטיס שיתוף לסטורי / וואטסאפ</span>
+            <span>שיתוף החלום והפירוש</span>
           </button>
           <button type="button" onclick="downloadDreamDoc()" class="btn-ghost !py-2 !px-4 !min-h-[40px] !text-xs">
             <span>שמירה כקובץ (.doc)</span>
@@ -325,7 +325,7 @@
     import { initAuthGuard, isPro, getUserData } from '/js/auth.js';
     import { showToast, formatAnalysisHTML, escapeHTML, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=12';
     import { mountDreamModalProTools } from '/js/pro-suite.js?v=13';
-    import { openDreamShareCardModal } from '/js/dream-share-card.js?v=11';
+    import { openDreamShareCardModal } from '/js/dream-share-card.js?v=12';
     import {
       collection, query, where, orderBy, limit,
       startAfter, getDocs, getCountFromServer
@@ -650,9 +650,11 @@
     window.shareCurrentDreamCard = function () {
       if (!currentDream) return;
       openDreamShareCardModal({
+        dreamDescription: currentDream.description || document.getElementById('modalDreamText')?.innerText || '',
         rawAnalysis: currentDream.analysis || document.getElementById('modalAnalysis')?.innerText || '',
         imageUrl: currentDream.imageUrl || document.getElementById('modalImageEl')?.src || '',
         dreamDate: currentDream.dreamDate || '',
+        defaultMode: 'full',
         isHe: true,
         showToast
       });
