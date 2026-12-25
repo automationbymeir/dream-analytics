@@ -102,15 +102,21 @@
 
     <!-- Unified Architectural Ledger Strip -->
     <section aria-label="Account statistics" class="dc-card rounded-3xl overflow-hidden grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-[#111420]/10">
-      <div class="p-5 md:p-6 space-y-1.5">
-        <span class="block font-mono-meta text-[#6C768C]">TOTAL ENTRIES</span>
-        <p id="statTotal" class="text-3xl md:text-4xl font-headline text-[#111420] m-0">0</p>
-      </div>
+      <button type="button" onclick="jumpToJournalHistory()" class="p-5 md:p-6 space-y-1.5 text-start cursor-pointer hover:bg-[#F6F8FB] active:bg-[#EBEEF5] transition-colors group border-0 bg-transparent w-full" aria-label="Jump to saved journal entries">
+        <span class="flex items-center justify-between gap-1 font-mono-meta text-[#6C768C] group-hover:text-[#2E466E] transition-colors">
+          <span>TOTAL ENTRIES</span>
+          <span class="text-[11px] font-sans font-semibold text-[#2E466E] opacity-70 group-hover:opacity-100">History ↓</span>
+        </span>
+        <p id="statTotal" class="text-3xl md:text-4xl font-headline text-[#111420] group-hover:text-[#2E466E] transition-colors m-0">0</p>
+      </button>
 
-      <div class="p-5 md:p-6 space-y-1.5">
-        <span class="block font-mono-meta text-[#6C768C]">THIS MONTH</span>
-        <p id="statMonth" class="text-3xl md:text-4xl font-headline text-[#111420] m-0">0</p>
-      </div>
+      <button type="button" onclick="jumpToJournalHistory()" class="p-5 md:p-6 space-y-1.5 text-start cursor-pointer hover:bg-[#F6F8FB] active:bg-[#EBEEF5] transition-colors group border-0 bg-transparent w-full" aria-label="Jump to this month's journal entries">
+        <span class="flex items-center justify-between gap-1 font-mono-meta text-[#6C768C] group-hover:text-[#2E466E] transition-colors">
+          <span>THIS MONTH</span>
+          <span class="text-[11px] font-sans font-semibold text-[#2E466E] opacity-70 group-hover:opacity-100">Entries ↓</span>
+        </span>
+        <p id="statMonth" class="text-3xl md:text-4xl font-headline text-[#111420] group-hover:text-[#2E466E] transition-colors m-0">0</p>
+      </button>
 
       <div class="p-5 md:p-6 space-y-1.5">
         <span class="block font-mono-meta text-[#6C768C]">ACTIVE TIER</span>
@@ -188,7 +194,7 @@
     </div>
 
     <!-- Dream Journal Entries -->
-    <section class="space-y-5" aria-labelledby="journalHeading">
+    <section id="journal-entries" class="space-y-5 scroll-mt-24 rounded-3xl transition-shadow duration-500" aria-labelledby="journalHeading">
       <div class="flex items-center justify-between gap-4">
         <h2 id="journalHeading" class="font-headline text-3xl text-[#111420] m-0">Journal Entries</h2>
         <a href="/" class="text-sm font-semibold text-[#2E466E] hover:underline no-underline">
@@ -393,7 +399,18 @@
       await loadUserStats(user.uid);
       await loadMonthlyTrends(user.uid);
       await loadDreams(user.uid);
+      if (window.location.hash === '#journal-entries') {
+        setTimeout(() => window.jumpToJournalHistory(), 120);
+      }
     });
+
+    window.jumpToJournalHistory = function () {
+      const sec = document.getElementById('journal-entries');
+      if (!sec) return;
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      sec.classList.add('ring-2', 'ring-[#2E466E]/35', 'ring-offset-4');
+      setTimeout(() => sec.classList.remove('ring-2', 'ring-[#2E466E]/35', 'ring-offset-4'), 1600);
+    };
 
     async function loadUserStats(uid) {
       const userData = await getUserData(uid);

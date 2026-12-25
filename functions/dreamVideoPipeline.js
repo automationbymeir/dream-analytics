@@ -1555,7 +1555,7 @@ CRITICAL RULES:
  * Called fire-and-forget from analyzeDream in index.js.
  * Saves videoUrl + videoStatus to dreams/{dreamId}.
  */
-async function generatePersonalDreamVideo({ dreamId, userId, description, analysis, userName, language, dreamDate }) {
+async function generatePersonalDreamVideo({ dreamId, userId, description, analysis, imageUrl, userName, language, dreamDate }) {
   const db = admin.firestore();
   const dreamRef = db.collection("dreams").doc(dreamId);
 
@@ -1574,14 +1574,14 @@ async function generatePersonalDreamVideo({ dreamId, userId, description, analys
       let videoUrl = "";
 
       if (i === 0) {
-        // Hero scene: Veo 3.1 for the most impactful visual
-        const veoPrompt = `Abstract surreal dreamscape inspired by: "${s.pexelsQuery || s.narration.substring(0, 60)}". Macro cinematic footage of ethereal light particles, deep purple and gold energy swirls, cosmic nebula clouds, glowing mist. No humans, no faces, no figures. Pure abstract imagery. 9:16 vertical.`;
+        // Hero scene: Veo 3.1 in calm Lucid Dawn surreal daylight aesthetic (zero purple neon)
+        const veoPrompt = `Calm surreal fine-art dreamscape at early morning dawn light inspired by: "${s.pexelsQuery || s.narration.substring(0, 60)}". Soft alabaster morning mist, serene architectural stillness, reflective water, translucent glass and natural stone textures, gentle warm horizon light, museum-grade 35mm cinematography. No humans, no faces, no figures, no neon purple, no text. 9:16 vertical.`;
         videoUrl = await generateSceneWithVeo3(veoPrompt) || "";
       }
 
       if (!videoUrl) {
-        // Scenes 2-3 (and fallback for scene 1): free Pexels stock
-        const clips = await fetchPexelsClips([s.pexelsQuery, "dream ethereal surreal fog"], 1);
+        // Scenes 2-3 (and fallback for scene 1): free Pexels stock in calm dawn palette
+        const clips = await fetchPexelsClips([s.pexelsQuery, "morning mist calm ocean light architecture"], 1);
         videoUrl = clips[0]?.url || "";
       }
 
@@ -1605,12 +1605,13 @@ async function generatePersonalDreamVideo({ dreamId, userId, description, analys
     const videoUrl = await renderVideo(composition, {
       dreamTitle:       description.substring(0, 50).trim() + (description.length > 50 ? "…" : ""),
       dreamDate:        dateLabel,
-      userName:         (userName || "You").split(" ")[0],
+      userName:         (userName || (language === "he" ? "החולם" : "Dreamer")).split(" ")[0],
       scenes,
       analysisHeadline,
+      dreamImageUrl:    imageUrl || "",
       audioUrl,
       language,
-      ctaUrl:           language === "he" ? "dream-analytics.com/he/" : "dream-analytics.com",
+      ctaUrl:           language === "he" ? "dream-analytics.com/he" : "dream-analytics.com",
     });
 
     // 6. Save to Firestore

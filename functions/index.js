@@ -646,6 +646,7 @@ exports.analyzeDream = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10, memory:
       userId: uid,
       description: description.trim(),
       analysis,
+      imageUrl: imageUrl || '',
       userName: name || request.auth.token.name || '',
       language: isHebrew ? 'he' : 'en',
       dreamDate: dreamDate || new Date().toISOString().split('T')[0],

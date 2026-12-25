@@ -102,15 +102,21 @@
 
     <!-- Unified Architectural Ledger Strip (Zero Sparkle Icon Boxes) -->
     <section aria-label="נתוני היומן" class="dc-card rounded-3xl overflow-hidden grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-x-reverse divide-[#111420]/10">
-      <div class="p-5 md:p-6 space-y-1.5">
-        <span class="block text-xs font-medium text-[#6C768C]">סה״כ חלומות ביומן</span>
-        <p id="statTotal" class="text-3xl md:text-4xl font-headline font-bold text-[#111420] m-0">0</p>
-      </div>
+      <button type="button" onclick="jumpToJournalHistory()" class="p-5 md:p-6 space-y-1.5 text-start cursor-pointer hover:bg-[#F6F8FB] active:bg-[#EBEEF5] transition-colors group border-0 bg-transparent w-full" aria-label="קפיצה להיסטוריית החלומות ביומן">
+        <span class="flex items-center justify-between gap-1 text-xs font-medium text-[#6C768C] group-hover:text-[#2E466E] transition-colors">
+          <span>סה״כ חלומות ביומן</span>
+          <span class="text-[11px] text-[#2E466E] opacity-70 group-hover:opacity-100">להיסטוריה ↓</span>
+        </span>
+        <p id="statTotal" class="text-3xl md:text-4xl font-headline font-bold text-[#111420] group-hover:text-[#2E466E] transition-colors m-0">0</p>
+      </button>
 
-      <div class="p-5 md:p-6 space-y-1.5">
-        <span class="block text-xs font-medium text-[#6C768C]">חלומות החודש</span>
-        <p id="statMonth" class="text-3xl md:text-4xl font-headline font-bold text-[#111420] m-0">0</p>
-      </div>
+      <button type="button" onclick="jumpToJournalHistory()" class="p-5 md:p-6 space-y-1.5 text-start cursor-pointer hover:bg-[#F6F8FB] active:bg-[#EBEEF5] transition-colors group border-0 bg-transparent w-full" aria-label="קפיצה לחלומות החודש ביומן">
+        <span class="flex items-center justify-between gap-1 text-xs font-medium text-[#6C768C] group-hover:text-[#2E466E] transition-colors">
+          <span>חלומות החודש</span>
+          <span class="text-[11px] text-[#2E466E] opacity-70 group-hover:opacity-100">לרשימה ↓</span>
+        </span>
+        <p id="statMonth" class="text-3xl md:text-4xl font-headline font-bold text-[#111420] group-hover:text-[#2E466E] transition-colors m-0">0</p>
+      </button>
 
       <div class="p-5 md:p-6 space-y-1.5">
         <span class="block text-xs font-medium text-[#6C768C]">מסלול פעיל</span>
@@ -188,7 +194,7 @@
     </div>
 
     <!-- Dream Journal Entries -->
-    <section class="space-y-5" aria-labelledby="journalHeading">
+    <section id="journal-entries" class="space-y-5 scroll-mt-24 rounded-3xl transition-shadow duration-500" aria-labelledby="journalHeading">
       <div class="flex items-center justify-between gap-4">
         <h2 id="journalHeading" class="font-headline text-2xl sm:text-3xl text-[#111420] font-bold m-0">הרשומות ביומן</h2>
         <a href="/he/" class="text-sm font-semibold text-[#2E466E] hover:underline no-underline">
@@ -393,7 +399,18 @@
       await loadUserStats(user.uid);
       await loadMonthlyTrends(user.uid);
       await loadDreams(user.uid);
+      if (window.location.hash === '#journal-entries') {
+        setTimeout(() => window.jumpToJournalHistory(), 120);
+      }
     });
+
+    window.jumpToJournalHistory = function () {
+      const sec = document.getElementById('journal-entries');
+      if (!sec) return;
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      sec.classList.add('ring-2', 'ring-[#2E466E]/35', 'ring-offset-4');
+      setTimeout(() => sec.classList.remove('ring-2', 'ring-[#2E466E]/35', 'ring-offset-4'), 1600);
+    };
 
     async function loadUserStats(uid) {
       const userData = await getUserData(uid);
