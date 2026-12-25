@@ -790,7 +790,9 @@ ${dreams.join('\n\n')}`;
 
 // ─── verifyPayPalSubscription ─────────────────────────────────────────────────
 
-exports.verifyPayPalSubscription = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10 }, async (request) => {
+const SUMIT_SECRETS = ['SUMIT_COMPANY_ID', 'SUMIT_API_KEY'];
+
+exports.verifyPayPalSubscription = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10, secrets: SUMIT_SECRETS }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
 
   const uid = request.auth.uid;
@@ -828,15 +830,41 @@ exports.verifyPayPalSubscription = onCall({ cors: ALLOWED_ORIGINS, maxInstances:
       await db.doc(`users/${uid}`).update({
       subscriptionStatus: status,
       subscriptionId,
-      subscriptionExpiry: admin.firestore.Timestamp.fromDate(expiry)
+      subscriptionExpiry: admin.firestore.Timestamp.fromDate(expiry),
+      ...(wasFree ? {
+        lastInitialReceiptSubId: subscriptionId,
+        lastInitialReceiptAt: admin.firestore.FieldValue.serverTimestamp()
+      } : {})
     });
 
     const userDataNow = userSnap.exists ? userSnap.data() : {};
     const amountPaid = planType === 'yearly' ? '192.00' : '20.00';
     const currencyCode = 'USD';
     const userName = userDataNow.displayName || request.auth.token.name || (request.auth.token.email || '').split('@')[0] || 'Member';
+    const isHebrew = userDataNow.language === 'he';
 
-    // Save structured invoice record so the user can download PDF receipts anytime from Settings!
+    // Issue official SUMIT tax receipt (קבלה — עוסק פטור under DreamCoach brand) on first activation
+    let sumitReceipt = null;
+    const existingSubInv = await db.collection('users').doc(uid).collection('invoices').doc(subscriptionId).get();
+    if (wasFree && (!existingSubInv.exists || !existingSubInv.data()?.sumitDocumentId)) {
+      try {
+        const { issueSumitPayPalReceipt } = require('./services/sumitService');
+        sumitReceipt = await issueSumitPayPalReceipt({
+          customerName: userName,
+          customerEmail: request.auth.token.email || '',
+          customerUid: uid,
+          planType,
+          amount: amountPaid,
+          currency: currencyCode,
+          externalReference: subscriptionId,
+          isHebrew
+        });
+      } catch (sumitErr) {
+        console.error('[SUMIT] Initial receipt error:', sumitErr.message);
+      }
+    }
+
+    // Save structured invoice record so the user can download official PDF receipts anytime from Settings!
     await db.collection('users').doc(uid).collection('invoices').doc(subscriptionId).set({
       invoiceId: subscriptionId,
       subscriptionId,
@@ -846,11 +874,15 @@ exports.verifyPayPalSubscription = onCall({ cors: ALLOWED_ORIGINS, maxInstances:
       status: 'paid',
       userName,
       userEmail: request.auth.token.email || '',
+      ...(sumitReceipt ? {
+        sumitDocumentId: sumitReceipt.documentId,
+        sumitDocumentNumber: sumitReceipt.documentNumber,
+        sumitDownloadUrl: sumitReceipt.downloadUrl
+      } : {}),
       createdAt: admin.firestore.FieldValue.serverTimestamp()
     }, { merge: true });
 
     if (wasFree && request.auth.token.email) {
-      const isHebrew = userDataNow.language === 'he';
       const priceLabel = planType === 'yearly'
         ? (isHebrew ? '$192.00 לשנה' : '$192.00 / year')
         : (isHebrew ? '$20.00 לחודש' : '$20.00 / month');
@@ -861,9 +893,11 @@ exports.verifyPayPalSubscription = onCall({ cors: ALLOWED_ORIGINS, maxInstances:
 
       let pdfAttachments = [];
       try {
-        const pdfBuffer = await generatePDFInvoice(userName, request.auth.token.email, amountPaid, currencyCode, subscriptionId, planType);
+        const pdfBuffer = sumitReceipt?.pdfBuffer
+          || await generatePDFInvoice(userName, request.auth.token.email, amountPaid, currencyCode, subscriptionId, planType);
+        const fileNum = sumitReceipt?.documentNumber || subscriptionId;
         pdfAttachments = [{
-          filename: `DreamCoach_Invoice_${subscriptionId}.pdf`,
+          filename: `DreamCoach_Receipt_${fileNum}.pdf`,
           content: pdfBuffer,
           contentType: 'application/pdf'
         }];
@@ -1024,7 +1058,7 @@ exports.setupPayPalPlans = onRequest({ cors: ALLOWED_ORIGINS, maxInstances: 2, s
 
 // ─── paypalWebhook ────────────────────────────────────────────────────────────
 
-exports.paypalWebhook = onRequest({ cors: false, maxInstances: 10 }, async (req, res) => {
+exports.paypalWebhook = onRequest({ cors: false, maxInstances: 10, secrets: SUMIT_SECRETS }, async (req, res) => {
   if (req.method !== 'POST') return res.status(405).send('Method Not Allowed');
   const event = req.body || {};
   const eventType = event.event_type;
@@ -1091,14 +1125,37 @@ exports.paypalWebhook = onRequest({ cors: false, maxInstances: 10 }, async (req,
         }
         const userSnap = await userRef.get();
         const user = userSnap.data();
+        const isYearly = user.subscriptionStatus === 'pro_yearly';
+
+        // Guard against duplicate receipt/extension when PayPal's initial PAYMENT.SALE.COMPLETED
+        // arrives minutes after verifyPayPalSubscription already processed the first billing cycle
+        const initialAtMs = user.lastInitialReceiptAt?.toMillis ? user.lastInitialReceiptAt.toMillis() : 0;
+        const isInitialChargeEcho =
+          user.lastInitialReceiptSubId === subscriptionId &&
+          initialAtMs > 0 &&
+          (Date.now() - initialAtMs) < 12 * 3600 * 1000;
+
+        if (isInitialChargeEcho) {
+          if (txIdCheck) {
+            const subInvSnap = await userRef.collection('invoices').doc(subscriptionId).get();
+            const subInvData = subInvSnap.exists ? subInvSnap.data() : {};
+            await userRef.collection('invoices').doc(txIdCheck).set({
+              ...subInvData,
+              invoiceId: txIdCheck,
+              subscriptionId,
+              linkedInitialInvoice: subscriptionId
+            }, { merge: true });
+          }
+          return res.status(200).send('OK – initial cycle already receipted');
+        }
+
         const base = user.subscriptionExpiry ? user.subscriptionExpiry.toDate() : new Date();
         const newExpiry = new Date(Math.max(base, new Date()));
-        const isYearly = user.subscriptionStatus === 'pro_yearly';
         if (isYearly) newExpiry.setFullYear(newExpiry.getFullYear() + 1);
         else newExpiry.setMonth(newExpiry.getMonth() + 1);
         await userRef.update({ subscriptionExpiry: admin.firestore.Timestamp.fromDate(newExpiry) });
 
-        // Send Invoice & Save Receipt Record
+        // Send Official SUMIT Receipt & Save Receipt Record for Renewal
         if (user.email && event.resource && event.resource.amount) {
           try {
             const amount = event.resource.amount.total;
@@ -1112,6 +1169,23 @@ exports.paypalWebhook = onRequest({ cors: false, maxInstances: 10 }, async (req,
               : (isHebrew ? 'DreamCoach Pro (חודשי)' : 'DreamCoach Pro (Monthly)');
             const dateLabel = new Date().toLocaleDateString(isHebrew ? 'he-IL' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 
+            let sumitReceipt = null;
+            try {
+              const { issueSumitPayPalReceipt } = require('./services/sumitService');
+              sumitReceipt = await issueSumitPayPalReceipt({
+                customerName: userName,
+                customerEmail: user.email,
+                customerUid: userDoc.id,
+                planType,
+                amount,
+                currency,
+                externalReference: transactionId || subscriptionId,
+                isHebrew
+              });
+            } catch (sumitErr) {
+              console.error('[SUMIT] Renewal receipt error:', sumitErr.message);
+            }
+
             await userRef.collection('invoices').doc(transactionId).set({
               invoiceId: transactionId,
               subscriptionId,
@@ -1121,10 +1195,17 @@ exports.paypalWebhook = onRequest({ cors: false, maxInstances: 10 }, async (req,
               status: 'paid',
               userName,
               userEmail: user.email,
+              ...(sumitReceipt ? {
+                sumitDocumentId: sumitReceipt.documentId,
+                sumitDocumentNumber: sumitReceipt.documentNumber,
+                sumitDownloadUrl: sumitReceipt.downloadUrl
+              } : {}),
               createdAt: admin.firestore.FieldValue.serverTimestamp()
             }, { merge: true });
 
-            const pdfBuffer = await generatePDFInvoice(userName, user.email, amount, currency, transactionId, planType);
+            const pdfBuffer = sumitReceipt?.pdfBuffer
+              || await generatePDFInvoice(userName, user.email, amount, currency, transactionId, planType);
+            const fileNum = sumitReceipt?.documentNumber || transactionId;
 
             const bodyHtml = isHebrew
               ? `<p style="color:#465066;font-size:15px;line-height:1.75;margin:0 0 18px;">התשלום עבור המנוי התקבל בהצלחה וחשבונית ה-PDF הרשמית מצורפת למייל זה.</p>
@@ -1156,7 +1237,7 @@ exports.paypalWebhook = onRequest({ cors: false, maxInstances: 10 }, async (req,
             const subject = isHebrew ? 'קבלה וחשבונית על תשלום · DreamCoach Pro' : 'Payment Receipt & Invoice · DreamCoach Pro';
             await sendEmail(user.email, subject, emailHtml, [
               {
-                filename: `DreamCoach_Invoice_${transactionId}.pdf`,
+                filename: `DreamCoach_Receipt_${fileNum}.pdf`,
                 content: pdfBuffer,
                 contentType: 'application/pdf'
               }
@@ -1342,7 +1423,7 @@ exports.generateDeveloperApiKey = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 
   return { success: true, apiKey };
 });
 
-exports.downloadInvoicePdf = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 6 }, async (request) => {
+exports.downloadInvoicePdf = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 6, secrets: SUMIT_SECRETS }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
   const uid = request.auth.uid;
   await enforceRateLimit(`downloadInvoicePdf:${uid}`, 15, 3600);
@@ -1362,21 +1443,41 @@ exports.downloadInvoicePdf = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 6 }, 
     amount = '0.00';
   }
 
+  let sumitDocId = null;
+  let sumitDocNum = null;
+  let sumitUrl = '';
+
   const invSnap = await db.collection('users').doc(uid).collection('invoices').doc(String(subId)).get();
   if (invSnap.exists) {
     const inv = invSnap.data();
     amount = inv.amount || amount;
     currency = inv.currency || currency;
     planType = inv.planType || planType;
+    sumitDocId = inv.sumitDocumentId || null;
+    sumitDocNum = inv.sumitDocumentNumber || null;
+    sumitUrl = inv.sumitDownloadUrl || '';
+  }
+
+  let pdfBuffer = null;
+  if (sumitDocId || sumitUrl) {
+    try {
+      const { getSumitDocumentPdfBuffer } = require('./services/sumitService');
+      pdfBuffer = await getSumitDocumentPdfBuffer(sumitDocId, sumitUrl);
+    } catch (sumitDlErr) {
+      console.warn('[SUMIT] Settings download fallback warning:', sumitDlErr.message);
+    }
   }
 
   const userName = user.displayName || request.auth.token.name || (user.email || '').split('@')[0] || 'Member';
   const userEmail = user.email || request.auth.token.email || '';
-  const pdfBuffer = await generatePDFInvoice(userName, userEmail, amount, currency, String(subId), planType);
+  if (!pdfBuffer) {
+    pdfBuffer = await generatePDFInvoice(userName, userEmail, amount, currency, String(subId), planType);
+  }
+  const cleanNum = String(sumitDocNum || subId).replace(/[^a-zA-Z0-9_-]/g, '_');
 
   return {
     success: true,
-    filename: `DreamCoach_Invoice_${String(subId).replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf`,
+    filename: `DreamCoach_Receipt_${cleanNum}.pdf`,
     pdfBase64: pdfBuffer.toString('base64')
   };
 });
