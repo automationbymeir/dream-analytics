@@ -284,7 +284,7 @@
         <div class="text-center sm:text-left space-y-1.5">
           <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] font-semibold">30-Day Moonphase Money-Back Guarantee</h2>
           <p class="text-[#465066] text-sm sm:text-base leading-relaxed">
-            Explore Pro risk-free for a full lunar cycle. If you don't gain meaningful psychological clarity within 30 days, email <a href="mailto:service@automationbymeir.com" class="text-[#2E466E] hover:underline">service@automationbymeir.com</a> for a full refund—no questions asked.
+            Explore Pro risk-free for a full lunar cycle. If you don't gain meaningful psychological clarity within 30 days, email <a href="mailto:support@dream-analytics.com" class="text-[#2E466E] hover:underline">support@dream-analytics.com</a> for a full refund—no questions asked.
           </p>
         </div>
       </div>
@@ -358,7 +358,7 @@
     import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
     import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
     import { isPro } from '/js/auth.js';
-    import { showToast } from '/js/ui-shell.js?v=12';
+    import { showToast } from '/js/ui-shell.js?v=13';
 
     let MONTHLY_PLAN_ID = 'P-1GD73035X2279093SNHNJPZA';
     let YEARLY_PLAN_ID  = 'P-53V92962U66334250NHNJPZA';
@@ -490,7 +490,7 @@
             showToast('Welcome to DreamCoach Pro! Redirecting…', 'success');
             setTimeout(() => { location.href = '/dashboard.html?upgraded=true'; }, 1800);
           } catch (_) {
-            showToast('Payment received, but activation needs support assistance. Please email service@automationbymeir.com.', 'error');
+            showToast('Payment received, but activation needs support assistance. Please email support@dream-analytics.com.', 'error');
           }
         },
         onError: () => showToast('Checkout could not be completed. Please try again.', 'error'),

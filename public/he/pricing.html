@@ -283,7 +283,7 @@
         <div class="text-center sm:text-start space-y-1.5">
           <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] font-bold">אחריות החזר כספי מלא ל-30 יום ("מחזור הירח")</h2>
           <p class="text-[#465066] text-sm sm:text-base leading-relaxed">
-            נסו את מסלול ה-Pro בראש שקט. אם במהלך 30 הימים הראשונים לא הרגשתם שקיבלתם תובנות משמעותיות מהמערכת, שלחו מייל אל <a href="mailto:service@automationbymeir.com" class="text-[#2E466E] hover:underline">service@automationbymeir.com</a> ותקבלו החזר כספי מלא — ללא שאלות.
+            נסו את מסלול ה-Pro בראש שקט. אם במהלך 30 הימים הראשונים לא הרגשתם שקיבלתם תובנות משמעותיות מהמערכת, שלחו מייל אל <a href="mailto:support@dream-analytics.com" class="text-[#2E466E] hover:underline">support@dream-analytics.com</a> ותקבלו החזר כספי מלא — ללא שאלות.
           </p>
         </div>
       </div>
@@ -355,7 +355,7 @@
     import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
     import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
     import { isPro } from '/js/auth.js';
-    import { showToast } from '/js/ui-shell.js?v=12';
+    import { showToast } from '/js/ui-shell.js?v=13';
 
     let MONTHLY_PLAN_ID = 'P-1GD73035X2279093SNHNJPZA';
     let YEARLY_PLAN_ID  = 'P-53V92962U66334250NHNJPZA';
@@ -486,7 +486,7 @@
             showToast('ברוכים הבאים ל-DreamCoach Pro! מעביר ליומן…', 'success');
             setTimeout(() => { location.href = '/he/dashboard.html?upgraded=true'; }, 1800);
           } catch (_) {
-            showToast('התשלום התקבל אך נדרשת עזרת תמיכה להפעלה. אנא פנו ל-service@automationbymeir.com.', 'error');
+            showToast('התשלום התקבל אך נדרשת עזרת תמיכה להפעלה. אנא פנו ל-support@dream-analytics.com.', 'error');
           }
         },
         onError: () => showToast('אירעה שגיאה בתהליך התשלום. נסו שוב.', 'error'),

@@ -93,7 +93,7 @@ const I18N = {
         links: [
           { href: '/privacy.html', label: 'Privacy Policy' },
           { href: '/terms.html', label: 'Terms of Use' },
-          { href: 'mailto:service@automationbymeir.com', label: 'service@automationbymeir.com' }
+          { href: 'mailto:support@dream-analytics.com', label: 'support@dream-analytics.com' }
         ]
       }
     ]
@@ -171,7 +171,7 @@ const I18N = {
         links: [
           { href: '/he/privacy.html', label: 'מדיניות פרטיות' },
           { href: '/he/terms.html', label: 'תנאי שימוש' },
-          { href: 'mailto:service@automationbymeir.com', label: 'service@automationbymeir.com' }
+          { href: 'mailto:support@dream-analytics.com', label: 'support@dream-analytics.com' }
         ]
       }
     ]

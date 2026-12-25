@@ -5,7 +5,7 @@
 ## Overview & Capabilities
 - **Website (English):** https://www.dream-analytics.com/
 - **Hebrew Edition (RTL):** https://www.dream-analytics.com/he/
-- **Support & Contact:** service@automationbymeir.com
+- **Support & Contact:** support@dream-analytics.com
 - **Creator:** ABM — Automation By Meir (https://www.automationbymeir.com)
 - **Languages Supported:** English (`en`) and Hebrew (`he`)
 - **Platforms:** Web (desktop & mobile PWA), iOS, and Android

@@ -612,7 +612,7 @@ function buildSymbolPageHTML(sym, lang) {
       window.location.href = '${homePath}?preview=1';
     };
   </script>
-  <script type="module" src="/js/ui-shell.js?v=12"></script>
+  <script type="module" src="/js/ui-shell.js?v=13"></script>
   <script src="/js/native-overrides.js?v=14"></script>
 </body>
 </html>`;
@@ -865,7 +865,7 @@ function buildAtlasHubHTML(lang) {
       document.getElementById('atlas-empty')?.classList.toggle('hidden', visible > 0);
     };
   </script>
-  <script type="module" src="/js/ui-shell.js?v=12"></script>
+  <script type="module" src="/js/ui-shell.js?v=13"></script>
   <script src="/js/native-overrides.js?v=14"></script>
 </body>
 </html>`;

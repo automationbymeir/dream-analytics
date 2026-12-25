@@ -198,8 +198,8 @@ function buildLucidEmail({ isHebrew = false, eyebrow = '', title = '', bodyHtml 
     ? `DreamCoach · נבנה על ידי <a href="https://www.automationbymeir.com" style="color:#2E466E;text-decoration:none;font-weight:600;">Automation By Meir</a>`
     : `DreamCoach · Built by <a href="https://www.automationbymeir.com" style="color:#2E466E;text-decoration:none;font-weight:600;">Automation By Meir</a>`;
   const helpLine = isHebrew
-    ? `שאלות או תמיכה: <a href="mailto:service@automationbymeir.com" style="color:#2E466E;text-decoration:none;">service@automationbymeir.com</a> · <a href="${supportUrl}" style="color:#6C768C;text-decoration:none;">מרכז תמיכה</a> · <a href="${privacyUrl}" style="color:#6C768C;text-decoration:none;">פרטיות</a>`
-    : `Questions or support: <a href="mailto:service@automationbymeir.com" style="color:#2E466E;text-decoration:none;">service@automationbymeir.com</a> · <a href="${supportUrl}" style="color:#6C768C;text-decoration:none;">Support</a> · <a href="${privacyUrl}" style="color:#6C768C;text-decoration:none;">Privacy</a>`;
+    ? `שאלות או תמיכה: <a href="mailto:support@dream-analytics.com" style="color:#2E466E;text-decoration:none;">support@dream-analytics.com</a> · <a href="${supportUrl}" style="color:#6C768C;text-decoration:none;">מרכז תמיכה</a> · <a href="${privacyUrl}" style="color:#6C768C;text-decoration:none;">פרטיות</a>`
+    : `Questions or support: <a href="mailto:support@dream-analytics.com" style="color:#2E466E;text-decoration:none;">support@dream-analytics.com</a> · <a href="${supportUrl}" style="color:#6C768C;text-decoration:none;">Support</a> · <a href="${privacyUrl}" style="color:#6C768C;text-decoration:none;">Privacy</a>`;
 
   const ctaBlock = ctaLabel && ctaUrl
     ? `<div style="margin-top:26px;text-align:${align};">
@@ -325,7 +325,7 @@ async function generatePDFInvoice(userName, userEmail, amount, currency, transac
       doc.roundedRect(52, 460, 491, 58, 10).fillAndStroke('#F6F8FB', '#E2E7F0');
       doc.fillColor('#465066').font('Helvetica').fontSize(9.5)
          .text(
-           'Thank you for supporting DreamCoach. This receipt confirms your payment has been processed in full. For billing questions or support, contact service@automationbymeir.com.',
+           'Thank you for supporting DreamCoach. This receipt confirms your payment has been processed in full. For billing questions or support, contact support@dream-analytics.com.',
            68, 476, { width: 459, align: 'left', lineGap: 3 }
          );
 
@@ -1550,7 +1550,7 @@ DreamCoach key facts:
 - Website: https://www.dream-analytics.com/ (Hebrew: https://www.dream-analytics.com/he/)
 - PayPal is used for payments
 
-Be concise, warm, and helpful. If a user asks about a technical error, guide them step by step. For billing disputes, direct them to service@automationbymeir.com. Do not make up information not listed above.`;
+Be concise, warm, and helpful. If a user asks about a technical error, guide them step by step. For billing disputes, direct them to support@dream-analytics.com. Do not make up information not listed above.`;
 
   const contents = [];
   if (history && Array.isArray(history)) {
@@ -1567,7 +1567,7 @@ Be concise, warm, and helpful. If a user asks about a technical error, guide the
     reply = await callVertexAI(contents[contents.length - 1].parts[0].text);
   } catch (err) {
     console.error('Support chat error:', err.message);
-    throw new HttpsError('internal', 'Support AI unavailable. Please email service@automationbymeir.com.');
+    throw new HttpsError('internal', 'Support AI unavailable. Please email support@dream-analytics.com.');
   }
 
   return { reply };
