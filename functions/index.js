@@ -104,24 +104,68 @@ function createMailTransport() {
 }
 
 async function sendEmail(to, subject, html, attachments = []) {
+  const resendKey = (process.env.RESEND_API_KEY || '').trim();
+  const fromAddr = (process.env.SMTP_FROM_EMAIL || (resendKey ? 'hello@dream-analytics.com' : process.env.SMTP_USER) || '').trim();
+  const replyToAddr = (process.env.SMTP_REPLY_TO || 'support@dream-analytics.com').trim();
+
+  if (resendKey) {
+    try {
+      const resendAttachments = Array.isArray(attachments) && attachments.length > 0
+        ? attachments
+            .filter((a) => a && a.filename && a.content)
+            .map((a) => ({
+              filename: a.filename,
+              content: Buffer.isBuffer(a.content)
+                ? a.content.toString('base64')
+                : Buffer.from(a.content).toString('base64')
+            }))
+        : undefined;
+
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          from: `DreamCoach <${fromAddr}>`,
+          reply_to: replyToAddr,
+          to: Array.isArray(to) ? to : [to],
+          subject,
+          html,
+          ...(resendAttachments ? { attachments: resendAttachments } : {})
+        })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(`Resend HTTP ${res.status}: ${json?.message || JSON.stringify(json)}`);
+      }
+      console.log('[Email:Resend] Sent to:', to, '|', subject, '| id:', json.id || 'ok');
+      return true;
+    } catch (err) {
+      console.error('[Email:Resend] Failed, attempting SMTP fallback:', err.message);
+    }
+  }
+
   const transport = createMailTransport();
   if (!transport) {
     console.log('[Email] SMTP not configured. Skipping email to:', to, '|', subject);
     return false;
   }
   try {
+    const smtpFrom = (process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER || '').trim();
     await transport.sendMail({
-      from: `"DreamCoach" <${process.env.SMTP_USER}>`,
-      replyTo: 'service@automationbymeir.com',
+      from: `"DreamCoach" <${smtpFrom}>`,
+      replyTo: replyToAddr,
       to,
       subject,
       html,
       attachments
     });
-    console.log('[Email] Sent to:', to, '|', subject);
+    console.log('[Email:SMTP] Sent to:', to, '|', subject);
     return true;
   } catch (err) {
-    console.error('[Email] Failed:', err.message);
+    console.error('[Email:SMTP] Failed:', err.message);
     return false;
   }
 }

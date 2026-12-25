@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" viewBox="0 0 512 512">
+  <title>DreamCoach</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F8FB"/>
+      <stop offset="100%" stop-color="#EBEEF6"/>
+    </linearGradient>
+    <linearGradient id="silkA" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0%" stop-color="#6B7CFF"/>
+      <stop offset="48%" stop-color="#E5A298"/>
+      <stop offset="100%" stop-color="#5EC4E8"/>
+    </linearGradient>
+    <linearGradient id="silkB" x1="0.8" y1="0.2" x2="0.2" y2="0.85">
+      <stop offset="0%" stop-color="#F4B7A4"/>
+      <stop offset="55%" stop-color="#8DA4F7"/>
+      <stop offset="100%" stop-color="#4BAAD8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <path fill="url(#silkA)" d="M270 76C163 76 82 162 82 268c0 107 86 190 193 190 95 0 174-67 190-158-23 58-79 98-145 98-87 0-156-70-156-157 0-76 53-139 124-154-6-7-12-11-18-11z"/>
+  <path fill="url(#silkB)" fill-opacity="0.72" d="M134 218c-8 19-12 40-12 62 0 96 78 174 174 174 71 0 133-43 160-105-31 46-84 76-144 76-95 0-172-77-178-207z"/>
+</svg>
