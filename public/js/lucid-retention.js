@@ -186,7 +186,7 @@ function renderRewardsModalContent() {
     {
       id: 'streak_freeze',
       cost: 150,
-      icon: 'shield_moon',
+      img: '/img/rewards/streak-freeze.webp',
       badge: `${freezes}/3`,
       disabled: sparks < 150 || freezes >= 3,
       title: IS_HE ? 'מגן הקפאת רצף (Streak Freeze)' : 'Streak Freeze Shield',
@@ -200,7 +200,7 @@ function renderRewardsModalContent() {
     {
       id: 'bonus_reading',
       cost: 250,
-      icon: 'auto_awesome',
+      img: '/img/rewards/bonus-reading.webp',
       badge: bonusReadings > 0 ? `+${bonusReadings}` : '',
       disabled: sparks < 250,
       title: IS_HE ? 'ניתוח חלום בונוס (+1 מעבר למכסה)' : '+1 Bonus Full Dream Reading',
@@ -212,7 +212,7 @@ function renderRewardsModalContent() {
     {
       id: 'pro_taster_gestalt',
       cost: 350,
-      icon: 'forum',
+      img: '/img/rewards/gestalt-dialogue.webp',
       badge: gestaltCredits > 0 ? `+${gestaltCredits}` : '',
       disabled: sparks < 350,
       title: IS_HE ? 'כרטיס טעימת Pro: דיאלוג גשטאלט חי' : 'Pro Taster Pass: Live Gestalt Dialogue',
@@ -235,8 +235,9 @@ function renderRewardsModalContent() {
           </h3>
         </div>
         <div class="flex items-center gap-2">
-          <span class="px-3.5 py-1.5 rounded-full bg-[#111420] text-white text-xs font-bold">
-            ✦ ${sparks} ${IS_HE ? 'ניצוצות' : 'Sparks'}
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F6F8FB] border border-[#111420]/12 text-[#111420] text-xs font-bold">
+            <img src="/img/rewards/lucid-spark.webp" alt="" width="18" height="18" class="w-4 h-4 object-contain"/>
+            <span>${sparks} ${IS_HE ? 'ניצוצות' : 'Sparks'}</span>
           </span>
           <button type="button" id="closeRewardsModalBtn" class="w-9 h-9 rounded-full bg-[#F6F8FB] hover:bg-[#EBEEF5] border border-[#111420]/10 flex items-center justify-center cursor-pointer" aria-label="Close">
             <span class="material-symbols-outlined text-lg">close</span>
@@ -253,9 +254,9 @@ function renderRewardsModalContent() {
       <div class="space-y-3">
         ${items.map((it) => `
           <div class="rounded-2xl p-4 border border-[#111420]/12 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
-            <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-2xl bg-[#F6F8FB] border border-[#111420]/10 flex items-center justify-center shrink-0 text-[#2E466E]">
-                <span class="material-symbols-outlined text-xl" aria-hidden="true">${it.icon}</span>
+            <div class="flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-[#F6F8FB] border border-[#111420]/8 p-1.5 flex items-center justify-center shrink-0">
+                <img src="${it.img}" alt="" width="40" height="40" decoding="async" class="w-10 h-10 object-contain"/>
               </div>
               <div class="space-y-0.5">
                 <div class="flex flex-wrap items-center gap-2">
@@ -269,12 +270,13 @@ function renderRewardsModalContent() {
               type="button"
               data-redeem-id="${it.id}"
               ${it.disabled ? 'disabled' : ''}
-              class="shrink-0 px-4 py-2.5 rounded-full text-xs font-bold transition cursor-pointer ${
+              class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold transition cursor-pointer ${
                 it.disabled
                   ? 'bg-[#EBEEF5] text-[#6C768C] cursor-not-allowed border-0'
                   : 'bg-[#111420] hover:bg-[#2E466E] text-white border-0'
               }">
-              ${it.btnLabel}
+              <img src="/img/rewards/lucid-spark.webp" alt="" width="15" height="15" class="w-3.5 h-3.5 object-contain"/>
+              <span>${it.btnLabel}</span>
             </button>
           </div>
         `).join('')}
@@ -373,9 +375,10 @@ function renderRetentionWidgets() {
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-3 sm:gap-5">
             <!-- Streak Pill -->
-            <div class="flex items-center gap-2.5">
-              <div class="w-11 h-11 rounded-2xl ${checkedInToday ? 'bg-[#111420] text-white' : 'bg-[#F6F8FB] text-[#2E466E]'} border border-[#111420]/10 flex items-center justify-center font-headline text-xl font-bold">
-                ${streak}
+            <div class="flex items-center gap-3">
+              <div class="relative w-12 h-12 rounded-2xl bg-[#F6F8FB] border border-[#111420]/10 p-1.5 flex items-center justify-center shrink-0">
+                <img src="/img/rewards/streak-flame.webp" alt="" width="38" height="38" decoding="async" class="w-9 h-9 object-contain"/>
+                <span class="absolute -bottom-1 -end-1 min-w-[20px] h-5 px-1 rounded-full ${checkedInToday ? 'bg-[#111420] text-white' : 'bg-white text-[#2E466E] border border-[#111420]/15'} text-[11px] font-bold flex items-center justify-center">${streak}</span>
               </div>
               <div>
                 <div class="flex items-center gap-2">
@@ -384,8 +387,9 @@ function renderRetentionWidgets() {
                   </span>
                   ${statusPill}
                 </div>
-                <p class="text-xs text-[#6C768C] m-0 mt-0.5">
-                  ${IS_HE ? `מגני הקפאה פעילים: ${freezes}/3` : `Streak Freeze shields: ${freezes}/3`}
+                <p class="inline-flex items-center gap-1 text-xs text-[#6C768C] m-0 mt-0.5">
+                  <img src="/img/rewards/streak-freeze.webp" alt="" width="15" height="15" class="w-3.5 h-3.5 object-contain"/>
+                  <span>${IS_HE ? `מגני הקפאה פעילים: ${freezes}/3` : `Streak Freeze shields: ${freezes}/3`}</span>
                 </p>
               </div>
             </div>
@@ -393,9 +397,12 @@ function renderRetentionWidgets() {
             <div class="hidden sm:block h-9 w-px bg-[#111420]/10"></div>
 
             <!-- Sparks & Dreamer Level -->
-            <div class="space-y-1 min-w-[190px]">
+            <div class="space-y-1 min-w-[200px]">
               <div class="flex items-center justify-between gap-3">
-                <span class="text-xs font-bold text-[#2E466E]">✦ ${sparks} ${IS_HE ? 'ניצוצות צלילות' : 'Lucid Sparks'}</span>
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#2E466E]">
+                  <img src="/img/rewards/lucid-spark.webp" alt="" width="18" height="18" class="w-4 h-4 object-contain"/>
+                  <span>${sparks} ${IS_HE ? 'ניצוצות צלילות' : 'Lucid Sparks'}</span>
+                </span>
                 <span class="text-[11px] font-semibold text-[#6C768C]">${IS_HE ? `דרגה ${lvl.level}:` : `Lv.${lvl.level}`} ${lvl.title}</span>
               </div>
               <div class="w-full bg-[#EBEEF5] rounded-full h-1.5 overflow-hidden">
@@ -413,16 +420,17 @@ function renderRetentionWidgets() {
               type="button"
               id="dashQuietCheckinBtn"
               ${checkedInToday ? 'disabled' : ''}
-              class="btn-ghost !py-2.5 !px-4 !text-xs ${checkedInToday ? 'opacity-60 cursor-default' : 'cursor-pointer'}">
-              <span>${checkedInToday
-                ? (IS_HE ? '✓ תועד להיום' : '✓ Checked in today')
-                : (IS_HE ? 'לא זכרתי חלום הבוקר (+5 ✦)' : 'Woke without recall (+5 ✦)')}</span>
+              class="btn-ghost !py-2.5 !px-4 !text-xs inline-flex items-center gap-1.5 ${checkedInToday ? 'opacity-60 cursor-default' : 'cursor-pointer'}">
+              ${checkedInToday
+                ? `<span>✓ ${IS_HE ? 'תועד להיום' : 'Checked in today'}</span>`
+                : `<img src="/img/rewards/lucid-spark.webp" alt="" width="15" height="15" class="w-3.5 h-3.5 object-contain"/><span>${IS_HE ? 'לא זכרתי חלום הבוקר (+5)' : 'Woke without recall (+5)'}</span>`}
             </button>
             <button
               type="button"
               id="dashOpenRewardsBtn"
-              class="btn-gold !py-2.5 !px-4 !text-xs cursor-pointer">
-              <span>${IS_HE ? 'חנות תגמולים ✦' : 'Rewards Shop ✦'}</span>
+              class="btn-gold !py-2.5 !px-4 !text-xs inline-flex items-center gap-1.5 cursor-pointer">
+              <img src="/img/rewards/lucid-spark.webp" alt="" width="16" height="16" class="w-4 h-4 object-contain"/>
+              <span>${IS_HE ? 'חנות תגמולים' : 'Rewards Shop'}</span>
             </button>
           </div>
         </div>
@@ -444,23 +452,27 @@ function renderRetentionWidgets() {
       homeMount.innerHTML = `
         <div class="rounded-2xl px-4 py-3 bg-[#F6F8FB] border border-[#111420]/10 flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex flex-wrap items-center gap-2.5 text-xs">
-            <span class="px-2.5 py-1 rounded-full bg-[#111420] text-white font-bold">
-              ${IS_HE ? `רצף ${streak} לילות` : `${streak}-Night Streak`}
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#111420]/12 text-[#111420] font-bold">
+              <img src="/img/rewards/streak-flame.webp" alt="" width="16" height="16" class="w-4 h-4 object-contain"/>
+              <span>${IS_HE ? `רצף ${streak} לילות` : `${streak}-Night Streak`}</span>
             </span>
-            <span class="px-2.5 py-1 rounded-full bg-white border border-[#111420]/12 text-[#2E466E] font-bold">
-              ✦ ${sparks} ${IS_HE ? 'ניצוצות' : 'Sparks'}
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#111420]/12 text-[#2E466E] font-bold">
+              <img src="/img/rewards/lucid-spark.webp" alt="" width="16" height="16" class="w-4 h-4 object-contain"/>
+              <span>${sparks} ${IS_HE ? 'ניצוצות' : 'Sparks'}</span>
             </span>
             <span class="text-[#6C768C] font-medium">${lvl.title}</span>
             ${bonusReadings > 0 ? `<span class="px-2 py-0.5 rounded-full bg-[#2E466E]/10 text-[#2E466E] font-bold">+${bonusReadings} ${IS_HE ? 'פירוש בונוס' : 'Bonus'}</span>` : ''}
           </div>
           <div class="flex items-center gap-2">
             ${!checkedInToday ? `
-              <button type="button" id="homeQuietCheckinBtn" class="px-3 py-1.5 rounded-full bg-white hover:bg-[#EBEEF5] border border-[#111420]/14 text-xs font-semibold text-[#111420] cursor-pointer transition">
-                ${IS_HE ? 'בוקר ללא חלום (+5 ✦)' : 'Quiet morning (+5 ✦)'}
+              <button type="button" id="homeQuietCheckinBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white hover:bg-[#EBEEF5] border border-[#111420]/14 text-xs font-semibold text-[#111420] cursor-pointer transition">
+                <img src="/img/rewards/lucid-spark.webp" alt="" width="14" height="14" class="w-3.5 h-3.5 object-contain"/>
+                <span>${IS_HE ? 'בוקר ללא חלום (+5)' : 'Quiet morning (+5)'}</span>
               </button>
             ` : `<span class="text-xs font-semibold text-[#2B5C6B]">✓ ${IS_HE ? 'הרצף מוגן היום' : 'Streak safe today'}</span>`}
-            <button type="button" id="homeOpenRewardsBtn" class="px-3 py-1.5 rounded-full bg-[#2E466E] hover:bg-[#111420] text-white text-xs font-semibold cursor-pointer border-0 transition">
-              ${IS_HE ? 'תגמולים' : 'Rewards'}
+            <button type="button" id="homeOpenRewardsBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#111420] hover:bg-[#2E466E] text-white text-xs font-semibold cursor-pointer border-0 transition">
+              <img src="/img/rewards/lucid-spark.webp" alt="" width="14" height="14" class="w-3.5 h-3.5 object-contain"/>
+              <span>${IS_HE ? 'תגמולים' : 'Rewards'}</span>
             </button>
           </div>
         </div>
@@ -499,9 +511,12 @@ function renderReminderCard() {
           <p class="text-xs font-semibold text-[#2E466E] m-0">${IS_HE ? 'תזכורות חכמות והצלת רצף' : 'SMART RECALL & STREAK SAVER'}</p>
           <span id="remStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold"></span>
         </div>
-        <h2 class="font-headline text-2xl text-[#111420] font-bold m-0">
-          ${IS_HE ? 'שעון החלומות של הבוקר' : 'Morning & Streak Nudges'}
-        </h2>
+        <div class="flex items-center gap-2.5">
+          <img src="/img/rewards/morning-alarm.webp" alt="" width="34" height="34" decoding="async" class="w-8 h-8 object-contain shrink-0"/>
+          <h2 class="font-headline text-2xl text-[#111420] font-bold m-0">
+            ${IS_HE ? 'שעון החלומות של הבוקר' : 'Morning & Streak Nudges'}
+          </h2>
+        </div>
         <p class="text-[#465066] text-xs leading-relaxed m-0">
           ${IS_HE
             ? 'תזכורת בשניית היקיצה + תזכורת "הצלת רצף" שובבה ב-21:30 אם טרם תיעדת (עוצרת אוטומטית אחרי 5 ימי התעלמות).'
