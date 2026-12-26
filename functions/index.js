@@ -121,29 +121,28 @@ async function sendEmail(to, subject, html, attachments = []) {
             }))
         : undefined;
 
-      const res = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
+      const res = await axios.post(
+        'https://api.resend.com/emails',
+        {
           from: `DreamCoach <${fromAddr}>`,
           reply_to: replyToAddr,
           to: Array.isArray(to) ? to : [to],
           subject,
           html,
           ...(resendAttachments ? { attachments: resendAttachments } : {})
-        })
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(`Resend HTTP ${res.status}: ${json?.message || JSON.stringify(json)}`);
-      }
-      console.log('[Email:Resend] Sent to:', to, '|', subject, '| id:', json.id || 'ok');
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${resendKey}`,
+            'Content-Type': 'application/json'
+          },
+          timeout: 12000
+        }
+      );
+      console.log('[Email:Resend] Sent to:', to, '|', subject, '| id:', res.data?.id || 'ok');
       return true;
     } catch (err) {
-      console.error('[Email:Resend] Failed, attempting SMTP fallback:', err.message);
+      console.error('[Email:Resend] Failed, attempting SMTP fallback:', err.response?.data || err.message);
     }
   }
 
@@ -701,7 +700,7 @@ exports.analyzeDream = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10, memory:
   const userEmail = request.auth.token.email;
   if (userEmail) {
     const shortDesc = escapeEmailHTML(description.trim().substring(0, 180) + (description.length > 180 ? '…' : ''));
-    const previewRaw = analysis.replace(/\*\*/g, '').substring(0, 340) + (analysis.length > 340 ? '…' : '');
+    const previewRaw = analysis.replace(/\*\*/g, '').replace(/^#{1,6}\s*/gm, '').substring(0, 340) + (analysis.length > 340 ? '…' : '');
     const shortAnalysis = escapeEmailHTML(previewRaw);
     const emailArtHtml = imageUrl
       ? `<div style="margin-bottom:16px;"><img src="${escapeEmailHTML(imageUrl)}" alt="Dream Illustration" style="width:100%;max-height:280px;object-fit:cover;border-radius:16px;border:1px solid #E2E7F0;display:block;"/></div>`
@@ -737,7 +736,7 @@ exports.analyzeDream = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10, memory:
       ctaLabel: isHebrew ? 'פתיחת הפירוש והאיור ביומן ←' : 'Open Full Reflection & Dream Art →',
       ctaUrl: isHebrew ? 'https://www.dream-analytics.com/he/dashboard.html' : 'https://www.dream-analytics.com/dashboard.html'
     });
-    sendEmail(userEmail, subject, html).catch(() => {});
+    await sendEmail(userEmail, subject, html).catch(() => {});
   }
 
   const remaining = isPro ? null : Math.max(0, FREE_TIER_LIMIT - usage - 1);
@@ -989,7 +988,7 @@ exports.verifyPayPalSubscription = onCall({ cors: ALLOWED_ORIGINS, maxInstances:
       });
 
       const subject = isHebrew ? 'ברוכים הבאים ל-DreamCoach Pro · קבלה וחשבונית מס' : 'Welcome to DreamCoach Pro · Receipt & Invoice';
-      sendEmail(request.auth.token.email, subject, emailHtml, pdfAttachments).catch((e) => console.error('Welcome Pro email error:', e));
+      await sendEmail(request.auth.token.email, subject, emailHtml, pdfAttachments).catch((e) => console.error('Welcome Pro email error:', e));
     }
 
     return { success: true, status, expiry: expiry.toISOString() };
