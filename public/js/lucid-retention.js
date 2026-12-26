@@ -4,11 +4,12 @@
 
 import { app, auth, db, fns } from '/js/firebase-config.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js';
-import { doc, onSnapshot } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
+import { doc, onSnapshot, collection, query, where, limit, getDocs } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
 import { showToast, escapeHTML } from '/js/ui-shell.js?v=15';
 
 const IS_HE = document.documentElement.lang === 'he' || location.pathname.startsWith('/he');
+const PLAY_STORE_REVIEW_URL = 'https://play.google.com/store/apps/details?id=com.automationbymeir.dreamanalytics';
 
 const LEVELS = [
   { level: 1, min: 0,    he: 'חולם מתחיל',       en: 'Waking Novice' },
@@ -260,6 +261,13 @@ export function celebrateReward(rewardSummary) {
       } catch (_) {}
     }
   }
+
+  // 3. After celebrating a newly logged dream for a 7+ day dreamer, gently invite a Google Play review
+  if (rewardSummary.activityType === 'dream_logged' || rewardSummary.eligibleForPlayReview) {
+    setTimeout(() => {
+      maybeSchedulePlayStoreReviewPrompt(true);
+    }, 4400);
+  }
 }
 
 // ─── State, Onboarding Modal & Rewards Shop Modal ────────────────────────────
@@ -269,7 +277,251 @@ let latestUserData = {};
 let unsubSnapshot = null;
 let initialSnapshotLoaded = false;
 let onboardingPromptCheckedForUid = null;
+let playReviewCheckedForUid = null;
 let quietCheckinUrlHandled = false;
+
+function isPlatformEligibleForPlayReview() {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+  // Never show Google Play review prompts on iOS native Capacitor or iPhone/iPad Safari (Apple Guideline 2.3.10)
+  if (window.Capacitor?.getPlatform?.() === 'ios') return false;
+  const ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/i.test(ua) && !/Android/i.test(ua)) return false;
+  return true;
+}
+
+function isPlayReviewSuppressed(uid, u) {
+  if (!uid || !u) return true;
+  if (u.playReviewStatus === 'rated' || u.playReviewStatus === 'dismissed') return true;
+  try {
+    if (localStorage.getItem(`dc_play_review_done_${uid}`) === '1') return true;
+    const localSnooze = Number(localStorage.getItem(`dc_play_review_snooze_${uid}`) || 0);
+    if (localSnooze && Date.now() - localSnooze < 21 * 86400 * 1000) return true;
+  } catch (_) {}
+
+  if (u.playReviewSnoozedAt) {
+    const snoozeMs = Date.parse(u.playReviewSnoozedAt);
+    if (Number.isFinite(snoozeMs) && Date.now() - snoozeMs < 21 * 86400 * 1000) return true;
+  }
+  return false;
+}
+
+async function hasUploadedDreamsForOneWeek(uid, u) {
+  if (
+    u.eligibleForPlayReview === true ||
+    Math.max(0, Number(u.currentStreak) || 0) >= 7 ||
+    Math.max(0, Number(u.longestStreak) || 0) >= 7
+  ) {
+    return true;
+  }
+
+  if (u.firstDreamDate && (Number(u.dreamsLoggedCount) || 0) >= 3) {
+    const firstMs = Date.parse(`${u.firstDreamDate}T00:00:00`);
+    if (Number.isFinite(firstMs) && Date.now() - firstMs >= 7 * 86400 * 1000) {
+      return true;
+    }
+  }
+
+  // Veteran user fallback: inspect up to 15 saved dreams once per session
+  try {
+    const q = query(collection(db, 'dreams'), where('userId', '==', uid), limit(15));
+    const dSnap = await getDocs(q);
+    if (dSnap.size < 3) return false;
+
+    let earliestMs = Infinity;
+    let latestMs = 0;
+    dSnap.forEach((docItem) => {
+      const d = docItem.data() || {};
+      let ms = NaN;
+      if (d.timestamp?.toMillis) {
+        ms = d.timestamp.toMillis();
+      } else if (typeof d.dreamDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.dreamDate)) {
+        ms = Date.parse(`${d.dreamDate}T12:00:00`);
+      }
+      if (Number.isFinite(ms)) {
+        if (ms < earliestMs) earliestMs = ms;
+        if (ms > latestMs) latestMs = ms;
+      }
+    });
+
+    const spanAtLeastWeek = earliestMs < Infinity && (Date.now() - earliestMs >= 7 * 86400 * 1000);
+    const activeRecently = latestMs > 0 && (Date.now() - latestMs <= 14 * 86400 * 1000);
+    if (spanAtLeastWeek && activeRecently) {
+      const fn = httpsCallable(fns, 'saveReminderPreferences');
+      fn({ playReviewAction: 'eligible' }).catch(() => {});
+      return true;
+    }
+  } catch (_) {}
+
+  return false;
+}
+
+export function openPlayStoreReviewModal() {
+  if (!currentUser || !isPlatformEligibleForPlayReview()) return;
+
+  let dlg = document.getElementById('lucidPlayReviewModal');
+  if (!dlg) {
+    dlg = document.createElement('dialog');
+    dlg.id = 'lucidPlayReviewModal';
+    dlg.className = 'rounded-3xl p-0 max-w-md w-[92vw] bg-white text-[#111420] border border-[#111420]/12 shadow-2xl backdrop:bg-[#111420]/50';
+    dlg.dir = IS_HE ? 'rtl' : 'ltr';
+    document.body.appendChild(dlg);
+  }
+
+  const playIconSvg = `<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" class="shrink-0">
+    <path d="M3.61 1.814A1.82 1.82 0 0 0 3 3.21v17.58c0 .56.23 1.05.61 1.396l.074.065L13.54 12.4v-.23L3.684 1.748l-.074.066Z" fill="#4285F4"/>
+    <path d="m16.824 15.687-3.285-3.288v-.23l3.286-3.287.074.043 3.892 2.212c1.112.631 1.112 1.665 0 2.297l-3.892 2.211-.075.042Z" fill="#FBBC04"/>
+    <path d="M16.899 15.645 13.54 12.285 3.61 22.186c.367.388.972.436 1.656.048l11.633-6.59Z" fill="#EA4335"/>
+    <path d="M16.899 8.925 5.266 2.335C4.582 1.947 3.977 1.995 3.61 2.383l9.93 9.902 3.359-3.36Z" fill="#34A853"/>
+  </svg>`;
+
+  dlg.innerHTML = `
+    <div class="p-6 sm:p-7 space-y-5 text-center">
+      <div class="flex justify-end -mb-3">
+        <button type="button" id="playRevSnoozeTop" class="w-8 h-8 rounded-full bg-[#F6F8FB] hover:bg-[#EBEEF5] border border-[#111420]/10 flex items-center justify-center cursor-pointer" aria-label="Close">
+          <span class="material-symbols-outlined text-base text-[#465066]">close</span>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-center gap-2.5">
+        <div class="w-14 h-14 rounded-2xl bg-[#F6F8FB] border border-[#111420]/10 p-2 flex items-center justify-center shadow-sm">
+          <img src="/img/logo-crescent.png" alt="DreamCoach" width="40" height="40" class="w-10 h-10 object-contain"/>
+        </div>
+        <div class="w-11 h-11 rounded-2xl bg-[#F6F8FB] border border-[#111420]/10 p-1.5 flex items-center justify-center shadow-sm">
+          <img src="/img/rewards/streak-flame.webp" alt="" width="30" height="30" class="w-7 h-7 object-contain"/>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#2E466E] block">
+          ${IS_HE ? 'שבוע של חלומות ב-DREAMCOACH' : 'ONE WEEK WITH DREAMCOACH'}
+        </span>
+        <h3 class="font-headline text-2xl sm:text-3xl text-[#111420] font-bold m-0 leading-tight">
+          ${IS_HE ? 'נהנים לתעד ולפרש חלומות?' : 'Enjoying Your Morning Dream Journal?'}
+        </h3>
+        <p class="text-xs sm:text-sm text-[#465066] leading-relaxed m-0 pt-1">
+          ${IS_HE
+            ? 'שמחים לראות שאת/ה מתעד/ת חלומות איתנו כבר מעל שבוע! בתור אפליקציה עצמאית, דירוג קצר ב-Google Play עוזר לנו מאוד להגיע לעוד חולמים.'
+            : 'Thank you for journaling your dreams with us this week! As an independent app, a quick rating on Google Play helps other dreamers discover DreamCoach.'}
+        </p>
+      </div>
+
+      <!-- Interactive 5-Star Selector -->
+      <div id="playRevStarsRow" class="flex items-center justify-center gap-1.5 py-1" dir="ltr" role="group" aria-label="Star rating">
+        ${[1, 2, 3, 4, 5].map((n) => `
+          <button type="button" data-star="${n}" class="p-1 bg-transparent border-0 cursor-pointer transition-transform hover:scale-110" aria-label="${n} stars">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="#F59E0B" stroke="#D97706" stroke-width="1">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </button>
+        `).join('')}
+      </div>
+
+      <p id="playRevFeedbackHint" class="hidden text-xs text-[#2E466E] bg-[#F6F8FB] border border-[#2E466E]/20 rounded-xl p-2.5 m-0">
+        ${IS_HE
+          ? 'יש משהו שנוכל לשפר עבורך? נשמח מאוד לשמוע ישירות ב-<a href="mailto:support@dream-analytics.com" class="font-bold underline text-[#2E466E]">support@dream-analytics.com</a>'
+          : 'Something we could make better? Write directly to <a href="mailto:support@dream-analytics.com" class="font-bold underline text-[#2E466E]">support@dream-analytics.com</a>'}
+      </p>
+
+      <div class="space-y-2 pt-1">
+        <a href="${PLAY_STORE_REVIEW_URL}" target="_blank" rel="noopener noreferrer" id="playRevSubmitLink"
+          class="btn-gold w-full !py-3 !px-5 !text-sm inline-flex items-center justify-center gap-2.5 no-underline cursor-pointer">
+          ${playIconSvg}
+          <span>${IS_HE ? 'לדירוג מהיר ב-Google Play' : 'Rate DreamCoach on Google Play'}</span>
+        </a>
+
+        <div class="flex items-center justify-center gap-4 pt-1">
+          <button type="button" id="playRevLaterBtn" class="py-1.5 px-2 text-xs font-semibold text-[#6C768C] hover:text-[#111420] bg-transparent border-0 cursor-pointer">
+            ${IS_HE ? 'אולי בהמשך' : 'Remind me later'}
+          </button>
+          <span class="text-[#CBD3E1]">·</span>
+          <button type="button" id="playRevAlreadyBtn" class="py-1.5 px-2 text-xs font-semibold text-[#6C768C] hover:text-[#111420] bg-transparent border-0 cursor-pointer">
+            ${IS_HE ? 'כבר דירגתי' : 'Already rated'}
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const recordAction = (action) => {
+    if (!currentUser) return;
+    const uid = currentUser.uid;
+    try {
+      if (action === 'rated' || action === 'dismissed') {
+        localStorage.setItem(`dc_play_review_done_${uid}`, '1');
+      } else if (action === 'snoozed') {
+        localStorage.setItem(`dc_play_review_snooze_${uid}`, String(Date.now()));
+      }
+    } catch (_) {}
+    const fn = httpsCallable(fns, 'saveReminderPreferences');
+    fn({ playReviewAction: action }).catch(() => {});
+  };
+
+  dlg.querySelectorAll('[data-star]').forEach((starBtn) => {
+    starBtn.addEventListener('click', () => {
+      const selected = Number(starBtn.getAttribute('data-star') || 5);
+      dlg.querySelectorAll('[data-star] svg').forEach((svg, idx) => {
+        const lit = idx + 1 <= selected;
+        svg.setAttribute('fill', lit ? '#F59E0B' : '#E2E8F0');
+        svg.setAttribute('stroke', lit ? '#D97706' : '#CBD5E1');
+      });
+      const hint = dlg.querySelector('#playRevFeedbackHint');
+      if (selected <= 3) {
+        hint?.classList.remove('hidden');
+      } else {
+        hint?.classList.add('hidden');
+      }
+    });
+  });
+
+  dlg.querySelector('#playRevSubmitLink')?.addEventListener('click', () => {
+    recordAction('rated');
+    if (dlg.open) dlg.close();
+    showToast(
+      IS_HE ? 'תודה ענקית על התמיכה והדירוג!' : 'Thank you so much for supporting DreamCoach!',
+      'success'
+    );
+  });
+
+  const handleSnooze = () => {
+    recordAction('snoozed');
+    if (dlg.open) dlg.close();
+  };
+  dlg.querySelector('#playRevSnoozeTop')?.addEventListener('click', handleSnooze);
+  dlg.querySelector('#playRevLaterBtn')?.addEventListener('click', handleSnooze);
+
+  dlg.querySelector('#playRevAlreadyBtn')?.addEventListener('click', () => {
+    recordAction('dismissed');
+    if (dlg.open) dlg.close();
+  });
+
+  if (!dlg.open) {
+    dlg.showModal();
+  }
+}
+
+async function maybeSchedulePlayStoreReviewPrompt(forceRecheck = false) {
+  if (!currentUser || !isPlatformEligibleForPlayReview()) return;
+  if (!forceRecheck && playReviewCheckedForUid === currentUser.uid) return;
+  if (isPlayReviewSuppressed(currentUser.uid, latestUserData)) {
+    playReviewCheckedForUid = currentUser.uid;
+    return;
+  }
+
+  playReviewCheckedForUid = currentUser.uid;
+  const qualifies = await hasUploadedDreamsForOneWeek(currentUser.uid, latestUserData);
+  if (!qualifies || !currentUser) return;
+
+  const tryOpenReview = (attempt = 0) => {
+    if (!currentUser || isPlayReviewSuppressed(currentUser.uid, latestUserData)) return;
+    if (isDreamAnalysisBusyRightNow() || document.querySelector('dialog[open]')) {
+      if (attempt < 15) setTimeout(() => tryOpenReview(attempt + 1), 3500);
+      return;
+    }
+    openPlayStoreReviewModal();
+  };
+
+  setTimeout(() => tryOpenReview(0), forceRecheck ? 800 : 2400);
+}
 
 function isDreamAnalysisBusyRightNow() {
   if (sessionStorage.getItem('pendingDreamDraft') || sessionStorage.getItem('instantTeaserAutoRun')) {
@@ -1162,6 +1414,7 @@ onAuthStateChanged(auth, (user) => {
   if (!user) {
     latestUserData = {};
     onboardingPromptCheckedForUid = null;
+    playReviewCheckedForUid = null;
     renderRetentionWidgets();
     return;
   }
@@ -1180,6 +1433,7 @@ onAuthStateChanged(auth, (user) => {
       }
       maybeHandleQuietCheckinQueryParam();
       maybeScheduleFirstLoginOnboarding();
+      maybeSchedulePlayStoreReviewPrompt();
     } else if (nextEvent?.id && nextEvent.id !== prevEventId && nextEvent.pointsEarned > 0) {
       // Live real-time Sparks celebration whenever ANY action awards points!
       if (Date.now() - Number(nextEvent.ts || 0) < 60000) {
@@ -1215,6 +1469,7 @@ window.LucidRetention = {
   celebrateReward,
   openRewardsModal,
   openNotificationOnboardingModal,
+  openPlayStoreReviewModal,
   getGestaltCredits: () => Math.max(0, Number(latestUserData?.gestaltTasterCredits) || 0),
   getBonusReadings: () => Math.max(0, Number(latestUserData?.bonusReadings) || 0)
 };

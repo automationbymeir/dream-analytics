@@ -123,6 +123,25 @@ async function awardJournalActivity(db, uid, {
 } = {}) {
   const userRef = db.doc(`users/${uid}`);
 
+  let backfilledFirstDate = '';
+  let backfilledDreamCount = 0;
+  if (activityType === 'dream_logged') {
+    try {
+      const dSnap = await db.collection('dreams').where('userId', '==', uid).limit(20).get();
+      backfilledDreamCount = dSnap.size;
+      for (const docItem of dSnap.docs) {
+        const dd = docItem.data() || {};
+        let ymd = typeof dd.dreamDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dd.dreamDate) ? dd.dreamDate : '';
+        if (!ymd && dd.timestamp?.toDate) {
+          ymd = getLocalDateParts(dd.timestamp.toDate(), 'Asia/Jerusalem').dateKey;
+        }
+        if (ymd && (!backfilledFirstDate || ymd < backfilledFirstDate)) {
+          backfilledFirstDate = ymd;
+        }
+      }
+    } catch (_) {}
+  }
+
   const txResult = await db.runTransaction(async (tx) => {
     const snap = await tx.get(userRef);
     if (!snap.exists) return null;
@@ -296,6 +315,26 @@ async function awardJournalActivity(db, uid, {
     const levelUp = levelInfo.level > prevLevelInfo.level;
     const eventId = `${activityType}-${Date.now()}`;
 
+    let dreamsLoggedCount = Math.max(0, Number(u.dreamsLoggedCount) || 0);
+    let firstDreamDate = typeof u.firstDreamDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(u.firstDreamDate)
+      ? u.firstDreamDate
+      : '';
+    if (activityType === 'dream_logged') {
+      dreamsLoggedCount = Math.max(dreamsLoggedCount + 1, backfilledDreamCount || 1);
+      if (!firstDreamDate) {
+        firstDreamDate = backfilledFirstDate || todayKey;
+      } else if (backfilledFirstDate && backfilledFirstDate < firstDreamDate) {
+        firstDreamDate = backfilledFirstDate;
+      }
+    }
+    const daysSinceFirstDream = firstDreamDate ? Math.max(0, diffCalendarDays(firstDreamDate, todayKey) || 0) : 0;
+    const eligibleForPlayReview = Boolean(
+      u.eligibleForPlayReview ||
+      currentStreak >= 7 ||
+      longestStreak >= 7 ||
+      (daysSinceFirstDream >= 7 && dreamsLoggedCount >= 3)
+    );
+
     const updatePayload = {
       lucidPoints,
       lifetimeLucidPoints: lifetimePoints,
@@ -307,6 +346,9 @@ async function awardJournalActivity(db, uid, {
       lastActivityAt: admin.firestore.FieldValue.serverTimestamp(),
       consecutiveIgnoredNudges: 0,
       nudgesPausedByIgnoreRule: false,
+      eligibleForPlayReview,
+      ...(firstDreamDate ? { firstDreamDate } : {}),
+      ...(dreamsLoggedCount > 0 ? { dreamsLoggedCount } : {}),
       lastRewardEvent: {
         id: eventId,
         ts: Date.now(),
@@ -319,7 +361,8 @@ async function awardJournalActivity(db, uid, {
         freezeUsed,
         levelUp,
         levelTitleHe: levelInfo.titleHe,
-        levelTitleEn: levelInfo.titleEn
+        levelTitleEn: levelInfo.titleEn,
+        eligibleForPlayReview
       }
     };
 
@@ -346,6 +389,7 @@ async function awardJournalActivity(db, uid, {
       freezeUsed,
       freeFreezeGranted,
       levelUp,
+      eligibleForPlayReview,
       eventId,
       lucidPoints,
       lifetimeLucidPoints: lifetimePoints,

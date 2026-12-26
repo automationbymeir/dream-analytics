@@ -2941,6 +2941,24 @@ exports.saveReminderPreferences = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 
   const { sanitizeTimezone, awardJournalActivity } = require('./services/lucidRetentionEngine');
   const data = request.data || {};
 
+  // Handle Google Play 7-day review prompt state updates ('rated' | 'dismissed' | 'snoozed' | 'eligible')
+  if (typeof data.playReviewAction === 'string') {
+    const action = data.playReviewAction;
+    const revUpdates = {};
+    if (action === 'rated' || action === 'dismissed') {
+      revUpdates.playReviewStatus = action;
+      revUpdates.playReviewUpdatedAt = new Date().toISOString();
+    } else if (action === 'snoozed') {
+      revUpdates.playReviewSnoozedAt = new Date().toISOString();
+    } else if (action === 'eligible') {
+      revUpdates.eligibleForPlayReview = true;
+    }
+    if (Object.keys(revUpdates).length > 0) {
+      await userRef.update(revUpdates);
+    }
+    return { success: true, playReviewAction: action };
+  }
+
   // Handle soft "Maybe later" dismissal from first-login onboarding without overwriting defaults
   if (data.onboardingDismissed === true && data.onboardingCompleted !== true) {
     await userRef.update({
