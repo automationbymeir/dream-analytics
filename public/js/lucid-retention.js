@@ -518,7 +518,7 @@ function renderReminderCard() {
           <div>
             <label for="lucidNudgeStyle" class="block text-[11px] font-semibold text-[#6C768C] mb-1">${IS_HE ? 'אופי התזכורת' : 'REMINDER TONE'}</label>
             <select id="lucidNudgeStyle" class="w-full input-dream rounded-xl px-2.5 py-2 text-xs font-semibold">
-              <option value="duolingo">${IS_HE ? 'שובב וחופר (דואלינגו)' : 'Playful & Persistent'}</option>
+              <option value="duolingo">${IS_HE ? 'שובב ועיקש' : 'Playful & Persistent'}</option>
               <option value="gentle">${IS_HE ? 'שקט ופסיכולוגי' : 'Calm & Clinical'}</option>
             </select>
           </div>
