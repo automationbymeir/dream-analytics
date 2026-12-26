@@ -141,6 +141,9 @@
       </div>
     </section>
 
+    <!-- Lucid Consistency, Sparks & Rewards Strip -->
+    <section id="lucid-retention-mount" aria-label="Dream streak and Lucid Sparks"></section>
+
     <!-- Upgrade CTA -->
     <section id="upgradeCta" class="hidden dc-card rounded-2xl p-6 border border-[#2E466E]/25 bg-[#F6F8FB] flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex-1 text-center sm:text-start">
@@ -166,30 +169,16 @@
         </div>
       </section>
 
-      <!-- Google Calendar Morning Ritual -->
-      <section class="lg:col-span-4 dc-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+      <!-- Smart Duolingo-Style Morning & Streak-Saver Reminder Card -->
+      <section id="lucid-reminder-card-mount" class="lg:col-span-4 dc-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
         <div class="space-y-2.5">
           <p class="font-mono-meta text-[#2E466E] m-0">MORNING HABIT</p>
           <h2 class="font-headline text-2xl sm:text-3xl text-[#111420] m-0">Waking Recall Prompt</h2>
           <p class="text-[#465066] text-sm leading-relaxed m-0">
-            Dream details fade within minutes of waking. Add a quiet Google Calendar reminder timed to your morning alarm.
+            Dream details fade within minutes of waking. Activate smart wake-up prompts and streak-savers.
           </p>
         </div>
-
-        <div class="space-y-3 pt-4 border-t border-[#111420]/10">
-          <div>
-            <label for="reminderTime" class="block font-mono-meta text-[#6C768C] mb-1.5">WAKE-UP TIME</label>
-            <input id="reminderTime" type="time" value="07:00" class="w-full input-dream rounded-xl px-3.5 py-2.5 text-sm"/>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" onclick="addReminder('daily')" class="btn-ghost !py-2.5 !px-3 !text-xs w-full">
-              <span>Daily</span>
-            </button>
-            <button type="button" onclick="addReminder('weekly')" class="btn-ghost !py-2.5 !px-3 !text-xs w-full !border-[#2E466E]/30 !text-[#2E466E]">
-              <span>Weekly</span>
-            </button>
-          </div>
-        </div>
+        <input id="reminderTime" type="hidden" value="07:15"/>
       </section>
     </div>
 
@@ -340,7 +329,7 @@
     import { db, fns } from '/js/firebase-config.js';
     import { initAuthGuard, isPro, getUserData } from '/js/auth.js';
     import { showToast, formatAnalysisHTML, escapeHTML, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=13';
-    import { mountDreamModalProTools } from '/js/pro-suite.js?v=13';
+    import { mountDreamModalProTools } from '/js/pro-suite.js?v=14';
     import { openDreamShareCardModal } from '/js/dream-share-card.js?v=12';
     import {
       collection, query, where, orderBy, limit,
@@ -436,10 +425,13 @@
       } else {
         document.getElementById('statPlan').textContent = 'Free';
         const used = userData.monthlyUsage || 0;
+        const bonus = Math.max(0, Number(userData.bonusReadings) || 0);
         document.getElementById('usageBanner').classList.remove('hidden');
-        document.getElementById('usageText').textContent = `${used} of 3 readings used this month`;
+        document.getElementById('usageText').textContent = bonus > 0
+          ? `${used} of 3 readings used (+${bonus} bonus ready)`
+          : `${used} of 3 readings used this month`;
         document.getElementById('usageBar').style.width = Math.min(100, (used / 3) * 100) + '%';
-        if (used >= 3) {
+        if (used >= 3 && bonus === 0) {
           document.getElementById('upgradeBtn').classList.remove('hidden');
           document.getElementById('upgradeCta').classList.remove('hidden');
         }
@@ -719,6 +711,7 @@
         input.value = '';
         if (!currentDream.followUps) currentDream.followUps = [];
         currentDream.followUps.push(res.data.followUp);
+        if (res.data.rewardSummary) window.LucidRetention?.celebrateReward?.(res.data.rewardSummary);
       } catch (err) {
         loadDiv.remove();
         if (err.message && err.message.includes('upgrade_required')) {
@@ -899,7 +892,7 @@
     });
 
     window.addReminder = function (freq) {
-      const timeVal = document.getElementById('reminderTime').value || '07:00';
+      const timeVal = document.getElementById('lucidWakeTime')?.value || document.getElementById('reminderTime')?.value || '07:15';
       const [hh, mm] = timeVal.split(':').map(Number);
       const now = new Date();
       const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, hh, mm, 0);
@@ -929,5 +922,6 @@
       showToast('Opening Google Calendar to save your reminder…', 'success');
     };
   </script>
+  <script type="module" src="/js/lucid-retention.js?v=1"></script>
 </body>
 </html>

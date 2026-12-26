@@ -542,7 +542,8 @@ export function mountDreamModalProTools({
       const res = await fn({ dreamId: dream.id, symbolName: symInp.value.trim(), action: 'start' });
       const dialogue = res.data.dialogue;
       dream.gestaltDialogue = dialogue;
-      onDreamPatched?.(dream.id, { gestaltDialogue: dialogue });
+      dream.gestaltTasterUnlocked = true;
+      onDreamPatched?.(dream.id, { gestaltDialogue: dialogue, gestaltTasterUnlocked: true });
       renderGestaltDialogue(dialogue);
     } catch (err) {
       showToast(err.message || 'Error starting Gestalt dialogue', 'error');
@@ -573,7 +574,8 @@ export function mountDreamModalProTools({
       inp.value = '';
       const dialogue = res.data.dialogue;
       dream.gestaltDialogue = dialogue;
-      onDreamPatched?.(dream.id, { gestaltDialogue: dialogue });
+      dream.gestaltTasterUnlocked = true;
+      onDreamPatched?.(dream.id, { gestaltDialogue: dialogue, gestaltTasterUnlocked: true });
       renderGestaltDialogue(dialogue);
     } catch (err) {
       showToast(err.message || 'Error sending reply', 'error');
@@ -648,10 +650,11 @@ export function mountDreamModalProTools({
   return {
     syncForDream(dream) {
       const proActive = Boolean(getIsPro && getIsPro());
+      const gestaltAllowed = proActive || Boolean(dream?.gestaltTasterUnlocked) || ((window.LucidRetention?.getGestaltCredits?.() || 0) > 0);
       // Inside native iOS/Android wrapper, hide locked Pro upsell cards completely for non-Pro accounts (Apple Guideline 3.1.1)
-      proWrap.classList.toggle('hidden', IS_NATIVE_CAP() && !proActive);
-      proWrap.querySelector('#gestaltLockedBox').classList.toggle('hidden', proActive || IS_NATIVE_CAP());
-      proWrap.querySelector('#gestaltInteractiveBox').classList.toggle('hidden', !proActive);
+      proWrap.classList.toggle('hidden', IS_NATIVE_CAP() && !gestaltAllowed);
+      proWrap.querySelector('#gestaltLockedBox').classList.toggle('hidden', gestaltAllowed || IS_NATIVE_CAP());
+      proWrap.querySelector('#gestaltInteractiveBox').classList.toggle('hidden', !gestaltAllowed);
       proWrap.querySelector('#irtLockedBox').classList.toggle('hidden', proActive || IS_NATIVE_CAP());
       proWrap.querySelector('#irtInteractiveBox').classList.toggle('hidden', !proActive);
 
@@ -678,10 +681,12 @@ export function mountDreamModalProTools({
         wakingSec.innerHTML = '';
       }
 
-      if (proActive) {
+      if (gestaltAllowed) {
         proWrap.querySelector('#gestaltSymbolInput').value = '';
-        proWrap.querySelector('#irtDirectionInput').value = '';
         renderGestaltDialogue(dream?.gestaltDialogue || null);
+      }
+      if (proActive) {
+        proWrap.querySelector('#irtDirectionInput').value = '';
         renderIrtCard(dream?.irtScript || null);
       }
     }

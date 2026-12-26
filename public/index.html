@@ -450,6 +450,8 @@
          ═══════════════════════════════════════════════════════════════════════ -->
     <div id="app-section" class="hidden py-10 md:py-14 px-4 sm:px-6 max-w-4xl mx-auto">
 
+      <div id="lucid-home-retention-mount" class="hidden mb-4"></div>
+
       <div id="usage-banner" class="hidden mb-6 dc-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
         <div class="flex-1 w-full">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -1169,10 +1171,13 @@
         } else {
           isUserPro = false;
           const used = data.monthlyUsage || 0;
+          const bonus = Math.max(0, Number(data.bonusReadings) || 0);
           document.getElementById('pro-badge').classList.add('hidden');
           document.getElementById('usage-bar').style.width = Math.min(100, (used / 3) * 100) + '%';
-          document.getElementById('usage-text').textContent = `Free Membership: ${used} of 3 reflections saved this month`;
-          document.getElementById('upgrade-btn').classList.toggle('hidden', used < 2);
+          document.getElementById('usage-text').textContent = bonus > 0
+            ? `Free Membership: ${used} of 3 reflections saved (+${bonus} bonus ready)`
+            : `Free Membership: ${used} of 3 reflections saved this month`;
+          document.getElementById('upgrade-btn').classList.toggle('hidden', used < 2 || bonus > 0);
         }
       } catch (_) {}
     }
@@ -1196,8 +1201,9 @@
 
       try {
         const analyzeDream = httpsCallable(fns, 'analyzeDream');
-        const result = await analyzeDream({ description, dreamDate, name, wakingContext });
-        const { analysis, imageUrl, remainingFree } = result.data;
+        const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York';
+        const result = await analyzeDream({ description, dreamDate, name, wakingContext, timeZone });
+        const { analysis, imageUrl, remainingFree, rewardSummary } = result.data;
         lastDreamDescription = description;
         lastRawAnalysis = analysis || '';
         lastImageUrl = imageUrl || '';
@@ -1222,6 +1228,9 @@
           );
         } else {
           showToast('Dream reflection saved!', 'success');
+        }
+        if (rewardSummary) {
+          setTimeout(() => window.LucidRetention?.celebrateReward?.(rewardSummary), 900);
         }
         await loadUserData(currentUser);
       } catch (err) {
@@ -1276,5 +1285,6 @@
     };
   </script>
   <script src="/js/native-overrides.js?v=14"></script>
+  <script type="module" src="/js/lucid-retention.js?v=1"></script>
 </body>
 </html>

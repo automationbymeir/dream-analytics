@@ -611,11 +611,16 @@ exports.analyzeDream = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10, memory:
     await userRef.update({ monthlyUsage: 0, monthlyUsageReset: monthKey });
   }
 
+  let consumeBonusReading = false;
   if (!isPro && usage >= FREE_TIER_LIMIT) {
-    throw new HttpsError(
-      'resource-exhausted',
-      `Free tier limit of ${FREE_TIER_LIMIT} analyses/month reached. Upgrade to Pro for unlimited access.`
-    );
+    if ((Number(user.bonusReadings) || 0) > 0) {
+      consumeBonusReading = true;
+    } else {
+      throw new HttpsError(
+        'resource-exhausted',
+        `Free tier limit of ${FREE_TIER_LIMIT} analyses/month reached. Upgrade to Pro for unlimited access.`
+      );
+    }
   }
 
   // Run Gemini Psychological Text Analysis AND Fine-Art Dream Image Generation IN PARALLEL
@@ -679,7 +684,23 @@ exports.analyzeDream = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10, memory:
   }
   await dreamRef.set(dreamDocData);
 
-  await userRef.update({ monthlyUsage: admin.firestore.FieldValue.increment(1) });
+  if (consumeBonusReading) {
+    await userRef.update({ bonusReadings: admin.firestore.FieldValue.increment(-1) });
+  } else {
+    await userRef.update({ monthlyUsage: admin.firestore.FieldValue.increment(1) });
+  }
+
+  let rewardSummary = null;
+  try {
+    const { awardJournalActivity } = require('./services/lucidRetentionEngine');
+    rewardSummary = await awardJournalActivity(db, uid, {
+      activityType: 'dream_logged',
+      hasRichContext: Boolean(cleanWakingContext || description.trim().length >= 220),
+      timeZone: request.data?.timeZone || ''
+    });
+  } catch (rewErr) {
+    console.error('[LucidRetention] Dream award warning:', rewErr.message);
+  }
 
   // Generate personal dream video for Pro users (non-blocking — result saved to Firestore async)
   if (isPro) {
@@ -739,8 +760,8 @@ exports.analyzeDream = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10, memory:
     await sendEmail(userEmail, subject, html).catch(() => {});
   }
 
-  const remaining = isPro ? null : Math.max(0, FREE_TIER_LIMIT - usage - 1);
-  return { success: true, dreamId: dreamRef.id, analysis, imageUrl, remainingFree: remaining };
+  const remaining = isPro ? null : Math.max(0, FREE_TIER_LIMIT - (consumeBonusReading ? usage : usage + 1));
+  return { success: true, dreamId: dreamRef.id, analysis, imageUrl, remainingFree: remaining, rewardSummary };
 });
 
 // ─── ensureDreamImage (Backfills missing dream illustrations on existing entries) ─
@@ -1869,7 +1890,18 @@ ${langInstruction}`;
     followUps: admin.firestore.FieldValue.arrayUnion(newFollowUp)
   });
 
-  return { success: true, answer: answer.trim(), followUp: newFollowUp };
+  let rewardSummary = null;
+  try {
+    const { awardJournalActivity } = require('./services/lucidRetentionEngine');
+    rewardSummary = await awardJournalActivity(db, uid, {
+      activityType: 'followup_reflection',
+      timeZone: request.data?.timeZone || ''
+    });
+  } catch (rewErr) {
+    console.error('[LucidRetention] Follow-up award warning:', rewErr.message);
+  }
+
+  return { success: true, answer: answer.trim(), followUp: newFollowUp, rewardSummary };
 });
 
 // ─── Sitemap Generator ────────────────────────────────────────────────────────
@@ -2189,7 +2221,6 @@ Return STRICT JSON matching this exact schema:
 exports.gestaltDreamRoleplay = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 8, memory: '512MiB' }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
   const uid = request.auth.uid;
-  await assertProSubscriber(uid, request.auth.token);
   await enforceRateLimit(`gestaltDreamRoleplay:${uid}`, 30, 3600);
 
   const { dreamId, symbolName, userMessage, action } = request.data || {};
@@ -2203,6 +2234,24 @@ exports.gestaltDreamRoleplay = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 8, 
   if (!dreamSnap.exists) throw new HttpsError('not-found', 'Dream not found.');
   const dream = dreamSnap.data();
   if (dream.userId !== uid) throw new HttpsError('permission-denied', 'Unauthorized.');
+
+  // Allow either active Pro subscribers OR Free users with a redeemed Gestalt Pro Taster Pass (350 Lucid Sparks)
+  try {
+    await assertProSubscriber(uid, request.auth.token);
+  } catch (proErr) {
+    if (!dream.gestaltTasterUnlocked) {
+      const uRef = db.doc(`users/${uid}`);
+      const unlocked = await db.runTransaction(async (tx) => {
+        const uSnap = await tx.get(uRef);
+        const credits = Math.max(0, Number(uSnap.data()?.gestaltTasterCredits) || 0);
+        if (credits <= 0) return false;
+        tx.update(uRef, { gestaltTasterCredits: credits - 1 });
+        tx.update(dreamRef, { gestaltTasterUnlocked: true });
+        return true;
+      });
+      if (!unlocked) throw proErr;
+    }
+  }
 
   const isHe = /[\u0590-\u05FF]/.test(dream.description || '') || /[\u0590-\u05FF]/.test(symbolName || '') || /[\u0590-\u05FF]/.test(userMessage || '');
   const existing = dream.gestaltDialogue || { symbolName: '', messages: [] };
@@ -2797,6 +2846,268 @@ Read the visitor's dream and return strict JSON only (no markdown fences) with 5
   } catch (err) {
     console.error('[previewDreamArchetype] failed:', err.response?.data || err.message);
     throw new HttpsError('unavailable', lang === 'he' ? 'לא ניתן היה ליצור תצוגה מקדימה כרגע.' : 'Preview temporarily unavailable.');
+  }
+});
+
+// ─── Duolingo-Style Retention, Lucid Sparks & Escalation Reminders ───────────
+
+exports.recordQuietMorningCheckIn = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10 }, async (request) => {
+  if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
+  const uid = request.auth.uid;
+  await enforceRateLimit(`quietCheckIn:${uid}`, 10, 3600);
+  await ensureUserDoc(uid, request.auth.token);
+
+  const { awardJournalActivity } = require('./services/lucidRetentionEngine');
+  const rewardSummary = await awardJournalActivity(db, uid, {
+    activityType: 'quiet_morning_checkin',
+    timeZone: request.data?.timeZone || ''
+  });
+  return { success: true, rewardSummary };
+});
+
+exports.redeemLucidReward = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 8 }, async (request) => {
+  if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
+  const uid = request.auth.uid;
+  await enforceRateLimit(`redeemReward:${uid}`, 15, 3600);
+  await ensureUserDoc(uid, request.auth.token);
+
+  const rewardId = String(request.data?.rewardId || '').trim();
+  const { redeemRewardTransaction } = require('./services/lucidRetentionEngine');
+
+  try {
+    const result = await redeemRewardTransaction(db, uid, rewardId);
+    return { success: true, ...result };
+  } catch (err) {
+    if (err.message === 'insufficient_sparks') {
+      throw new HttpsError('failed-precondition', 'insufficient_sparks');
+    }
+    if (err.message === 'max_freezes_reached') {
+      throw new HttpsError('failed-precondition', 'max_freezes_reached');
+    }
+    if (err.message === 'invalid_reward') {
+      throw new HttpsError('invalid-argument', 'Unknown reward item.');
+    }
+    throw new HttpsError('internal', 'Could not redeem reward right now.');
+  }
+});
+
+exports.saveReminderPreferences = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10 }, async (request) => {
+  if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
+  const uid = request.auth.uid;
+  await enforceRateLimit(`saveReminders:${uid}`, 30, 3600);
+  const userRef = await ensureUserDoc(uid, request.auth.token);
+
+  const { sanitizeTimezone } = require('./services/lucidRetentionEngine');
+  const data = request.data || {};
+
+  const rawWake = String(data.wakeTime || '07:15').trim();
+  const wakeTime = /^([01]\d|2[0-3]):[0-5]\d$/.test(rawWake) ? rawWake : '07:15';
+  const timezone = sanitizeTimezone(data.timezone || 'Asia/Jerusalem');
+  const style = data.style === 'gentle' ? 'gentle' : 'duolingo';
+  const enabled = data.enabled !== false;
+  const eveningStreakSaver = data.eveningStreakSaver !== false;
+  const emailFallback = data.emailFallback !== false;
+
+  const updates = {
+    notificationsEnabled: enabled,
+    pushEnabled: enabled,
+    reminderPrefs: {
+      enabled,
+      wakeTime,
+      timezone,
+      style,
+      eveningStreakSaver,
+      emailFallback,
+      updatedAt: new Date().toISOString()
+    },
+    nudgesPausedByIgnoreRule: false,
+    consecutiveIgnoredNudges: 0
+  };
+
+  if (typeof data.pushToken === 'string' && data.pushToken.trim().length > 20 && data.pushToken.length <= 512) {
+    updates.pushTokens = admin.firestore.FieldValue.arrayUnion(data.pushToken.trim());
+    updates.fcmToken = data.pushToken.trim();
+  }
+
+  await userRef.update(updates);
+  return { success: true, reminderPrefs: updates.reminderPrefs };
+});
+
+exports.sendTestDuolingoNudge = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 6 }, async (request) => {
+  if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
+  const uid = request.auth.uid;
+  await enforceRateLimit(`testNudge:${uid}`, 6, 3600);
+
+  const userRef = await ensureUserDoc(uid, request.auth.token);
+  const snap = await userRef.get();
+  const u = snap.data() || {};
+
+  const { buildEscalatedNudgeCopy, sendPushToUserTokens } = require('./services/lucidRetentionEngine');
+  const isHe = request.data?.lang === 'he' || u.language === 'he';
+  const kind = request.data?.kind === 'evening_streak_saver' ? 'evening_streak_saver' : 'morning';
+  const style = (request.data?.style || u.reminderPrefs?.style || 'duolingo') === 'gentle' ? 'gentle' : 'duolingo';
+
+  const copy = buildEscalatedNudgeCopy({
+    kind,
+    style,
+    isHe,
+    userName: u.displayName || request.auth.token.name || '',
+    currentStreak: Math.max(1, Number(u.currentStreak) || 3),
+    daySeed: Math.floor(Date.now() / 1000)
+  });
+
+  const targetUrl = isHe ? 'https://www.dream-analytics.com/he/' : 'https://www.dream-analytics.com/';
+  const tokens = Array.isArray(u.pushTokens) ? u.pushTokens : (u.fcmToken ? [u.fcmToken] : []);
+  const pushRes = await sendPushToUserTokens(db, uid, tokens, {
+    title: copy.title,
+    body: copy.body,
+    url: targetUrl
+  });
+
+  let emailed = false;
+  if (request.data?.sendEmailCopy && request.auth.token.email) {
+    const emailHtml = buildLucidEmail({
+      isHebrew: isHe,
+      eyebrow: isHe ? 'תזכורת יומן חלומות' : 'DREAM RECALL NUDGE',
+      title: escapeEmailHTML(copy.title),
+      bodyHtml: `<p style="color:#111420;font-size:16px;line-height:1.75;margin:0;">${escapeEmailHTML(copy.body)}</p>`,
+      ctaLabel: isHe ? 'תיעוד חלום או סימון בוקר שקט ←' : 'Log Dream or Quiet Morning →',
+      ctaUrl: targetUrl
+    });
+    emailed = await sendEmail(request.auth.token.email, copy.title, emailHtml);
+  }
+
+  return {
+    success: true,
+    title: copy.title,
+    body: copy.body,
+    pushSentCount: pushRes.sentCount,
+    emailed
+  };
+});
+
+exports.scheduledDuolingoDreamNudges = onSchedule({
+  schedule: '*/30 * * * *',
+  timeZone: 'UTC',
+  memory: '256MiB',
+  timeoutSeconds: 120
+}, async () => {
+  const {
+    getLocalDateParts,
+    buildEscalatedNudgeCopy,
+    sendPushToUserTokens
+  } = require('./services/lucidRetentionEngine');
+
+  const snap = await db.collection('users')
+    .where('reminderPrefs.enabled', '==', true)
+    .limit(400)
+    .get();
+
+  if (snap.empty) return;
+
+  const now = new Date();
+  let dispatched = 0;
+
+  for (const docSnap of snap.docs) {
+    try {
+      const u = docSnap.data() || {};
+      const prefs = u.reminderPrefs || {};
+      if (!prefs.enabled) continue;
+
+      const localNow = getLocalDateParts(now, prefs.timezone || 'Asia/Jerusalem');
+      if (String(u.lastStreakDate || '') === localNow.dateKey) {
+        // User already recorded a dream or quiet morning check-in today!
+        continue;
+      }
+
+      // Respect the Duolingo 5-ignore pause rule (send at most 1 gentle weekly nudge if paused)
+      if (u.nudgesPausedByIgnoreRule) {
+        const lastSentMs = u.lastNudgeSentAt?.toMillis ? u.lastNudgeSentAt.toMillis() : 0;
+        if (Date.now() - lastSentMs < 7 * 86400 * 1000) continue;
+      }
+
+      const [wh, wm] = String(prefs.wakeTime || '07:15').split(':').map(Number);
+      const wakeMins = (Number.isFinite(wh) ? wh : 7) * 60 + (Number.isFinite(wm) ? wm : 15);
+      const isWakeWindow = Math.abs(localNow.minutesOfDay - wakeMins) < 16 && u.lastMorningNudgeDate !== localNow.dateKey;
+      const isEveningWindow = prefs.eveningStreakSaver !== false
+        && (Number(u.currentStreak) || 0) >= 1
+        && localNow.hour === 21
+        && localNow.minute >= 15
+        && localNow.minute < 45
+        && u.lastEveningNudgeDate !== localNow.dateKey;
+
+      if (!isWakeWindow && !isEveningWindow) continue;
+
+      const isHe = u.language === 'he';
+      const ignored = Math.max(0, Number(u.consecutiveIgnoredNudges) || 0);
+      let kind = isEveningWindow ? 'evening_streak_saver' : 'morning';
+      let lastDreamSnippet = '';
+
+      if (isWakeWindow && ignored >= 5) {
+        kind = 'breakup_pause';
+      } else if (isWakeWindow && ignored >= 2) {
+        kind = 'personal_callback';
+        const recentDreamSnap = await db.collection('dreams')
+          .where('userId', '==', docSnap.id)
+          .orderBy('timestamp', 'desc')
+          .limit(1)
+          .get()
+          .catch(() => null);
+        if (recentDreamSnap && !recentDreamSnap.empty) {
+          const rawDesc = String(recentDreamSnap.docs[0].data()?.description || '').trim();
+          lastDreamSnippet = rawDesc.slice(0, 38).trim();
+        }
+      }
+
+      const daySeed = Number(localNow.dateKey.replace(/-/g, '')) + docSnap.id.charCodeAt(0);
+      const copy = buildEscalatedNudgeCopy({
+        kind,
+        style: prefs.style || 'duolingo',
+        isHe,
+        userName: u.displayName || '',
+        currentStreak: Number(u.currentStreak) || 0,
+        lastDreamSnippet,
+        daySeed
+      });
+
+      const targetUrl = isHe ? 'https://www.dream-analytics.com/he/' : 'https://www.dream-analytics.com/';
+      const tokens = Array.isArray(u.pushTokens) ? u.pushTokens : (u.fcmToken ? [u.fcmToken] : []);
+      const pushRes = await sendPushToUserTokens(db, docSnap.id, tokens, {
+        title: copy.title,
+        body: copy.body,
+        url: targetUrl
+      });
+
+      if (prefs.emailFallback !== false && u.email && (pushRes.sentCount === 0 || isEveningWindow || kind === 'breakup_pause')) {
+        const emailHtml = buildLucidEmail({
+          isHebrew: isHe,
+          eyebrow: isEveningWindow
+            ? (isHe ? 'התראת הצלת רצף לפני חצות' : 'STREAK SAVER BEFORE MIDNIGHT')
+            : (isHe ? 'חלון החלומות של הבוקר' : 'MORNING RECALL WINDOW'),
+          title: escapeEmailHTML(copy.title),
+          bodyHtml: `<p style="color:#111420;font-size:15px;line-height:1.75;margin:0;">${escapeEmailHTML(copy.body)}</p>`,
+          ctaLabel: isHe ? 'פתיחת היומן או סימון בוקר שקט ←' : 'Open Journal or Quiet Morning →',
+          ctaUrl: targetUrl
+        });
+        await sendEmail(u.email, copy.title, emailHtml).catch(() => {});
+      }
+
+      const nextIgnored = ignored + 1;
+      await docSnap.ref.update({
+        ...(isWakeWindow ? { lastMorningNudgeDate: localNow.dateKey } : {}),
+        ...(isEveningWindow ? { lastEveningNudgeDate: localNow.dateKey } : {}),
+        lastNudgeSentAt: admin.firestore.FieldValue.serverTimestamp(),
+        consecutiveIgnoredNudges: nextIgnored,
+        ...(kind === 'breakup_pause' ? { nudgesPausedByIgnoreRule: true } : {})
+      });
+      dispatched += 1;
+    } catch (uErr) {
+      console.error('[DuolingoNudge] User error:', docSnap.id, uErr.message);
+    }
+  }
+
+  if (dispatched > 0) {
+    console.log(`[DuolingoNudge] Dispatched ${dispatched} escalated dream recall nudges.`);
   }
 });
 
