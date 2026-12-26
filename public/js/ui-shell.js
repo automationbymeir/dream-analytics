@@ -78,6 +78,16 @@ const I18N = {
     playBadgeKicker: 'ANDROID APP',
     playBadgeLabel: 'Get it on Google Play',
     playDrawerLabel: 'Get the Android App · Google Play',
+    appPromptKicker: 'DREAMCOACH MOBILE APP',
+    appPromptTitle: 'Capture Morning Dreams in the App',
+    appPromptBody: 'Instant bedside voice dictation, smart morning recall nudges, and Lucid Sparks rewards — now free on Google Play.',
+    appPromptCta: 'Get it on Google Play',
+    appPromptContinue: 'Continue on web',
+    iosPromptKicker: 'DREAMCOACH ON IPHONE & IPAD',
+    iosPromptTitle: 'Add DreamCoach to Your Home Screen',
+    iosPromptBody: 'Our iOS App Store release is in final review. For instant morning access today, tap Share in Safari and choose "Add to Home Screen".',
+    iosPromptOk: 'Got it',
+    iosPromptAndroidLink: 'Android? Google Play',
     byLine: 'Built by',
     copyright: '© 2026 DreamCoach · All rights reserved.',
     footerCols: [
@@ -159,6 +169,16 @@ const I18N = {
     playBadgeKicker: 'אפליקציית אנדרואיד',
     playBadgeLabel: 'להורדה ב-Google Play',
     playDrawerLabel: 'הורדת האפליקציה ב-Google Play',
+    appPromptKicker: 'אפליקציית DREAMCOACH לנייד',
+    appPromptTitle: 'חוויית בוקר מהירה יותר באפליקציה',
+    appPromptBody: 'הקלטה קולית ברגע היקיצה, תזכורות בוקר חכמות וצבירת ניצוצות צלילות — זמינה עכשיו להורדה בחינם ב-Google Play.',
+    appPromptCta: 'להורדה מ-Google Play',
+    appPromptContinue: 'המשך באתר',
+    iosPromptKicker: 'DREAMCOACH לאייפון ולאייפד',
+    iosPromptTitle: 'הוספת האפליקציה למסך הבית',
+    iosPromptBody: 'גרסת ה-App Store בשלבי אישור סופיים. לגישה מהירה בבוקר כבר עכשיו: הקישו על כפתור השיתוף בדפדפן ובחרו "הוספה למסך הבית".',
+    iosPromptOk: 'הבנתי, תודה',
+    iosPromptAndroidLink: 'אנדרואיד? Google Play',
     byLine: 'נבנה על ידי',
     copyright: '© 2026 DreamCoach · כל הזכויות שמורות.',
     footerCols: [
@@ -695,6 +715,142 @@ function mountHeaderAndFooter() {
   }
 
   document.querySelectorAll('dialog[closedby="any"]').forEach(enhanceDialogLightDismiss);
+  scheduleFirstVisitAppPrompt(dict);
+}
+
+function scheduleFirstVisitAppPrompt(dict) {
+  if (IS_NATIVE_CAPACITOR || typeof window === 'undefined' || typeof document === 'undefined') return;
+
+  // Skip if already running as installed standalone PWA
+  if (window.matchMedia?.('(display-mode: standalone)')?.matches || window.navigator?.standalone === true) {
+    return;
+  }
+
+  // Skip for search & AI crawlers so SEO indexing stays 100% clean
+  const ua = navigator.userAgent || '';
+  if (/Googlebot|bingbot|Yandex|DuckDuckBot|Baiduspider|Twitterbot|facebookexternalhit|LinkedInBot|Slackbot|WhatsApp|GPTBot|Claude|Perplexity|HeadlessChrome/i.test(ua)) {
+    return;
+  }
+
+  // Skip on login screen itself so sign-in isn't distracted; will show on landing/destination page
+  if (location.pathname.endsWith('/login.html')) return;
+
+  try {
+    if (localStorage.getItem('dc_app_download_clicked') === '1') return;
+    const snoozedAt = Number(localStorage.getItem('dc_app_prompt_snoozed_at') || 0);
+    if (snoozedAt && Date.now() - snoozedAt < 14 * 86400 * 1000) return;
+  } catch (_) {}
+
+  const tryMountPrompt = (attempt = 0) => {
+    if (document.getElementById('dc-first-visit-app-prompt')) return;
+
+    // Wait gracefully if another dialog (e.g. post-login notification onboarding or dream modal) is open
+    if (document.querySelector('dialog[open]')) {
+      if (attempt < 12) setTimeout(() => tryMountPrompt(attempt + 1), 3500);
+      return;
+    }
+
+    const isIOSWeb = /iPhone|iPad|iPod/i.test(ua) && !/Android/i.test(ua);
+    const banner = document.createElement('aside');
+    banner.id = 'dc-first-visit-app-prompt';
+    banner.setAttribute('data-web-store-badge', '');
+    banner.setAttribute('aria-label', isIOSWeb ? dict.iosPromptTitle : dict.appPromptTitle);
+    banner.dir = IS_HE ? 'rtl' : 'ltr';
+    banner.className =
+      'fixed bottom-3.5 inset-x-3.5 sm:inset-x-auto sm:bottom-5 sm:end-5 sm:w-[404px] z-[8900] rounded-3xl p-4 sm:p-5 bg-white/96 backdrop-blur-xl border border-[#111420]/14 shadow-2xl transition-all duration-300';
+    banner.style.opacity = '0';
+    banner.style.transform = 'translateY(16px)';
+
+    if (isIOSWeb) {
+      banner.innerHTML = `
+        <div class="space-y-3.5 text-start">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#F6F8FB] border border-[#111420]/10 p-2 flex items-center justify-center shadow-sm shrink-0">
+                <img src="/img/logo-crescent.png" alt="DreamCoach" width="34" height="34" class="w-8 h-8 object-contain"/>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#2E466E] block">${dict.iosPromptKicker}</span>
+                <h3 class="font-headline text-xl text-[#111420] font-bold m-0 leading-tight">${dict.iosPromptTitle}</h3>
+              </div>
+            </div>
+            <button type="button" data-dismiss-app-prompt class="w-8 h-8 rounded-full bg-[#F6F8FB] hover:bg-[#EBEEF5] border border-[#111420]/10 flex items-center justify-center cursor-pointer shrink-0" aria-label="Close">
+              <span class="material-symbols-outlined text-base text-[#465066]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <p class="text-xs text-[#465066] leading-relaxed m-0">${dict.iosPromptBody}</p>
+          <div class="flex items-center justify-between gap-2.5 pt-0.5">
+            <button type="button" data-dismiss-app-prompt class="px-4 py-2.5 rounded-full bg-[#111420] hover:bg-[#2E466E] text-white text-xs font-bold border-0 cursor-pointer transition">
+              ${dict.iosPromptOk}
+            </button>
+            <a href="${PLAY_STORE_URL}" target="_blank" rel="noopener noreferrer" data-click-app-store class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E466E] hover:underline no-underline">
+              ${renderGooglePlayIconSVG(14)}
+              <span>${dict.iosPromptAndroidLink}</span>
+            </a>
+          </div>
+        </div>
+      `;
+    } else {
+      banner.innerHTML = `
+        <div class="space-y-3.5 text-start">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#F6F8FB] border border-[#111420]/10 p-2 flex items-center justify-center shadow-sm shrink-0">
+                <img src="/img/logo-crescent.png" alt="DreamCoach" width="34" height="34" class="w-8 h-8 object-contain"/>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#2E466E] block">${dict.appPromptKicker}</span>
+                <h3 class="font-headline text-xl sm:text-[22px] text-[#111420] font-bold m-0 leading-tight">${dict.appPromptTitle}</h3>
+              </div>
+            </div>
+            <button type="button" data-dismiss-app-prompt class="w-8 h-8 rounded-full bg-[#F6F8FB] hover:bg-[#EBEEF5] border border-[#111420]/10 flex items-center justify-center cursor-pointer shrink-0" aria-label="Close">
+              <span class="material-symbols-outlined text-base text-[#465066]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <p class="text-xs text-[#465066] leading-relaxed m-0">${dict.appPromptBody}</p>
+          <div class="flex items-center gap-2 pt-0.5">
+            <a href="${PLAY_STORE_URL}" target="_blank" rel="noopener noreferrer" data-click-app-store
+              class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#111420] hover:bg-[#2E466E] text-white text-xs font-bold no-underline transition shadow-sm">
+              ${renderGooglePlayIconSVG(16)}
+              <span>${dict.appPromptCta}</span>
+            </a>
+            <button type="button" data-dismiss-app-prompt
+              class="px-3.5 py-2.5 rounded-full bg-[#F6F8FB] hover:bg-[#EBEEF5] border border-[#111420]/10 text-[#465066] text-xs font-semibold cursor-pointer transition shrink-0">
+              ${dict.appPromptContinue}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    document.body.appendChild(banner);
+    requestAnimationFrame(() => {
+      banner.style.opacity = '1';
+      banner.style.transform = 'translateY(0)';
+    });
+
+    const closePrompt = (downloaded = false) => {
+      try {
+        if (downloaded) {
+          localStorage.setItem('dc_app_download_clicked', '1');
+        } else {
+          localStorage.setItem('dc_app_prompt_snoozed_at', String(Date.now()));
+        }
+      } catch (_) {}
+      banner.style.opacity = '0';
+      banner.style.transform = 'translateY(16px)';
+      setTimeout(() => banner.remove(), 280);
+    };
+
+    banner.querySelectorAll('[data-dismiss-app-prompt]').forEach((btn) => {
+      btn.addEventListener('click', () => closePrompt(false));
+    });
+    banner.querySelectorAll('[data-click-app-store]').forEach((link) => {
+      link.addEventListener('click', () => closePrompt(true));
+    });
+  };
+
+  setTimeout(() => tryMountPrompt(0), 1600);
 }
 
 window.DreamUI = {

@@ -6,7 +6,7 @@ import { app, auth, db, fns } from '/js/firebase-config.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js';
 import { doc, onSnapshot } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
-import { showToast, escapeHTML } from '/js/ui-shell.js?v=14';
+import { showToast, escapeHTML } from '/js/ui-shell.js?v=15';
 
 const IS_HE = document.documentElement.lang === 'he' || location.pathname.startsWith('/he');
 
