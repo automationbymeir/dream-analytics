@@ -59,6 +59,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/css/tailwind.min.css?v=12"/>
   <link rel="stylesheet" href="/css/dreamcoach.css?v=12"/>
+  <script>if(window.Capacitor&&(window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()||/Capacitor/i.test(navigator.userAgent||''))){document.documentElement.classList.add('dc-native-app');}</script>
+  <style>.dc-native-app [data-web-store-badge]{display:none!important;}</style>
   <link rel="expect" href="#hero-stage" blocking="render"/>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
@@ -176,6 +178,22 @@
               </button>
             </div>
           </form>
+
+          <!-- Official Google Play Download Pill (Web Only — Hidden inside Capacitor Native WebViews) -->
+          <div data-web-store-badge class="mt-3.5 flex justify-center">
+            <a href="https://play.google.com/store/apps/details?id=com.automationbymeir.dreamanalytics"
+              target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/85 hover:bg-white border border-[#111420]/12 hover:border-[#2E466E]/35 shadow-sm text-xs font-medium text-[#111420] no-underline transition-all">
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" class="shrink-0">
+                <path d="M3.61 1.814A1.82 1.82 0 0 0 3 3.21v17.58c0 .56.23 1.05.61 1.396l.074.065L13.54 12.4v-.23L3.684 1.748l-.074.066Z" fill="#4285F4"/>
+                <path d="m16.824 15.687-3.285-3.288v-.23l3.286-3.287.074.043 3.892 2.212c1.112.631 1.112 1.665 0 2.297l-3.892 2.211-.075.042Z" fill="#FBBC04"/>
+                <path d="M16.899 15.645 13.54 12.285 3.61 22.186c.367.388.972.436 1.656.048l11.633-6.59Z" fill="#EA4335"/>
+                <path d="M16.899 8.925 5.266 2.335C4.582 1.947 3.977 1.995 3.61 2.383l9.93 9.902 3.359-3.36Z" fill="#34A853"/>
+              </svg>
+              <span>Now on <strong>Google Play</strong> · Get the Android App</span>
+              <span class="text-[#2E466E] font-semibold" aria-hidden="true">→</span>
+            </a>
+          </div>
 
           <!-- Instant Archetype Teaser Reveal (Zero-Friction Pre-Signup Value) -->
           <div id="instant-teaser-card" class="hidden mt-4 dc-card rounded-3xl p-5 sm:p-7 text-left border-2 border-[#2E466E]/25 space-y-5 shadow-lg">
@@ -873,7 +891,7 @@
     import { doc, getDoc, collection, query, where, getCountFromServer } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
     import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
     import { isPro } from '/js/auth.js';
-    import { showToast, formatAnalysisHTML } from '/js/ui-shell.js?v=13';
+    import { showToast, formatAnalysisHTML } from '/js/ui-shell.js?v=14';
     import { mountBedsideWhisperRecorder, mountDayResidueBridge } from '/js/pro-suite.js?v=13';
     import { openDreamShareCardModal } from '/js/dream-share-card.js?v=12';
 

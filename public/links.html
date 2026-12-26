@@ -49,6 +49,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Rubik:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/css/tailwind.min.css?v=12"/>
   <link rel="stylesheet" href="/css/dreamcoach.css?v=12"/>
+  <script>if(window.Capacitor&&(window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()||/Capacitor/i.test(navigator.userAgent||''))){document.documentElement.classList.add('dc-native-app');}</script>
+  <style>.dc-native-app [data-web-store-badge]{display:none!important;}</style>
   <link rel="expect" href="#main-content" blocking="render"/>
 </head>
 <body data-no-shell-nav data-no-shell-footer class="min-h-screen flex items-center justify-center px-4 py-12 selection:bg-[#2E466E]/15">
@@ -78,6 +80,21 @@
 
     <!-- Primary Links -->
     <nav aria-label="Official links" class="flex flex-col gap-3">
+      <a href="https://play.google.com/store/apps/details?id=com.automationbymeir.dreamanalytics" target="_blank" rel="noopener noreferrer" data-web-store-badge
+        lang="he" dir="rtl" style="font-family: 'Montserrat', 'Rubik', sans-serif;"
+        class="btn-gold w-full !py-3 !text-sm justify-between !px-6">
+        <span class="inline-flex items-center gap-2.5">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" class="shrink-0">
+            <path d="M3.61 1.814A1.82 1.82 0 0 0 3 3.21v17.58c0 .56.23 1.05.61 1.396l.074.065L13.54 12.4v-.23L3.684 1.748l-.074.066Z" fill="#4285F4"/>
+            <path d="m16.824 15.687-3.285-3.288v-.23l3.286-3.287.074.043 3.892 2.212c1.112.631 1.112 1.665 0 2.297l-3.892 2.211-.075.042Z" fill="#FBBC04"/>
+            <path d="M16.899 15.645 13.54 12.285 3.61 22.186c.367.388.972.436 1.656.048l11.633-6.59Z" fill="#EA4335"/>
+            <path d="M16.899 8.925 5.266 2.335C4.582 1.947 3.977 1.995 3.61 2.383l9.93 9.902 3.359-3.36Z" fill="#34A853"/>
+          </svg>
+          <span>להורדת האפליקציה ב-<span dir="ltr">Google Play</span></span>
+        </span>
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">download</span>
+      </a>
+
       <a href="/he/" lang="he" dir="rtl" onclick="localStorage.setItem('appLang','he')" style="font-family: 'Montserrat', 'Rubik', sans-serif;"
         class="btn-ghost w-full !py-3 !text-sm justify-between !px-6">
         <span>DreamCoach · יומן חלומות בעברית</span>
@@ -96,7 +113,7 @@
       </a>
 
       <a href="/symbols/" class="btn-ghost w-full !py-3 !text-sm justify-between !px-6">
-        <span>Dream Symbol Atlas (42 Clinical Guides EN)</span>
+        <span>Dream Symbol Atlas (72 Clinical Guides EN)</span>
         <span class="material-symbols-outlined text-base text-[#6C768C]" aria-hidden="true">east</span>
       </a>
 

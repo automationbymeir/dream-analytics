@@ -4,6 +4,15 @@ import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/9.22.2/fi
 import { logout } from './auth.js';
 
 const IS_HE = document.documentElement.lang === 'he' || location.pathname.startsWith('/he');
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.automationbymeir.dreamanalytics';
+const IS_NATIVE_CAPACITOR = Boolean(
+  typeof window !== 'undefined' &&
+    (window.Capacitor?.isNativePlatform?.() ||
+      (typeof navigator !== 'undefined' && /Capacitor/i.test(navigator.userAgent || '')))
+);
+if (IS_NATIVE_CAPACITOR && typeof document !== 'undefined') {
+  document.documentElement.classList.add('dc-native-app');
+}
 
 export function getCounterpartUrl(targetLang) {
   const path = location.pathname;
@@ -66,6 +75,9 @@ const I18N = {
     homeHref: '/',
     colophonTitle: 'Morning Dream Journal & Depth Psychology',
     footerTagline: 'A quiet morning space to write or dictate dreams and reflect through Jungian, Freudian, and Gestalt psychology.',
+    playBadgeKicker: 'ANDROID APP',
+    playBadgeLabel: 'Get it on Google Play',
+    playDrawerLabel: 'Get the Android App · Google Play',
     byLine: 'Built by',
     copyright: '© 2026 DreamCoach · All rights reserved.',
     footerCols: [
@@ -144,6 +156,9 @@ const I18N = {
     homeHref: '/he/',
     colophonTitle: 'יומן חלומות ופרשנות פסיכולוגית',
     footerTagline: 'מרחב בוקר שקט לכתיבה או הקלטה של חלומות ולעיון רגוע דרך יונג, פרויד וגשטאלט.',
+    playBadgeKicker: 'אפליקציית אנדרואיד',
+    playBadgeLabel: 'להורדה ב-Google Play',
+    playDrawerLabel: 'הורדת האפליקציה ב-Google Play',
     byLine: 'נבנה על ידי',
     copyright: '© 2026 DreamCoach · כל הזכויות שמורות.',
     footerCols: [
@@ -177,6 +192,15 @@ const I18N = {
     ]
   }
 };
+
+function renderGooglePlayIconSVG(size = 18) {
+  return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" class="shrink-0">
+    <path d="M3.61 1.814A1.82 1.82 0 0 0 3 3.21v17.58c0 .56.23 1.05.61 1.396l.074.065L13.54 12.4v-.23L3.684 1.748l-.074.066Z" fill="#4285F4"/>
+    <path d="m16.824 15.687-3.285-3.288v-.23l3.286-3.287.074.043 3.892 2.212c1.112.631 1.112 1.665 0 2.297l-3.892 2.211-.075.042Z" fill="#FBBC04"/>
+    <path d="M16.899 15.645 13.54 12.285 3.61 22.186c.367.388.972.436 1.656.048l11.633-6.59Z" fill="#EA4335"/>
+    <path d="M16.899 8.925 5.266 2.335C4.582 1.947 3.977 1.995 3.61 2.383l9.93 9.902 3.359-3.36Z" fill="#34A853"/>
+  </svg>`;
+}
 
 function renderBrandLockup(href) {
   return `
@@ -499,6 +523,14 @@ function mountHeaderAndFooter() {
           </ul>
         </div>
         <div class="pt-5 border-t border-[#111420]/10 space-y-3">
+          ${
+            IS_NATIVE_CAPACITOR
+              ? ''
+              : `<a href="${PLAY_STORE_URL}" target="_blank" rel="noopener noreferrer" data-web-store-badge class="w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-full bg-[#111420] text-white hover:bg-[#1E2438] text-xs font-semibold no-underline transition-colors shadow-sm">
+                  ${renderGooglePlayIconSVG(15)}
+                  <span>${dict.playDrawerLabel}</span>
+                </a>`
+          }
           <div id="dc-mobile-guest-cta" class="flex flex-col gap-2.5">
             <a href="${dict.signupHref}" class="btn-gold w-full justify-center">${dict.startFree}</a>
             <a href="${dict.loginHref}" class="btn-ghost w-full justify-center">${dict.signIn}</a>
@@ -620,6 +652,20 @@ function mountHeaderAndFooter() {
               </div>
             </div>
             <p class="text-sm text-[#F3F5F9]/70 max-w-sm leading-relaxed m-0">${dict.footerTagline}</p>
+            ${
+              IS_NATIVE_CAPACITOR
+                ? ''
+                : `<div class="pt-1" data-web-store-badge>
+                    <a href="${PLAY_STORE_URL}" target="_blank" rel="noopener noreferrer" aria-label="${dict.playBadgeLabel}"
+                      class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/[0.07] hover:bg-white/[0.13] border border-white/18 hover:border-white/35 text-white no-underline transition-all shadow-sm">
+                      ${renderGooglePlayIconSVG(20)}
+                      <span class="flex flex-col text-start leading-tight">
+                        <span class="text-[9px] uppercase tracking-wider text-[#9DC0DF] font-semibold">${dict.playBadgeKicker}</span>
+                        <span class="text-[13px] font-semibold text-white">${dict.playBadgeLabel}</span>
+                      </span>
+                    </a>
+                  </div>`
+            }
             <div class="flex items-center gap-2.5 pt-1">
               <a href="${langUrl}" data-lang-switch="${targetLang}" lang="${targetLang}" class="dc-lang-btn">
                 <span class="!text-[11px]">${dict.langSwitchLabel}</span>
@@ -659,6 +705,13 @@ window.DreamUI = {
   enhanceDialogLightDismiss,
   getCounterpartUrl
 };
+
+if (typeof document !== 'undefined' && !document.getElementById('dc-native-store-guard')) {
+  const guardStyle = document.createElement('style');
+  guardStyle.id = 'dc-native-store-guard';
+  guardStyle.textContent = '.dc-native-app [data-web-store-badge] { display: none !important; }';
+  document.head.appendChild(guardStyle);
+}
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', mountHeaderAndFooter);

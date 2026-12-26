@@ -27,3 +27,4 @@ google-play-upload/
 
 # Claude Code
 .claude/
+play-store-assets/*.mp4

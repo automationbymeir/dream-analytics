@@ -177,7 +177,7 @@ def generate_play_store_assets(logo_rgba):
 
     # Subcopy
     draw.text((66, 312), "Jungian, Freudian & Gestalt reflections,", font=f_sub, fill=(70, 80, 102))
-    draw.text((66, 338), "surreal dream art, and 42 symbol guides.", font=f_sub, fill=(70, 80, 102))
+    draw.text((66, 338), "surreal dream art, and 72 symbol guides.", font=f_sub, fill=(70, 80, 102))
 
     # Bottom clinical badge pill
     draw.rounded_rectangle([64, 392, 356, 434], radius=21, fill=(17, 20, 32))
