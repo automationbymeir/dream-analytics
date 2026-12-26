@@ -6,6 +6,22 @@
 // 4. Escalating Bilingual Reminders (Morning 90s Wake Window, 21:30 Streak-Saver, Personal Past-Dream Callback, 5-Ignore Stop Rule)
 
 const admin = require('firebase-admin');
+const crypto = require('crypto');
+
+function getUnsubSecret() {
+  return process.env.RESEND_API_KEY || process.env.GCLOUD_PROJECT || 'dreamcoach-lucid-nudge-v2';
+}
+
+function createNudgeUnsubscribeToken(uid) {
+  return crypto.createHmac('sha256', getUnsubSecret()).update(`nudge-unsub:${uid}`).digest('hex').slice(0, 28);
+}
+
+function verifyNudgeUnsubscribeToken(uid, token) {
+  if (!uid || !token || typeof token !== 'string') return false;
+  const expected = createNudgeUnsubscribeToken(uid);
+  if (expected.length !== token.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(token));
+}
 
 const REWARD_CATALOG = {
   streak_freeze: {
@@ -98,7 +114,7 @@ function computeDreamerLevel(lifetimeSparks = 0) {
 
 /**
  * Atomically awards Lucid Sparks & updates daily streak state on `users/{uid}`.
- * activityType: 'dream_logged' | 'followup_reflection' | 'quiet_morning_checkin'
+ * activityType: 'dream_logged' | 'followup_reflection' | 'quiet_morning_checkin' | 'onboarding_welcome'
  */
 async function awardJournalActivity(db, uid, {
   activityType = 'dream_logged',
@@ -107,7 +123,7 @@ async function awardJournalActivity(db, uid, {
 } = {}) {
   const userRef = db.doc(`users/${uid}`);
 
-  return db.runTransaction(async (tx) => {
+  const txResult = await db.runTransaction(async (tx) => {
     const snap = await tx.get(userRef);
     if (!snap.exists) return null;
     const u = snap.data() || {};
@@ -120,7 +136,66 @@ async function awardJournalActivity(db, uid, {
     let streakFreezes = Math.max(0, Number(u.streakFreezes) || 0);
     let lucidPoints = Math.max(0, Number(u.lucidPoints) || 0);
     let lifetimePoints = Math.max(lucidPoints, Number(u.lifetimeLucidPoints) || 0);
+    const prevLevelInfo = computeDreamerLevel(lifetimePoints);
     const lastStreakDate = String(u.lastStreakDate || '');
+
+    // Guard against duplicate onboarding welcome bonus
+    if (activityType === 'onboarding_welcome') {
+      if (u.welcomeSparksGranted) {
+        return {
+          alreadyGrantedWelcome: true,
+          pointsEarned: 0,
+          lucidPoints,
+          lifetimeLucidPoints: lifetimePoints,
+          currentStreak,
+          longestStreak,
+          streakFreezes,
+          levelInfo: prevLevelInfo
+        };
+      }
+      const welcomeBonus = 10;
+      lucidPoints += welcomeBonus;
+      lifetimePoints += welcomeBonus;
+      const levelInfo = computeDreamerLevel(lifetimePoints);
+      const eventId = `welcome-${Date.now()}`;
+      tx.update(userRef, {
+        welcomeSparksGranted: true,
+        lucidPoints,
+        lifetimeLucidPoints: lifetimePoints,
+        dreamerLevel: levelInfo.level,
+        lastRewardEvent: {
+          id: eventId,
+          ts: Date.now(),
+          activityType: 'onboarding_welcome',
+          pointsEarned: welcomeBonus,
+          lucidPoints,
+          currentStreak,
+          levelUp: levelInfo.level > prevLevelInfo.level,
+          levelTitleHe: levelInfo.titleHe,
+          levelTitleEn: levelInfo.titleEn
+        }
+      });
+      return {
+        pointsEarned: welcomeBonus,
+        baseEarned: welcomeBonus,
+        milestoneBonus: 0,
+        milestoneLabelHe: '',
+        milestoneLabelEn: '',
+        levelUp: levelInfo.level > prevLevelInfo.level,
+        lucidPoints,
+        lifetimeLucidPoints: lifetimePoints,
+        currentStreak,
+        longestStreak,
+        streakFreezes,
+        levelInfo,
+        eventId,
+        _pushMeta: {
+          isHe: u.language === 'he',
+          tokens: Array.isArray(u.pushTokens) ? u.pushTokens : (u.fcmToken ? [u.fcmToken] : []),
+          allowPointsPush: u.notificationsEnabled !== false && u.reminderPrefs?.pointsNotifications !== false
+        }
+      };
+    }
 
     // Guard against duplicate quiet check-in on a day already active
     if (activityType === 'quiet_morning_checkin' && lastStreakDate === todayKey) {
@@ -218,6 +293,8 @@ async function awardJournalActivity(db, uid, {
     lucidPoints += totalEarned;
     lifetimePoints += totalEarned;
     const levelInfo = computeDreamerLevel(lifetimePoints);
+    const levelUp = levelInfo.level > prevLevelInfo.level;
+    const eventId = `${activityType}-${Date.now()}`;
 
     const updatePayload = {
       lucidPoints,
@@ -229,7 +306,21 @@ async function awardJournalActivity(db, uid, {
       lastStreakDate: todayKey,
       lastActivityAt: admin.firestore.FieldValue.serverTimestamp(),
       consecutiveIgnoredNudges: 0,
-      nudgesPausedByIgnoreRule: false
+      nudgesPausedByIgnoreRule: false,
+      lastRewardEvent: {
+        id: eventId,
+        ts: Date.now(),
+        activityType,
+        pointsEarned: totalEarned,
+        lucidPoints,
+        currentStreak,
+        milestoneLabelHe,
+        milestoneLabelEn,
+        freezeUsed,
+        levelUp,
+        levelTitleHe: levelInfo.titleHe,
+        levelTitleEn: levelInfo.titleEn
+      }
     };
 
     if (activityType === 'followup_reflection') {
@@ -254,15 +345,95 @@ async function awardJournalActivity(db, uid, {
       milestoneLabelEn,
       freezeUsed,
       freeFreezeGranted,
+      levelUp,
+      eventId,
       lucidPoints,
       lifetimeLucidPoints: lifetimePoints,
       currentStreak,
       longestStreak,
       streakFreezes,
       lastStreakDate: todayKey,
-      levelInfo
+      levelInfo,
+      _pushMeta: {
+        isHe: u.language === 'he',
+        tokens: Array.isArray(u.pushTokens) ? u.pushTokens : (u.fcmToken ? [u.fcmToken] : []),
+        allowPointsPush: u.notificationsEnabled !== false && u.reminderPrefs?.pointsNotifications !== false
+      }
     };
   });
+
+  if (txResult && txResult.pointsEarned > 0 && txResult._pushMeta?.allowPointsPush && txResult._pushMeta.tokens?.length > 0) {
+    const { isHe, tokens } = txResult._pushMeta;
+    const ptsCopy = buildSparksEarnedNotificationCopy(txResult, isHe, activityType);
+    const targetUrl = isHe ? 'https://www.dream-analytics.com/he/dashboard.html' : 'https://www.dream-analytics.com/dashboard.html';
+    sendPushToUserTokens(db, uid, tokens, {
+      title: ptsCopy.title,
+      body: ptsCopy.body,
+      url: targetUrl
+    }).catch(() => {});
+  }
+
+  if (txResult && txResult._pushMeta) {
+    delete txResult._pushMeta;
+  }
+  return txResult;
+}
+
+function buildSparksEarnedNotificationCopy(reward, isHe = false, activityType = 'dream_logged') {
+  const pts = reward.pointsEarned || 0;
+  const bal = reward.lucidPoints || pts;
+  const streak = reward.currentStreak || 1;
+
+  if (reward.levelUp && reward.levelInfo) {
+    return isHe
+      ? {
+          title: `דרגה חדשה: ${reward.levelInfo.titleHe}! (+${pts} ניצוצות)`,
+          body: `צברת סה"כ ${bal} ניצוצות צלילות ביומן החלומות שלך. אפשר לפדות מגני רצף ופירושי בונוס בחנות התגמולים.`
+        }
+      : {
+          title: `Level Up: ${reward.levelInfo.titleEn}! (+${pts} Sparks)`,
+          body: `You now hold ${bal} Lucid Sparks. Redeem Streak Freeze shields and bonus readings in the Rewards Shop.`
+        };
+  }
+
+  if (reward.milestoneBonus > 0) {
+    return isHe
+      ? {
+          title: reward.milestoneLabelHe || `שיא רצף חדש! +${pts} ניצוצות צלילות`,
+          body: `יתרה נוכחית: ${bal} ניצוצות צלילות. התמדה בתיעוד הבוקר מחזקת את זיכרון החלומות שלך.`
+        }
+      : {
+          title: reward.milestoneLabelEn || `Streak Milestone! +${pts} Lucid Sparks`,
+          body: `Current balance: ${bal} Lucid Sparks. Morning consistency sharpens your nightly dream recall.`
+        };
+  }
+
+  if (activityType === 'onboarding_welcome') {
+    return isHe
+      ? {
+          title: `+${pts} ניצוצות צלילות מתנת הצטרפות!`,
+          body: 'שעון החלומות של הבוקר והתזכורות החכמות הופעלו בהצלחה.'
+        }
+      : {
+          title: `+${pts} Welcome Lucid Sparks!`,
+          body: 'Your smart morning dream recall & streak-saver reminders are now active.'
+        };
+  }
+
+  const nextShieldGap = Math.max(0, 150 - bal);
+  return isHe
+    ? {
+        title: `+${pts} ניצוצות צלילות נצברו · רצף ${streak} ${streak === 1 ? 'לילה' : 'לילות'}`,
+        body: nextShieldGap > 0
+          ? `יתרה: ${bal} ניצוצות (עוד ${nextShieldGap} למגן הקפאת רצף בחינם).`
+          : `יתרה: ${bal} ניצוצות — יש לך מספיק לפדיון תגמול בחנות הניצוצות!`
+      }
+    : {
+        title: `+${pts} Lucid Sparks earned · ${streak}-Night Streak`,
+        body: nextShieldGap > 0
+          ? `Balance: ${bal} Sparks (${nextShieldGap} away from a free Streak Freeze Shield).`
+          : `Balance: ${bal} Sparks — you have enough to unlock a reward in the Sparks Shop!`
+      };
 }
 
 /**
@@ -481,7 +652,10 @@ module.exports = {
   diffCalendarDays,
   computeDreamerLevel,
   awardJournalActivity,
+  buildSparksEarnedNotificationCopy,
   redeemRewardTransaction,
   buildEscalatedNudgeCopy,
-  sendPushToUserTokens
+  sendPushToUserTokens,
+  createNudgeUnsubscribeToken,
+  verifyNudgeUnsubscribeToken
 };

@@ -534,14 +534,29 @@ async function ensureUserDoc(uid, token) {
   const ref = db.doc(`users/${uid}`);
   const snap = await ref.get();
   if (!snap.exists) {
+    const isHeName = /[\u0590-\u05FF]/.test(token?.name || '');
     await ref.set({
       email: token.email || '',
       displayName: token.name || token.email || '',
+      language: isHeName ? 'he' : 'en',
       subscriptionStatus: 'free',
       subscriptionId: null,
       subscriptionExpiry: null,
       monthlyUsage: 0,
       monthlyUsageReset: currentMonthKey(),
+      notificationsEnabled: true,
+      reminderOnboardingCompleted: false,
+      reminderPrefs: {
+        enabled: true,
+        wakeTime: '07:15',
+        timezone: isHeName ? 'Asia/Jerusalem' : 'America/New_York',
+        style: 'duolingo',
+        eveningStreakSaver: true,
+        emailFallback: true,
+        emailNudges: true,
+        pointsNotifications: true,
+        updatedAt: new Date().toISOString()
+      },
       createdAt: admin.firestore.FieldValue.serverTimestamp()
     });
   }
@@ -1425,8 +1440,24 @@ exports.sendWelcomeEmail = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 5 }, as
   if (userData.welcomeEmailSent) {
     return { success: true, alreadySent: true };
   }
-  await userRef.set({ welcomeEmailSent: true }, { merge: true });
   const isHebrew = userData.language === 'he' || /[\u0590-\u05FF]/.test(request.auth.token.name || '');
+  const initUpdates = { welcomeEmailSent: true };
+  if (!userData.reminderPrefs) {
+    initUpdates.notificationsEnabled = true;
+    initUpdates.reminderOnboardingCompleted = false;
+    initUpdates.reminderPrefs = {
+      enabled: true,
+      wakeTime: '07:15',
+      timezone: isHebrew ? 'Asia/Jerusalem' : 'America/New_York',
+      style: 'duolingo',
+      eveningStreakSaver: true,
+      emailFallback: true,
+      emailNudges: true,
+      pointsNotifications: true,
+      updatedAt: new Date().toISOString()
+    };
+  }
+  await userRef.set(initUpdates, { merge: true });
   const name = escapeEmailHTML(userData.displayName || request.auth.token.name || (isHebrew ? 'חולם/ת יקר/ה' : 'Dreamer'));
 
   const bodyHtml = isHebrew
@@ -2316,7 +2347,17 @@ ${isHe ? 'Output STRICT JSON in fluent, natural Hebrew:' : 'Output STRICT JSON i
   ];
   const updatedDialogue = { symbolName: existing.symbolName, messages: newMessages };
   await dreamRef.update({ gestaltDialogue: updatedDialogue });
-  return { success: true, dialogue: updatedDialogue };
+
+  let rewardSummary = null;
+  try {
+    const { awardJournalActivity } = require('./services/lucidRetentionEngine');
+    rewardSummary = await awardJournalActivity(db, uid, {
+      activityType: 'followup_reflection',
+      timeZone: request.data?.timeZone || ''
+    });
+  } catch (_) {}
+
+  return { success: true, dialogue: updatedDialogue, rewardSummary };
 });
 
 // ─── Tool 03B: generateDreamRescript (Clinical IRT Bedtime Re-Scripting) ──────
@@ -2897,32 +2938,52 @@ exports.saveReminderPreferences = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 
   await enforceRateLimit(`saveReminders:${uid}`, 30, 3600);
   const userRef = await ensureUserDoc(uid, request.auth.token);
 
-  const { sanitizeTimezone } = require('./services/lucidRetentionEngine');
+  const { sanitizeTimezone, awardJournalActivity } = require('./services/lucidRetentionEngine');
   const data = request.data || {};
+
+  // Handle soft "Maybe later" dismissal from first-login onboarding without overwriting defaults
+  if (data.onboardingDismissed === true && data.onboardingCompleted !== true) {
+    await userRef.update({
+      reminderOnboardingDismissedAt: new Date().toISOString()
+    });
+    return { success: true, dismissed: true };
+  }
 
   const rawWake = String(data.wakeTime || '07:15').trim();
   const wakeTime = /^([01]\d|2[0-3]):[0-5]\d$/.test(rawWake) ? rawWake : '07:15';
   const timezone = sanitizeTimezone(data.timezone || 'Asia/Jerusalem');
   const style = data.style === 'gentle' ? 'gentle' : 'duolingo';
   const enabled = data.enabled !== false;
+  const pushEnabled = enabled && data.pushEnabled !== false;
   const eveningStreakSaver = data.eveningStreakSaver !== false;
-  const emailFallback = data.emailFallback !== false;
+  const emailNudges = data.emailNudges !== false && data.emailFallback !== false;
+  const pointsNotifications = data.pointsNotifications !== false;
 
   const updates = {
     notificationsEnabled: enabled,
-    pushEnabled: enabled,
+    pushEnabled,
     reminderPrefs: {
       enabled,
+      pushEnabled,
       wakeTime,
       timezone,
       style,
       eveningStreakSaver,
-      emailFallback,
+      emailNudges,
+      emailFallback: emailNudges,
+      pointsNotifications,
       updatedAt: new Date().toISOString()
     },
     nudgesPausedByIgnoreRule: false,
     consecutiveIgnoredNudges: 0
   };
+
+  if (emailNudges) {
+    updates.unsubscribedNudgeEmails = false;
+  }
+  if (data.onboardingCompleted === true) {
+    updates.reminderOnboardingCompleted = true;
+  }
 
   if (typeof data.pushToken === 'string' && data.pushToken.trim().length > 20 && data.pushToken.length <= 512) {
     updates.pushTokens = admin.firestore.FieldValue.arrayUnion(data.pushToken.trim());
@@ -2930,7 +2991,61 @@ exports.saveReminderPreferences = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 
   }
 
   await userRef.update(updates);
-  return { success: true, reminderPrefs: updates.reminderPrefs };
+
+  let rewardSummary = null;
+  if (data.grantWelcomeBonus === true && enabled) {
+    try {
+      rewardSummary = await awardJournalActivity(db, uid, {
+        activityType: 'onboarding_welcome',
+        timeZone: timezone
+      });
+    } catch (_) {}
+  }
+
+  return { success: true, reminderPrefs: updates.reminderPrefs, rewardSummary };
+});
+
+exports.unsubscribeNudgeEmails = onRequest({ cors: true, maxInstances: 5 }, async (req, res) => {
+  const uid = String(req.query?.uid || req.body?.uid || '').trim();
+  const sig = String(req.query?.sig || req.body?.sig || '').trim();
+  const isHe = String(req.query?.lang || 'en') === 'he';
+  const { verifyNudgeUnsubscribeToken } = require('./services/lucidRetentionEngine');
+
+  if (!uid || !verifyNudgeUnsubscribeToken(uid, sig)) {
+    res.status(400).send('Invalid or expired unsubscribe link.');
+    return;
+  }
+
+  await db.doc(`users/${uid}`).update({
+    unsubscribedNudgeEmails: true,
+    'reminderPrefs.emailNudges': false,
+    'reminderPrefs.emailFallback': false
+  }).catch(() => {});
+
+  const settingsUrl = isHe ? 'https://www.dream-analytics.com/he/settings.html' : 'https://www.dream-analytics.com/settings.html';
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.status(200).send(`<!DOCTYPE html>
+<html lang="${isHe ? 'he' : 'en'}" dir="${isHe ? 'rtl' : 'ltr'}">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>DreamCoach · ${isHe ? 'השהיית תזכורות במייל' : 'Email Reminders Paused'}</title>
+</head>
+<body style="margin:0;background:#F6F8FB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;">
+  <div style="max-width:460px;background:#FFFFFF;border:1px solid #E2E7F0;border-radius:24px;padding:32px;text-align:center;box-shadow:0 12px 32px rgba(17,20,32,0.06);">
+    <img src="https://www.dream-analytics.com/img/favicon-192x192.png" alt="DreamCoach" width="48" height="48" style="border-radius:12px;margin-bottom:14px;"/>
+    <h1 style="font-size:22px;color:#111420;margin:0 0 10px;">${isHe ? 'תזכורות הבוקר במייל הושהו' : 'Nudge Emails Paused'}</h1>
+    <p style="font-size:14px;color:#465066;line-height:1.7;margin:0 0 22px;">
+      ${isHe
+        ? 'לא נשלח אליך יותר מיילי תזכורת לתיעוד חלומות. מייל אישור כשתתעד/י חלום חדש ביומן ימשיך לפעול כרגיל, ותמיד אפשר להפעיל מחדש בהגדרות.'
+        : 'You will no longer receive daily dream-recall nudge emails. You can adjust your notification preferences anytime in Settings.'}
+    </p>
+    <a href="${settingsUrl}" style="display:inline-block;background:#111420;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:600;padding:12px 24px;border-radius:999px;">
+      ${isHe ? 'להגדרות החשבון ←' : 'Account Settings →'}
+    </a>
+  </div>
+</body>
+</html>`);
 });
 
 exports.sendTestDuolingoNudge = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 6 }, async (request) => {
@@ -3071,30 +3186,88 @@ exports.scheduledDuolingoDreamNudges = onSchedule({
       });
 
       const targetUrl = isHe ? 'https://www.dream-analytics.com/he/' : 'https://www.dream-analytics.com/';
-      const tokens = Array.isArray(u.pushTokens) ? u.pushTokens : (u.fcmToken ? [u.fcmToken] : []);
+      const quietCheckinUrl = isHe
+        ? 'https://www.dream-analytics.com/he/dashboard.html?quietCheckin=1'
+        : 'https://www.dream-analytics.com/dashboard.html?quietCheckin=1';
+      const settingsUrl = isHe
+        ? 'https://www.dream-analytics.com/he/settings.html'
+        : 'https://www.dream-analytics.com/settings.html';
+
+      const tokens = prefs.pushEnabled === false
+        ? []
+        : (Array.isArray(u.pushTokens) ? u.pushTokens : (u.fcmToken ? [u.fcmToken] : []));
       const pushRes = await sendPushToUserTokens(db, docSnap.id, tokens, {
         title: copy.title,
         body: copy.body,
         url: targetUrl
       });
 
-      if (prefs.emailFallback !== false && u.email && (pushRes.sentCount === 0 || isEveningWindow || kind === 'breakup_pause')) {
+      // Nudge Email Policy:
+      // 1. Respects user opt-in/out (emailNudges !== false, !unsubscribedNudgeEmails) and automatic 5-ignore breakup rule
+      // 2. Morning wake window: sends daily/callback/breakup email (max 1 morning email/day)
+      // 3. Evening 21:30 streak-saver: sends email if streak >= 2 is at risk before midnight OR no morning email went out today
+      const allowNudgeEmails = prefs.emailNudges !== false && prefs.emailFallback !== false && !u.unsubscribedNudgeEmails && Boolean(u.email);
+      const shouldSendEmailNow = allowNudgeEmails && (
+        isWakeWindow ||
+        kind === 'breakup_pause' ||
+        (isEveningWindow && ((Number(u.currentStreak) || 0) >= 2 || u.lastMorningEmailDate !== localNow.dateKey))
+      );
+
+      let sentEmailToday = false;
+      if (shouldSendEmailNow) {
+        const { createNudgeUnsubscribeToken } = require('./services/lucidRetentionEngine');
+        const unsubSig = createNudgeUnsubscribeToken(docSnap.id);
+        const unsubUrl = `https://us-central1-dreamanalysis-39322.cloudfunctions.net/unsubscribeNudgeEmails?uid=${encodeURIComponent(docSnap.id)}&sig=${encodeURIComponent(unsubSig)}&lang=${isHe ? 'he' : 'en'}`;
+        const curStreak = Math.max(0, Number(u.currentStreak) || 0);
+        const curSparks = Math.max(0, Number(u.lucidPoints) || 0);
+
+        const statsStripHtml = isHe
+          ? `<div style="margin:18px 0;padding:12px 16px;background:#F6F8FB;border:1px solid #E2E7F0;border-radius:14px;font-size:13px;color:#2E466E;font-weight:600;">
+               רצף נוכחי: <strong>${curStreak} ${curStreak === 1 ? 'לילה' : 'לילות'}</strong> &nbsp;·&nbsp; יתרה: <strong>${curSparks} ניצוצות צלילות</strong> (+25 על תיעוד חלום)
+             </div>`
+          : `<div style="margin:18px 0;padding:12px 16px;background:#F6F8FB;border:1px solid #E2E7F0;border-radius:14px;font-size:13px;color:#2E466E;font-weight:600;">
+               Current Streak: <strong>${curStreak} ${curStreak === 1 ? 'night' : 'nights'}</strong> &nbsp;·&nbsp; Balance: <strong>${curSparks} Lucid Sparks</strong> (+25 per dream)
+             </div>`;
+
+        const secondaryQuietHtml = kind === 'breakup_pause'
+          ? ''
+          : (isHe
+              ? `<div style="margin-top:16px;text-align:center;">
+                   <a href="${quietCheckinUrl}" style="color:#2E466E;font-size:13px;font-weight:600;text-decoration:underline;">
+                     קמתי בלי לזכור חלום הבוקר — שמירה על הרצף בלחיצה (+5 ניצוצות)
+                   </a>
+                 </div>`
+              : `<div style="margin-top:16px;text-align:center;">
+                   <a href="${quietCheckinUrl}" style="color:#2E466E;font-size:13px;font-weight:600;text-decoration:underline;">
+                     Woke without dream recall — protect streak in 1 click (+5 Sparks)
+                   </a>
+                 </div>`);
+
+        const policyNoteHtml = `<div style="margin-top:20px;padding-top:14px;border-top:1px solid #EBEEF5;font-size:11px;color:#6C768C;text-align:center;">
+          ${isHe
+            ? `תזכורות חכמות נעצרות אוטומטית לאחר 5 ימים ללא פתיחה · <a href="${settingsUrl}" style="color:#465066;">הגדרות תזכורת</a> · <a href="${unsubUrl}" style="color:#465066;">השהיית תזכורות במייל</a>`
+            : `Smart nudges auto-pause if ignored 5 days in a row · <a href="${settingsUrl}" style="color:#465066;">Reminder settings</a> · <a href="${unsubUrl}" style="color:#465066;">Pause nudge emails</a>`}
+        </div>`;
+
         const emailHtml = buildLucidEmail({
           isHebrew: isHe,
-          eyebrow: isEveningWindow
-            ? (isHe ? 'התראת הצלת רצף לפני חצות' : 'STREAK SAVER BEFORE MIDNIGHT')
-            : (isHe ? 'חלון החלומות של הבוקר' : 'MORNING RECALL WINDOW'),
+          eyebrow: kind === 'breakup_pause'
+            ? (isHe ? 'עדכון תזכורות יומן' : 'REMINDER PAUSE NOTICE')
+            : (isEveningWindow
+                ? (isHe ? 'התראת הצלת רצף לפני חצות' : 'STREAK SAVER BEFORE MIDNIGHT')
+                : (isHe ? 'חלון החלומות של הבוקר' : 'MORNING RECALL WINDOW')),
           title: escapeEmailHTML(copy.title),
-          bodyHtml: `<p style="color:#111420;font-size:15px;line-height:1.75;margin:0;">${escapeEmailHTML(copy.body)}</p>`,
-          ctaLabel: isHe ? 'פתיחת היומן או סימון בוקר שקט ←' : 'Open Journal or Quiet Morning →',
+          bodyHtml: `<p style="color:#111420;font-size:15px;line-height:1.75;margin:0;">${escapeEmailHTML(copy.body)}</p>${statsStripHtml}${secondaryQuietHtml}${policyNoteHtml}`,
+          ctaLabel: isHe ? 'כתיבה או הקלטת חלום (+25 ניצוצות) ←' : 'Write or Whisper Dream (+25 Sparks) →',
           ctaUrl: targetUrl
         });
-        await sendEmail(u.email, copy.title, emailHtml).catch(() => {});
+        sentEmailToday = await sendEmail(u.email, copy.title, emailHtml).catch(() => false);
       }
 
       const nextIgnored = ignored + 1;
       await docSnap.ref.update({
         ...(isWakeWindow ? { lastMorningNudgeDate: localNow.dateKey } : {}),
+        ...(isWakeWindow && sentEmailToday ? { lastMorningEmailDate: localNow.dateKey } : {}),
         ...(isEveningWindow ? { lastEveningNudgeDate: localNow.dateKey } : {}),
         lastNudgeSentAt: admin.firestore.FieldValue.serverTimestamp(),
         consecutiveIgnoredNudges: nextIgnored,
