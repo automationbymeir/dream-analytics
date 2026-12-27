@@ -6,7 +6,7 @@ import { app, auth, db, fns } from '/js/firebase-config.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js';
 import { doc, onSnapshot, collection, query, where, limit, getDocs } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
-import { showToast, escapeHTML } from '/js/ui-shell.js?v=15';
+import { showToast, escapeHTML } from '/js/ui-shell.js?v=16';
 
 const IS_HE = document.documentElement.lang === 'he' || location.pathname.startsWith('/he');
 const PLAY_STORE_REVIEW_URL = 'https://play.google.com/store/apps/details?id=com.automationbymeir.dreamanalytics';
@@ -148,6 +148,7 @@ function showSparksBannerCard({ title, subtitle, iconSrc = '/img/rewards/lucid-s
     host = document.createElement('div');
     host.id = 'dc-sparks-banner-host';
     host.className = 'fixed top-20 inset-x-0 z-[9998] flex flex-col items-center gap-2.5 pointer-events-none px-4';
+    host.style.cssText = 'position:fixed;top:76px;left:0;right:0;z-index:9998;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;padding:0 16px;';
     document.body.appendChild(host);
   }
 

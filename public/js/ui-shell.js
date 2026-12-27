@@ -756,34 +756,33 @@ function scheduleFirstVisitAppPrompt(dict) {
     banner.setAttribute('data-web-store-badge', '');
     banner.setAttribute('aria-label', isIOSWeb ? dict.iosPromptTitle : dict.appPromptTitle);
     banner.dir = IS_HE ? 'rtl' : 'ltr';
-    banner.className =
-      'fixed bottom-3.5 inset-x-3.5 sm:inset-x-auto sm:bottom-5 sm:end-5 sm:w-[404px] z-[8900] rounded-3xl p-4 sm:p-5 bg-white/96 backdrop-blur-xl border border-[#111420]/14 shadow-2xl transition-all duration-300';
+    banner.className = 'dc-first-visit-app-prompt';
     banner.style.opacity = '0';
     banner.style.transform = 'translateY(16px)';
 
     if (isIOSWeb) {
       banner.innerHTML = `
-        <div class="space-y-3.5 text-start">
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-[#F6F8FB] border border-[#111420]/10 p-2 flex items-center justify-center shadow-sm shrink-0">
-                <img src="/img/logo-crescent.png" alt="DreamCoach" width="34" height="34" class="w-8 h-8 object-contain"/>
+        <div class="dc-app-prompt-inner">
+          <div class="dc-app-prompt-head">
+            <div class="dc-app-prompt-brand">
+              <div class="dc-app-prompt-icon">
+                <img src="/img/logo-crescent.png" alt="DreamCoach" width="32" height="32"/>
               </div>
               <div>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-[#2E466E] block">${dict.iosPromptKicker}</span>
-                <h3 class="font-headline text-xl text-[#111420] font-bold m-0 leading-tight">${dict.iosPromptTitle}</h3>
+                <span class="dc-app-prompt-kicker">${dict.iosPromptKicker}</span>
+                <h3 class="dc-app-prompt-title font-headline">${dict.iosPromptTitle}</h3>
               </div>
             </div>
-            <button type="button" data-dismiss-app-prompt class="w-8 h-8 rounded-full bg-[#F6F8FB] hover:bg-[#EBEEF5] border border-[#111420]/10 flex items-center justify-center cursor-pointer shrink-0" aria-label="Close">
-              <span class="material-symbols-outlined text-base text-[#465066]" aria-hidden="true">close</span>
+            <button type="button" data-dismiss-app-prompt class="dc-app-prompt-close" aria-label="Close">
+              <span class="material-symbols-outlined" style="font-size:16px;color:#465066;" aria-hidden="true">close</span>
             </button>
           </div>
-          <p class="text-xs text-[#465066] leading-relaxed m-0">${dict.iosPromptBody}</p>
-          <div class="flex items-center justify-between gap-2.5 pt-0.5">
-            <button type="button" data-dismiss-app-prompt class="px-4 py-2.5 rounded-full bg-[#111420] hover:bg-[#2E466E] text-white text-xs font-bold border-0 cursor-pointer transition">
+          <p class="dc-app-prompt-body">${dict.iosPromptBody}</p>
+          <div class="dc-app-prompt-actions" style="justify-content:space-between;">
+            <button type="button" data-dismiss-app-prompt class="dc-app-prompt-cta" style="flex:0 0 auto;padding:10px 18px;">
               ${dict.iosPromptOk}
             </button>
-            <a href="${PLAY_STORE_URL}" target="_blank" rel="noopener noreferrer" data-click-app-store class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E466E] hover:underline no-underline">
+            <a href="${PLAY_STORE_URL}" target="_blank" rel="noopener noreferrer" data-click-app-store class="dc-app-prompt-inline-link">
               ${renderGooglePlayIconSVG(14)}
               <span>${dict.iosPromptAndroidLink}</span>
             </a>
@@ -792,30 +791,28 @@ function scheduleFirstVisitAppPrompt(dict) {
       `;
     } else {
       banner.innerHTML = `
-        <div class="space-y-3.5 text-start">
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-[#F6F8FB] border border-[#111420]/10 p-2 flex items-center justify-center shadow-sm shrink-0">
-                <img src="/img/logo-crescent.png" alt="DreamCoach" width="34" height="34" class="w-8 h-8 object-contain"/>
+        <div class="dc-app-prompt-inner">
+          <div class="dc-app-prompt-head">
+            <div class="dc-app-prompt-brand">
+              <div class="dc-app-prompt-icon">
+                <img src="/img/logo-crescent.png" alt="DreamCoach" width="32" height="32"/>
               </div>
               <div>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-[#2E466E] block">${dict.appPromptKicker}</span>
-                <h3 class="font-headline text-xl sm:text-[22px] text-[#111420] font-bold m-0 leading-tight">${dict.appPromptTitle}</h3>
+                <span class="dc-app-prompt-kicker">${dict.appPromptKicker}</span>
+                <h3 class="dc-app-prompt-title font-headline">${dict.appPromptTitle}</h3>
               </div>
             </div>
-            <button type="button" data-dismiss-app-prompt class="w-8 h-8 rounded-full bg-[#F6F8FB] hover:bg-[#EBEEF5] border border-[#111420]/10 flex items-center justify-center cursor-pointer shrink-0" aria-label="Close">
-              <span class="material-symbols-outlined text-base text-[#465066]" aria-hidden="true">close</span>
+            <button type="button" data-dismiss-app-prompt class="dc-app-prompt-close" aria-label="Close">
+              <span class="material-symbols-outlined" style="font-size:16px;color:#465066;" aria-hidden="true">close</span>
             </button>
           </div>
-          <p class="text-xs text-[#465066] leading-relaxed m-0">${dict.appPromptBody}</p>
-          <div class="flex items-center gap-2 pt-0.5">
-            <a href="${PLAY_STORE_URL}" target="_blank" rel="noopener noreferrer" data-click-app-store
-              class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#111420] hover:bg-[#2E466E] text-white text-xs font-bold no-underline transition shadow-sm">
-              ${renderGooglePlayIconSVG(16)}
+          <p class="dc-app-prompt-body">${dict.appPromptBody}</p>
+          <div class="dc-app-prompt-actions">
+            <a href="${PLAY_STORE_URL}" target="_blank" rel="noopener noreferrer" data-click-app-store class="dc-app-prompt-cta">
+              ${renderGooglePlayIconSVG(15)}
               <span>${dict.appPromptCta}</span>
             </a>
-            <button type="button" data-dismiss-app-prompt
-              class="px-3.5 py-2.5 rounded-full bg-[#F6F8FB] hover:bg-[#EBEEF5] border border-[#111420]/10 text-[#465066] text-xs font-semibold cursor-pointer transition shrink-0">
+            <button type="button" data-dismiss-app-prompt class="dc-app-prompt-dismiss">
               ${dict.appPromptContinue}
             </button>
           </div>
@@ -865,7 +862,176 @@ window.DreamUI = {
 if (typeof document !== 'undefined' && !document.getElementById('dc-native-store-guard')) {
   const guardStyle = document.createElement('style');
   guardStyle.id = 'dc-native-store-guard';
-  guardStyle.textContent = '.dc-native-app [data-web-store-badge] { display: none !important; }';
+  guardStyle.textContent = `
+    .dc-native-app [data-web-store-badge] { display: none !important; }
+    #dc-first-visit-app-prompt {
+      position: fixed !important;
+      top: auto !important;
+      bottom: 16px !important;
+      left: 14px;
+      right: 14px;
+      width: auto;
+      max-width: 392px;
+      margin-inline: auto;
+      z-index: 8900 !important;
+      background: rgba(255, 255, 255, 0.97) !important;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(17, 20, 32, 0.13);
+      border-radius: 22px;
+      padding: 16px 18px;
+      box-shadow: 0 22px 48px -12px rgba(17, 20, 32, 0.22), 0 4px 14px rgba(17, 20, 32, 0.06);
+      box-sizing: border-box;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    @media (min-width: 640px) {
+      #dc-first-visit-app-prompt[dir="ltr"] {
+        left: auto !important;
+        right: 22px !important;
+        bottom: 22px !important;
+        width: 388px !important;
+        margin-inline: 0;
+      }
+      #dc-first-visit-app-prompt[dir="rtl"] {
+        right: auto !important;
+        left: 22px !important;
+        bottom: 22px !important;
+        width: 388px !important;
+        margin-inline: 0;
+      }
+    }
+    #dc-first-visit-app-prompt .dc-app-prompt-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: start;
+    }
+    #dc-first-visit-app-prompt .dc-app-prompt-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    #dc-first-visit-app-prompt .dc-app-prompt-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    #dc-first-visit-app-prompt .dc-app-prompt-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #F6F8FB;
+      border: 1px solid rgba(17, 20, 32, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    #dc-first-visit-app-prompt .dc-app-prompt-icon img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      display: block;
+    }
+    #dc-first-visit-app-prompt .dc-app-prompt-kicker {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #2E466E;
+      margin-bottom: 2px;
+    }
+    #dc-first-visit-app-prompt .dc-app-prompt-title {
+      font-size: 20px;
+      line-height: 1.18;
+      color: #111420;
+      margin: 0;
+    }
+    #dc-first-visit-app-prompt[dir="rtl"] .dc-app-prompt-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    #dc-first-visit-app-prompt .dc-app-prompt-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: #F6F8FB;
+      border: 1px solid rgba(17, 20, 32, 0.1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+    }
+    #dc-first-visit-app-prompt .dc-app-prompt-close:hover {
+      background: #EBEEF5;
+    }
+    #dc-first-visit-app-prompt .dc-app-prompt-body {
+      font-size: 12.5px;
+      line-height: 1.52;
+      color: #465066;
+      margin: 0;
+    }
+    #dc-first-visit-app-prompt .dc-app-prompt-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 2px;
+    }
+    #dc-first-visit-app-prompt .dc-app-prompt-cta {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #111420;
+      color: #FFFFFF !important;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none !important;
+      border: 0;
+      cursor: pointer;
+      transition: background 0.18s ease;
+      white-space: nowrap;
+    }
+    #dc-first-visit-app-prompt .dc-app-prompt-cta:hover {
+      background: #2E466E;
+    }
+    #dc-first-visit-app-prompt .dc-app-prompt-dismiss {
+      flex: 0 0 auto;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #F6F8FB;
+      border: 1px solid rgba(17, 20, 32, 0.1);
+      color: #465066;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease;
+      white-space: nowrap;
+    }
+    #dc-first-visit-app-prompt .dc-app-prompt-dismiss:hover {
+      background: #EBEEF5;
+    }
+    #dc-first-visit-app-prompt .dc-app-prompt-inline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #2E466E;
+      text-decoration: none;
+    }
+    #dc-first-visit-app-prompt .dc-app-prompt-inline-link:hover {
+      text-decoration: underline;
+    }
+  `;
   document.head.appendChild(guardStyle);
 }
 

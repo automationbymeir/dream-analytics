@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="/css/tailwind.min.css?v=12"/>
+  <link rel="stylesheet" href="/css/tailwind.min.css?v=13"/>
   <link rel="stylesheet" href="/css/dreamcoach.css?v=12"/>
   <link rel="expect" href="#main-content" blocking="render"/>
 </head>
@@ -311,7 +311,7 @@
   <script type="module">
     import { db, fns } from '/js/firebase-config.js';
     import { initAuthGuard, isPro } from '/js/auth.js';
-    import { showToast, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=15';
+    import { showToast, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=16';
     import {
       doc, getDoc, updateDoc, getDocs, collection,
       query, where, deleteDoc, getCountFromServer
@@ -575,6 +575,6 @@
     });
   </script>
   <script src="/js/native-overrides.js?v=14"></script>
-  <script type="module" src="/js/lucid-retention.js?v=6"></script>
+  <script type="module" src="/js/lucid-retention.js?v=7"></script>
 </body>
 </html>
