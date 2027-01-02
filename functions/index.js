@@ -891,6 +891,212 @@ ${dreams.join('\n\n')}`;
   };
 });
 
+// ─── verifyGooglePlaySubscription (Android Native Google Play Billing v7) ────
+
+exports.verifyGooglePlaySubscription = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10 }, async (request) => {
+  if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
+  const uid = request.auth.uid;
+  await enforceRateLimit(`verifyGooglePlaySubscription:${uid}`, 15, 3600);
+
+  const {
+    purchaseToken,
+    productId,
+    orderId = '',
+    originalJson = '',
+    signature = '',
+    priceCurrencyCode = 'ILS',
+    priceAmountMicros = 0
+  } = request.data || {};
+
+  const ALLOWED_PLAY_PRODUCTS = {
+    dreamcoach_pro_monthly: { planType: 'monthly', defaultAmount: '35.00', defaultCurrency: 'ILS' },
+    dreamcoach_pro_yearly: { planType: 'yearly', defaultAmount: '288.00', defaultCurrency: 'ILS' }
+  };
+
+  if (!purchaseToken || typeof purchaseToken !== 'string' || purchaseToken.length < 16) {
+    throw new HttpsError('invalid-argument', 'Missing or invalid Google Play purchaseToken.');
+  }
+  const spec = ALLOWED_PLAY_PRODUCTS[productId];
+  if (!spec) {
+    throw new HttpsError('invalid-argument', `Unsupported Google Play subscription productId: ${productId}`);
+  }
+
+  const PACKAGE_NAME = 'com.automationbymeir.dreamanalytics';
+  let verifiedViaApi = false;
+  let verifiedViaSignature = false;
+  let expiryDate = null;
+  let resolvedOrderId = String(orderId || '').trim();
+
+  // 1. Primary verification: Google Play Android Publisher API (subscriptionsv2)
+  try {
+    const { google } = require('googleapis');
+    const authOptions = { scopes: ['https://www.googleapis.com/auth/androidpublisher'] };
+    if (process.env.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON) {
+      authOptions.credentials = JSON.parse(process.env.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON);
+    }
+    const gAuth = new google.auth.GoogleAuth(authOptions);
+    const androidpublisher = google.androidpublisher({ version: 'v3', auth: gAuth });
+
+    const subRes = await androidpublisher.purchases.subscriptionsv2.get({
+      packageName: PACKAGE_NAME,
+      token: purchaseToken
+    });
+    const subData = subRes.data || {};
+    const state = String(subData.subscriptionState || '');
+    const activeStates = new Set([
+      'SUBSCRIPTION_STATE_ACTIVE',
+      'SUBSCRIPTION_STATE_IN_GRACE_PERIOD'
+    ]);
+    if (!activeStates.has(state)) {
+      throw new HttpsError('failed-precondition', `Google Play subscription is not active (${state || 'UNKNOWN'}).`);
+    }
+
+    const lineItem = Array.isArray(subData.lineItems) ? subData.lineItems[0] : null;
+    if (lineItem?.productId && lineItem.productId !== productId) {
+      throw new HttpsError('permission-denied', 'Product ID mismatch on Google Play token.');
+    }
+    if (lineItem?.expiryTime) {
+      const parsedExp = new Date(lineItem.expiryTime);
+      if (!isNaN(parsedExp.getTime())) expiryDate = parsedExp;
+    }
+    if (subData.latestOrderId) {
+      resolvedOrderId = subData.latestOrderId;
+    }
+
+    // Acknowledge server-side if still pending
+    if (subData.acknowledgementState === 'ACKNOWLEDGEMENT_STATE_PENDING') {
+      await androidpublisher.purchases.subscriptions.acknowledge({
+        packageName: PACKAGE_NAME,
+        subscriptionId: productId,
+        token: purchaseToken,
+        requestBody: {}
+      }).catch((ackErr) => console.warn('[GooglePlay] Server acknowledge note:', ackErr.message));
+    }
+
+    verifiedViaApi = true;
+  } catch (apiErr) {
+    if (apiErr instanceof HttpsError) throw apiErr;
+    console.warn('[GooglePlay] subscriptionsv2 API check warning:', apiErr.message);
+  }
+
+  // 2. Secondary cryptographic verification: Google Play RSA License Signature (if Play Console IAM is still propagating)
+  const playPublicKeyB64 = (process.env.GOOGLE_PLAY_PUBLIC_KEY || '').trim();
+  if (!verifiedViaApi && playPublicKeyB64 && originalJson && signature) {
+    try {
+      const pem = `-----BEGIN PUBLIC KEY-----\n${playPublicKeyB64.match(/.{1,64}/g).join('\n')}\n-----END PUBLIC KEY-----`;
+      const verifier = crypto.createVerify('RSA-SHA1');
+      verifier.update(originalJson, 'utf8');
+      let ok = verifier.verify(pem, signature, 'base64');
+      if (!ok) {
+        const verifier256 = crypto.createVerify('RSA-SHA256');
+        verifier256.update(originalJson, 'utf8');
+        ok = verifier256.verify(pem, signature, 'base64');
+      }
+      if (!ok) {
+        throw new HttpsError('permission-denied', 'Invalid Google Play cryptographic purchase signature.');
+      }
+      const parsedReceipt = JSON.parse(originalJson);
+      if (parsedReceipt.packageName !== PACKAGE_NAME || Number(parsedReceipt.purchaseState) !== 0) {
+        throw new HttpsError('permission-denied', 'Google Play receipt package or state invalid.');
+      }
+      const ReceiptPid = parsedReceipt.productId || (Array.isArray(parsedReceipt.productIds) ? parsedReceipt.productIds[0] : '');
+      if (ReceiptPid && ReceiptPid !== productId) {
+        throw new HttpsError('permission-denied', 'Google Play receipt product mismatch.');
+      }
+      if (parsedReceipt.orderId) resolvedOrderId = parsedReceipt.orderId;
+      verifiedViaSignature = true;
+    } catch (sigErr) {
+      if (sigErr instanceof HttpsError) throw sigErr;
+      console.error('[GooglePlay] Signature verification failed:', sigErr.message);
+    }
+  }
+
+  if (!verifiedViaApi && !verifiedViaSignature) {
+    throw new HttpsError(
+      'failed-precondition',
+      'Unable to verify Google Play subscription receipt right now. Please contact support@dream-analytics.com.'
+    );
+  }
+
+  // Prevent cross-account token replay
+  const existingTokenUsers = await db.collection('users')
+    .where('googlePlayPurchaseToken', '==', purchaseToken)
+    .limit(2)
+    .get();
+  for (const docSnap of existingTokenUsers.docs) {
+    if (docSnap.id !== uid) {
+      throw new HttpsError('already-exists', 'This Google Play subscription is already linked to another account.');
+    }
+  }
+
+  const planType = spec.planType;
+  if (!expiryDate) {
+    expiryDate = new Date();
+    if (planType === 'yearly') expiryDate.setFullYear(expiryDate.getFullYear() + 1);
+    else {
+      expiryDate.setMonth(expiryDate.getMonth() + 1);
+      expiryDate.setDate(expiryDate.getDate() + 2);
+    }
+  }
+
+  const amountPaid = Number(priceAmountMicros) > 0
+    ? (Number(priceAmountMicros) / 1e6).toFixed(2)
+    : spec.defaultAmount;
+  const currencyCode = String(priceCurrencyCode || spec.defaultCurrency).toUpperCase();
+  const status = planType === 'yearly' ? 'pro_yearly' : 'pro_monthly';
+  const subRefId = `gplay:${resolvedOrderId || purchaseToken.slice(0, 24)}`;
+
+  await ensureUserDoc(uid, request.auth.token);
+  const userRef = db.doc(`users/${uid}`);
+  const userSnap = await userRef.get();
+  const userDataNow = userSnap.data() || {};
+  const wasFree = userDataNow.subscriptionStatus === 'free' || !userDataNow.subscriptionStatus;
+
+  await userRef.update({
+    subscriptionStatus: status,
+    subscriptionProvider: 'google_play',
+    subscriptionId: subRefId,
+    googlePlayPurchaseToken: purchaseToken,
+    googlePlayProductId: productId,
+    subscriptionAmount: amountPaid,
+    subscriptionCurrency: currencyCode,
+    subscriptionExpiry: admin.firestore.Timestamp.fromDate(expiryDate),
+    subscriptionCancelled: false
+  });
+
+  if (wasFree && request.auth.token.email) {
+    const isHebrew = userDataNow.language === 'he' || currencyCode === 'ILS';
+    const planLabel = planType === 'yearly'
+      ? (isHebrew ? 'DreamCoach Pro (שנתי · Google Play)' : 'DreamCoach Pro (Annual · Google Play)')
+      : (isHebrew ? 'DreamCoach Pro (חודשי · Google Play)' : 'DreamCoach Pro (Monthly · Google Play)');
+    const bodyHtml = isHebrew
+      ? `<p style="color:#465066;font-size:15px;line-height:1.75;margin:0 0 18px;">תודה שהצטרפת למסלול <strong>${planLabel}</strong> דרך Google Play! כל כלי העומק — פירושי חלומות ללא הגבלה, אטלס הסמלים האישי, דיאלוג גשטאלט חי, כרטיסי שכתוב לילה (IRT), סרטוני חלום אישיים ומהדורת ספר החלומות — פתוחים כעת בחשבונך גם באפליקציה וגם באתר.</p>
+         <p style="color:#6C768C;font-size:13px;line-height:1.65;margin:0;">קבלה רשמית מטעם Google Play נשלחה לתיבת המייל המשויכת לחשבון הגוגל שלך, וניהול המנוי זמין בכל עת תחת Google Play → תשלומים ומינויים.</p>`
+      : `<p style="color:#465066;font-size:15px;line-height:1.75;margin:0 0 18px;">Thank you for upgrading to <strong>${planLabel}</strong>! Every Pro Suite depth tool — unlimited dream reflections, Personal Symbol Atlas, Live Gestalt Dialogue, Clinical IRT cards, coherent Personal Dream Videos, and Dream Book PDF editions — is now unlocked across both Android and Web.</p>
+         <p style="color:#6C768C;font-size:13px;line-height:1.65;margin:0;">Google Play has emailed your official Google Play receipt directly, and you can manage your subscription anytime under Google Play → Payments &amp; subscriptions.</p>`;
+
+    const html = buildLucidEmail({
+      isHebrew,
+      eyebrow: isHebrew ? 'הפעלת מנוי PRO' : 'PRO MEMBERSHIP ACTIVE',
+      title: isHebrew ? 'ברוכים הבאים ל-DreamCoach Pro' : 'Welcome to DreamCoach Pro',
+      bodyHtml,
+      ctaLabel: isHebrew ? 'כניסה ליומן החלומות ←' : 'Open Dream Journal →',
+      ctaUrl: isHebrew ? 'https://www.dream-analytics.com/he/dashboard.html' : 'https://www.dream-analytics.com/dashboard.html'
+    });
+    sendEmail(
+      request.auth.token.email,
+      isHebrew ? 'ברוכים הבאים ל-DreamCoach Pro' : 'Welcome to DreamCoach Pro',
+      html
+    ).catch((e) => console.warn('[GooglePlay] Welcome email warning:', e.message));
+  }
+
+  return {
+    success: true,
+    subscriptionStatus: status,
+    expiryIso: expiryDate.toISOString()
+  };
+});
+
 // ─── verifyPayPalSubscription ─────────────────────────────────────────────────
 
 const SUMIT_SECRETS = ['SUMIT_COMPANY_ID', 'SUMIT_API_KEY'];

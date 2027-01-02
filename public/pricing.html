@@ -158,7 +158,7 @@
           <div class="mb-6 pt-1">
             <span class="text-xs font-bold uppercase tracking-widest text-[#9DC0DF]">Pro Monthly · Voyager</span>
             <div class="flex items-baseline gap-1.5 mt-2">
-              <span class="font-headline text-5xl text-[#FFFFFF] font-semibold">$9.99</span>
+              <span id="monthlyPriceVal" class="font-headline text-5xl text-[#FFFFFF] font-semibold">$9.99</span>
               <span class="text-[#F3F5F9]/72 text-sm">/ month</span>
             </div>
             <p class="text-xs text-[#F3F5F9]/72 mt-2">Full subconscious studio—cancel anytime in one click.</p>
@@ -212,7 +212,7 @@
               <span class="px-2.5 py-0.5 rounded-full bg-[#2B5C6B]/10 border border-[#2B5C6B]/25 text-[#2B5C6B] text-[11px] font-bold">SAVE 34%</span>
             </div>
             <div class="flex items-baseline gap-1.5 mt-2">
-              <span class="font-headline text-5xl text-[#111420] font-semibold">$79</span>
+              <span id="yearlyPriceVal" class="font-headline text-5xl text-[#111420] font-semibold">$79</span>
               <span class="text-[#6C768C] text-sm">/ year</span>
             </div>
             <p class="text-xs text-[#2B5C6B] font-medium mt-2">Just $6.58/month — Save $40.88 per year</p>
@@ -358,7 +358,8 @@
     import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
     import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
     import { isPro } from '/js/auth.js';
-    import { showToast } from '/js/ui-shell.js?v=17';
+    import { showToast } from '/js/ui-shell.js?v=18';
+    import { isAndroidPlayBillingActive, initPlayBillingPricingUI } from '/js/play-billing-client.js?v=1';
 
     let MONTHLY_PLAN_ID = 'P-6Y517183BU361102TNM4OS4A';
     let YEARLY_PLAN_ID  = 'P-4EM664107D664222LNM4OS4A';
@@ -414,6 +415,18 @@
       const guestYearly  = document.getElementById('guest-yearly-btn');
 
       if (!user) {
+        if (isAndroidPlayBillingActive()) {
+          await initPlayBillingPricingUI({
+            isHe: false,
+            fns,
+            httpsCallable,
+            showToast,
+            getCurrentUser: () => currentUser,
+            promptLoginForPlan: window.promptLoginForPlan,
+            activeSubStatus: 'free'
+          });
+          return;
+        }
         guestMonthly?.classList.remove('hidden');
         guestYearly?.classList.remove('hidden');
         return;
@@ -451,6 +464,21 @@
         document.getElementById('yearly-already-active').classList.remove('hidden');
       } else {
         document.getElementById('yearly-loading').classList.remove('hidden');
+      }
+
+      if (isAndroidPlayBillingActive()) {
+        document.getElementById('monthly-loading').classList.add('hidden');
+        document.getElementById('yearly-loading').classList.add('hidden');
+        await initPlayBillingPricingUI({
+          isHe: false,
+          fns,
+          httpsCallable,
+          showToast,
+          getCurrentUser: () => currentUser,
+          promptLoginForPlan: window.promptLoginForPlan,
+          activeSubStatus
+        });
+        return;
       }
 
       await loadPlanIdsWithTimeout();
@@ -525,6 +553,6 @@
       }
     };
   </script>
-  <script src="/js/native-overrides.js?v=15"></script>
+  <script src="/js/native-overrides.js?v=16"></script>
 </body>
 </html>

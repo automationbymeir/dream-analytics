@@ -311,7 +311,7 @@
   <script type="module">
     import { db, fns } from '/js/firebase-config.js';
     import { initAuthGuard, isPro } from '/js/auth.js';
-    import { showToast, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=17';
+    import { showToast, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=18';
     import {
       doc, getDoc, updateDoc, getDocs, collection,
       query, where, deleteDoc, getCountFromServer
@@ -398,6 +398,16 @@
         document.getElementById('proPanel').classList.remove('hidden');
         document.getElementById('freeUsagePanel').classList.add('hidden');
         document.getElementById('subId').textContent = userData.subscriptionId || '—';
+        const isGooglePlaySub = userData.subscriptionProvider === 'google_play' || String(userData.subscriptionId || '').startsWith('gplay:');
+        if (isGooglePlaySub) {
+          document.getElementById('downloadReceiptBtn')?.classList.add('hidden');
+          const cBtn = document.getElementById('cancelSubBtn');
+          if (cBtn) {
+            cBtn.dataset.manageGooglePlay = '1';
+            const sp = cBtn.querySelector('span:last-child');
+            if (sp) sp.textContent = 'ניהול מנוי ב-Google Play';
+          }
+        }
         if (isLifetime) {
           document.getElementById('subExpiry').textContent = 'לכל החיים (ללא תאריך תפוגה)';
           document.getElementById('downloadReceiptBtn')?.classList.add('hidden');
@@ -532,7 +542,11 @@
       }
     });
 
-    document.getElementById('cancelSubBtn').addEventListener('click', () => {
+    document.getElementById('cancelSubBtn').addEventListener('click', (e) => {
+      if (e.currentTarget?.dataset?.manageGooglePlay === '1') {
+        window.open('https://play.google.com/store/account/subscriptions?package=com.automationbymeir.dreamanalytics', '_blank', 'noopener');
+        return;
+      }
       cancelModal.showModal();
     });
 
@@ -578,7 +592,7 @@
       }
     });
   </script>
-  <script src="/js/native-overrides.js?v=15"></script>
+  <script src="/js/native-overrides.js?v=16"></script>
   <script type="module" src="/js/lucid-retention.js?v=7"></script>
 </body>
 </html>

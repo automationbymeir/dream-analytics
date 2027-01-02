@@ -26,11 +26,19 @@
   const isHebrewPage = () =>
     document.documentElement.lang === 'he' || location.pathname.startsWith('/he');
 
-  // Inject CSS early inside native Capacitor shell to hide all web-only checkout, pricing & billing surfaces
-  if (isNativeCap() || (navigator.userAgent && navigator.userAgent.includes('Capacitor'))) {
+  const hasNativePlayBilling = () =>
+    Boolean(
+      isNativeCap() &&
+        getNativePlatform() === 'android' &&
+        (window.Capacitor?.Plugins?.DreamPlayBilling || window.DreamPlayBillingBridge)
+    );
+
+  // Inject CSS early inside native Capacitor shell ONLY when native store billing is not active (e.g. iOS & legacy Android)
+  if ((isNativeCap() || (navigator.userAgent && navigator.userAgent.includes('Capacitor'))) && !hasNativePlayBilling()) {
     const style = document.createElement('style');
     style.id = 'dc-native-store-compliance';
     style.textContent = `
+      li:has(> a[href*="pricing.html"]),
       a[href*="/pricing.html"],
       a[href^="pricing.html"],
       #upgrade-btn,
@@ -53,7 +61,9 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (isNativeCap()) {
       initializeNativeApp();
-      enforceStoreBillingCompliance();
+      if (!hasNativePlayBilling()) {
+        enforceStoreBillingCompliance();
+      }
       enforceIosSignInCompliance();
       installAiConsentGate();
       installNativeVoiceDictationFallback();

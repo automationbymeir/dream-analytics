@@ -7,6 +7,13 @@
 
 const IS_NATIVE_CAP = () =>
   Boolean(window.Capacitor && (window.Capacitor.isNative || window.Capacitor.isNativePlatform?.()));
+const HAS_ANDROID_PLAY_BILLING = () =>
+  Boolean(
+    IS_NATIVE_CAP() &&
+      window.Capacitor?.getPlatform?.() === 'android' &&
+      (window.Capacitor?.Plugins?.DreamPlayBilling || window.DreamPlayBillingBridge)
+  );
+const HIDE_NATIVE_UPSELLS = () => IS_NATIVE_CAP() && !HAS_ANDROID_PLAY_BILLING();
 
 const STRINGS = {
   he: {
@@ -177,7 +184,7 @@ export function mountBedsideWhisperRecorder({
 
   btn.addEventListener('click', async () => {
     if (!getIsPro || !getIsPro()) {
-      if (IS_NATIVE_CAP()) {
+      if (HIDE_NATIVE_UPSELLS()) {
         showToast(t.whisperNativeToast, 'info');
       } else {
         showToast(t.whisperProToast, 'warning', { trustedHTML: true });
@@ -688,13 +695,15 @@ export function mountDreamModalProTools({
         Boolean(dream?.irtTasterUnlocked) ||
         freeFirstPassAvailable;
 
-      // Inside native iOS/Android wrapper, hide locked Pro upsell cards completely for non-Pro accounts (Apple Guideline 3.1.1)
-      proWrap.classList.toggle('hidden', IS_NATIVE_CAP() && !gestaltAllowed && !irtAllowed);
-      proWrap.querySelector('#gestaltLockedBox').classList.toggle('hidden', gestaltAllowed || IS_NATIVE_CAP());
+      // Inside native iOS (or legacy non-billing builds), hide locked Pro upsell cards (Apple Guideline 3.1.1);
+      // on Android v2.2.0+ with native Google Play Billing, allow seamless in-app Google Play upgrade links.
+      const hideLocked = HIDE_NATIVE_UPSELLS();
+      proWrap.classList.toggle('hidden', hideLocked && !gestaltAllowed && !irtAllowed);
+      proWrap.querySelector('#gestaltLockedBox').classList.toggle('hidden', gestaltAllowed || hideLocked);
       proWrap.querySelector('#gestaltInteractiveBox').classList.toggle('hidden', !gestaltAllowed);
       proWrap.querySelector('#gestaltFreeTasterChip')?.classList.toggle('hidden', proActive || !gestaltAllowed);
 
-      proWrap.querySelector('#irtLockedBox').classList.toggle('hidden', irtAllowed || IS_NATIVE_CAP());
+      proWrap.querySelector('#irtLockedBox').classList.toggle('hidden', irtAllowed || hideLocked);
       proWrap.querySelector('#irtInteractiveBox').classList.toggle('hidden', !irtAllowed);
       proWrap.querySelector('#irtFreeTasterChip')?.classList.toggle('hidden', proActive || !irtAllowed);
 

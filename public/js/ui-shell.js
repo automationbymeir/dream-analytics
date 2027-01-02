@@ -67,10 +67,20 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.automa
 const IS_NATIVE_CAPACITOR = Boolean(
   typeof window !== 'undefined' &&
     (window.Capacitor?.isNativePlatform?.() ||
+      window.Capacitor?.isNative ||
       (typeof navigator !== 'undefined' && /Capacitor/i.test(navigator.userAgent || '')))
 );
+const HAS_NATIVE_PLAY_BILLING = () =>
+  Boolean(
+    IS_NATIVE_CAPACITOR &&
+      window.Capacitor?.getPlatform?.() === 'android' &&
+      (window.Capacitor?.Plugins?.DreamPlayBilling || window.DreamPlayBillingBridge)
+  );
 if (IS_NATIVE_CAPACITOR && typeof document !== 'undefined') {
   document.documentElement.classList.add('dc-native-app');
+  if (HAS_NATIVE_PLAY_BILLING()) {
+    document.documentElement.classList.add('dc-play-billing-ready');
+  }
 }
 
 export function getCounterpartUrl(targetLang) {
@@ -452,8 +462,13 @@ export function enhanceDialogLightDismiss(dialog) {
   }
 }
 
+function shouldHidePricingInCurrentShell(href = '') {
+  return IS_NATIVE_CAPACITOR && !HAS_NATIVE_PLAY_BILLING() && String(href).includes('pricing.html');
+}
+
 function buildNavItemsHTML(links, isDrawer = false) {
   return links
+    .filter((item) => !shouldHidePricingInCurrentShell(item.href))
     .map((item) => {
       const active = isRouteActive(item.match);
       const currentAttr = active ? ' aria-current="page"' : '';
@@ -721,6 +736,7 @@ function mountHeaderAndFooter() {
           <h2 class="font-mono-meta text-[#9DC0DF] mb-3.5 !font-sans">${col.title}</h2>
           <ul class="space-y-2.5 list-none m-0 p-0">
             ${col.links
+              .filter((l) => !shouldHidePricingInCurrentShell(l.href))
               .map((l) => {
                 const ext = l.href.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
                 return `<li><a href="${l.href}"${ext} class="text-sm text-[#F3F5F9]/75 hover:text-white transition-colors no-underline">${l.label}</a></li>`;
