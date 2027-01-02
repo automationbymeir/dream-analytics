@@ -1,7 +1,66 @@
-// ui-shell.js — Lucid Dawn Centered Masthead (Header C), Nano Banana Crescent Emblem, Modals & Colophon
+// ui-shell.js — Lucid Dawn Centered Masthead (Header C), Chamber Noir Bedside Dark Mode, Modals & Colophon
 import { auth } from './firebase-config.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js';
 import { logout } from './auth.js';
+
+const THEME_STORAGE_KEY = 'dc_theme_pref';
+
+function resolveActiveTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch (_) {}
+  return window.matchMedia?.('(prefers-color-scheme: dark)')?.matches ? 'dark' : 'light';
+}
+
+export function applyTheme(theme, persist = false) {
+  const next = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  document.documentElement.style.colorScheme = next;
+  if (persist) {
+    try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch (_) {}
+  }
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', next === 'dark' ? '#0D101A' : '#F6F8FB');
+  }
+  document.querySelectorAll('[data-dc-theme-toggle]').forEach((btn) => {
+    const isDark = next === 'dark';
+    btn.setAttribute('aria-pressed', String(isDark));
+    const icon = btn.querySelector('[data-theme-icon]');
+    if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    const lbl = btn.querySelector('[data-theme-label]');
+    if (lbl) {
+      const he = document.documentElement.lang === 'he' || location.pathname.startsWith('/he');
+      lbl.textContent = isDark
+        ? (he ? 'מצב בוקר בהיר' : 'Daylight mode')
+        : (he ? 'מצב לילה כהה' : 'Bedside dark mode');
+    }
+    const he = document.documentElement.lang === 'he' || location.pathname.startsWith('/he');
+    const title = isDark
+      ? (he ? 'מעבר למצב בהיר' : 'Switch to light mode')
+      : (he ? 'מעבר למצב כהה לחדר חשוך' : 'Switch to dark mode');
+    btn.setAttribute('title', title);
+    btn.setAttribute('aria-label', title);
+  });
+  window.dispatchEvent(new CustomEvent('dc-theme-changed', { detail: { theme: next } }));
+  return next;
+}
+
+export function toggleTheme() {
+  const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  return applyTheme(current === 'dark' ? 'light' : 'dark', true);
+}
+
+applyTheme(resolveActiveTheme(), false);
+window.matchMedia?.('(prefers-color-scheme: dark)')?.addEventListener?.('change', (ev) => {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved !== 'dark' && saved !== 'light') {
+      applyTheme(ev.matches ? 'dark' : 'light', false);
+    }
+  } catch (_) {}
+});
 
 const IS_HE = document.documentElement.lang === 'he' || location.pathname.startsWith('/he');
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.automationbymeir.dreamanalytics';
@@ -492,8 +551,11 @@ function mountHeaderAndFooter() {
           ${renderBrandLockup(dict.homeHref)}
         </div>
 
-        <!-- End Column: Language + Auth -->
+        <!-- End Column: Bedside Dark Mode Toggle + Language + Auth -->
         <div class="dc-header-actions">
+          <button type="button" data-dc-theme-toggle class="dc-lang-btn !px-2.5 cursor-pointer" aria-pressed="${document.documentElement.dataset.theme === 'dark' ? 'true' : 'false'}">
+            <span data-theme-icon class="material-symbols-outlined text-[16px]" aria-hidden="true">${document.documentElement.dataset.theme === 'dark' ? 'light_mode' : 'dark_mode'}</span>
+          </button>
           <a href="${langUrl}" data-lang-switch="${targetLang}" class="dc-lang-btn" lang="${targetLang}" title="${dict.langSwitchTitle}">
             <span class="!text-[11px] font-semibold">${dict.langSwitchLabel}</span>
           </a>
@@ -543,6 +605,10 @@ function mountHeaderAndFooter() {
           </ul>
         </div>
         <div class="pt-5 border-t border-[#111420]/10 space-y-3">
+          <button type="button" data-dc-theme-toggle class="btn-ghost w-full justify-center !min-h-[40px] !py-2 !text-xs">
+            <span data-theme-icon class="material-symbols-outlined text-base" aria-hidden="true">${document.documentElement.dataset.theme === 'dark' ? 'light_mode' : 'dark_mode'}</span>
+            <span data-theme-label>${document.documentElement.dataset.theme === 'dark' ? (IS_HE ? 'מצב בוקר בהיר' : 'Daylight mode') : (IS_HE ? 'מצב לילה כהה' : 'Bedside dark mode')}</span>
+          </button>
           ${
             IS_NATIVE_CAPACITOR
               ? ''
@@ -584,6 +650,11 @@ function mountHeaderAndFooter() {
         if (drawer.open) drawer.close();
       });
     });
+
+    document.querySelectorAll('[data-dc-theme-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => toggleTheme());
+    });
+    applyTheme(document.documentElement.dataset.theme || resolveActiveTheme(), false);
 
     document.querySelectorAll('[data-lang-switch]').forEach((el) => {
       el.addEventListener('click', () => {
@@ -856,7 +927,9 @@ window.DreamUI = {
   setSanitizedHTML,
   showToast,
   enhanceDialogLightDismiss,
-  getCounterpartUrl
+  getCounterpartUrl,
+  applyTheme,
+  toggleTheme
 };
 
 if (typeof document !== 'undefined' && !document.getElementById('dc-native-store-guard')) {

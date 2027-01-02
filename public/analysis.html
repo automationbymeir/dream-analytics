@@ -48,7 +48,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/css/tailwind.min.css?v=13"/>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="/css/dreamcoach.css?v=12"/>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=13"/>
   <style>
     .studio-tab-btn {
       display: inline-flex;
@@ -141,7 +141,7 @@
           Upgrade to Pro to unlock your auto-curated Personal Symbol Atlas, personal Lucid Dream Sign, interactive Gestalt symbol dialogue, clinical IRT dream re-scripting, and printable Quarterly Dream Books.
         </p>
         <div class="pt-2 space-y-3">
-          <a href="/pricing.html" class="btn-gold w-full sm:w-auto !px-8">Explore Pro Plans (From $16/mo) →</a>
+          <a href="/pricing.html" class="btn-gold w-full sm:w-auto !px-8">Explore Pro Plans (From $6.58/mo) →</a>
           <p class="text-xs text-[#6C768C] m-0">Includes unlimited reflections &amp; 3-minute continuous bedside whisper recording · Cancel anytime</p>
         </div>
       </div>
@@ -225,8 +225,8 @@
                 <span class="block font-mono-meta !text-[10px] text-[#6C768C]">WAKING EMOTION</span>
                 <strong id="symStatEmotion" class="text-sm text-[#111420] mt-1 block"></strong>
               </div>
-              <div class="rounded-2xl p-3.5 bg-[#F6F8FB] border border-[#111420]/8">
-                <span class="block font-mono-meta !text-[10px] text-[#6C768C]">WAKING TRIGGER</span>
+              <div id="symStatTriggerWrap" class="rounded-2xl p-3.5 bg-[#F6F8FB] border border-[#111420]/8">
+                <span class="block font-mono-meta !text-[10px] text-[#6C768C]">LOGGED WAKING TRIGGER</span>
                 <strong id="symStatTrigger" class="text-sm text-[#111420] mt-1 block"></strong>
               </div>
               <div class="rounded-2xl p-3.5 bg-[#F6F8FB] border border-[#111420]/8">
@@ -343,7 +343,7 @@
   <script type="module">
     import { fns, db } from '/js/firebase-config.js';
     import { initAuthGuard, isPro, getUserData } from '/js/auth.js';
-    import { showToast, formatAnalysisHTML, escapeHTML } from '/js/ui-shell.js?v=16';
+    import { showToast, formatAnalysisHTML, escapeHTML } from '/js/ui-shell.js?v=17';
     import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
     import { collection, query, where, getDocs } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
 
@@ -435,7 +435,12 @@
 
       document.getElementById('lucidCueTitle').textContent = atlas?.lucidDreamSign?.title || '';
       document.getElementById('lucidCuePractice').textContent = atlas?.lucidDreamSign?.practice || '';
-      document.getElementById('dayResidueInsightText').textContent = atlas?.dayResidueInsight || '';
+      const drTextEl = document.getElementById('dayResidueInsightText');
+      if (atlas?.hasWakingContextData === false || !atlas?.dayResidueInsight) {
+        drTextEl.textContent = 'No waking-day tags have been logged yet. Open the 5-second "Day-Residue Bridge" when recording your next dream to correlate daytime events with your recurring dream symbols.';
+      } else {
+        drTextEl.textContent = atlas.dayResidueInsight;
+      }
 
       if (symbols.length > 0) selectAtlasSymbol(0);
     }
@@ -452,7 +457,10 @@
       document.getElementById('symDetailBadge').textContent = s.badge || '';
       document.getElementById('symDetailMeaning').textContent = s.personalMeaning || '';
       document.getElementById('symStatEmotion').textContent = s.wakingEmotion || '';
-      document.getElementById('symStatTrigger').textContent = s.wakingTrigger || '';
+      const hasTrigger = Boolean(s.wakingTrigger && currentAtlas?.hasWakingContextData !== false);
+      const triggerWrap = document.getElementById('symStatTriggerWrap');
+      if (triggerWrap) triggerWrap.classList.toggle('hidden', !hasTrigger);
+      document.getElementById('symStatTrigger').textContent = hasTrigger ? s.wakingTrigger : '';
       document.getElementById('symStatArchetype').textContent = s.archetype || '';
 
       const timeline = document.getElementById('symTimelineList');
@@ -611,6 +619,6 @@
       document.getElementById('analysisPrompt').focus();
     });
   </script>
-  <script src="/js/native-overrides.js?v=14"></script>
+  <script src="/js/native-overrides.js?v=15"></script>
 </body>
 </html>

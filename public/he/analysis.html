@@ -48,7 +48,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Rubik:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/css/tailwind.min.css?v=13"/>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="/css/dreamcoach.css?v=12"/>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=13"/>
   <style>
     .studio-tab-btn {
       display: inline-flex;
@@ -141,7 +141,7 @@
           מסלול ה-Pro פותח את אטלס הסמלים האישי שנבנה אוטומטית מהחלומות שלכם, סימן חלום לחלימה צלולה, דיאלוג גשטאלט חי, שכתוב חלומות חוזרים (IRT) וספר חלומות רבעוני מעוצב להדפסה.
         </p>
         <div class="pt-2 space-y-3">
-          <a href="/he/pricing.html" class="btn-gold w-full sm:w-auto !px-8">לצפייה במסלולי Pro (החל מ-$16 לחודש) ←</a>
+          <a href="/he/pricing.html" class="btn-gold w-full sm:w-auto !px-8">לצפייה במסלולי Pro (החל מ-24 ₪ לחודש) ←</a>
           <p class="text-xs text-[#6C768C] m-0">כולל פירושים ללא הגבלה והקלטת לילה רציפה עד 3 דקות · ביטול בכל עת</p>
         </div>
       </div>
@@ -230,8 +230,8 @@
                 <span class="block text-[11px] text-[#6C768C]">רגש נפוץ ביקיצה</span>
                 <strong id="symStatEmotion" class="text-sm text-[#111420] mt-1 block"></strong>
               </div>
-              <div class="rounded-2xl p-3.5 bg-[#F6F8FB] border border-[#111420]/8">
-                <span class="block text-[11px] text-[#6C768C]">הקשר בערות אתמול</span>
+              <div id="symStatTriggerWrap" class="rounded-2xl p-3.5 bg-[#F6F8FB] border border-[#111420]/8">
+                <span class="block text-[11px] text-[#6C768C]">הקשר מתועד מהערות</span>
                 <strong id="symStatTrigger" class="text-sm text-[#111420] mt-1 block"></strong>
               </div>
               <div class="rounded-2xl p-3.5 bg-[#F6F8FB] border border-[#111420]/8">
@@ -350,7 +350,7 @@
   <script type="module">
     import { fns, db } from '/js/firebase-config.js';
     import { initAuthGuard, isPro, getUserData } from '/js/auth.js';
-    import { showToast, formatAnalysisHTML, escapeHTML } from '/js/ui-shell.js?v=16';
+    import { showToast, formatAnalysisHTML, escapeHTML } from '/js/ui-shell.js?v=17';
     import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
     import { collection, query, where, getDocs } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
 
@@ -444,7 +444,12 @@
 
       document.getElementById('lucidCueTitle').textContent = atlas?.lucidDreamSign?.title || '';
       document.getElementById('lucidCuePractice').textContent = atlas?.lucidDreamSign?.practice || '';
-      document.getElementById('dayResidueInsightText').textContent = atlas?.dayResidueInsight || '';
+      const drTextEl = document.getElementById('dayResidueInsightText');
+      if (atlas?.hasWakingContextData === false || !atlas?.dayResidueInsight) {
+        drTextEl.textContent = 'טרם סומן הקשר מיום האתמול בחלומות שתועדו. בעת תיעוד חלום חדש, פתחו את "גשר שאריות היום" (5 שניות) כדי להצליב בין אירועי היומיום שלכם לסמלים שמופיעים בלילה.';
+      } else {
+        drTextEl.textContent = atlas.dayResidueInsight;
+      }
 
       if (symbols.length > 0) selectAtlasSymbol(0);
     }
@@ -461,7 +466,10 @@
       document.getElementById('symDetailBadge').textContent = s.badge || '';
       document.getElementById('symDetailMeaning').textContent = s.personalMeaning || '';
       document.getElementById('symStatEmotion').textContent = s.wakingEmotion || '';
-      document.getElementById('symStatTrigger').textContent = s.wakingTrigger || '';
+      const hasTrigger = Boolean(s.wakingTrigger && currentAtlas?.hasWakingContextData !== false);
+      const triggerWrap = document.getElementById('symStatTriggerWrap');
+      if (triggerWrap) triggerWrap.classList.toggle('hidden', !hasTrigger);
+      document.getElementById('symStatTrigger').textContent = hasTrigger ? s.wakingTrigger : '';
       document.getElementById('symStatArchetype').textContent = s.archetype || '';
 
       const timeline = document.getElementById('symTimelineList');
@@ -621,6 +629,6 @@
       document.getElementById('analysisPrompt').focus();
     });
   </script>
-  <script src="/js/native-overrides.js?v=14"></script>
+  <script src="/js/native-overrides.js?v=15"></script>
 </body>
 </html>

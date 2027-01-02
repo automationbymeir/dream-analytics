@@ -7,7 +7,7 @@ const SHARE_SITE_EN = 'https://www.dream-analytics.com/?utm_source=dream_share&u
 const SHARE_SITE_HE = 'https://www.dream-analytics.com/he/?utm_source=dream_share&utm_medium=whatsapp';
 
 const GENERIC_PREAMBLE_RE =
-  /(כמאמן|כאנליסט|אני ניגש לחלום|ניגש לחלום שלך|תודה ששיתפת|תודה על השיתוף|החלום ששיתפת|החלום שתיארת הוא|לא רק כרצף של אירועים|כהודעה מהלא-מודע שמנסה לעזור|נצלול יחד|בוא נצלול|בואי נצלול|נתבונן בחלום שלך משלוש|as a personal|as a .*coach|as a .*analyst|as a jungian|i approach your dream|thank you for sharing|thanks for sharing|let['’]?s explore your dream|not merely as a sequence of events)/i;
+  /(שלום לך|כמאמן|כפסיכולוג|כאנליסט|אני ניגש לחלום|ניגש לחלום שלך|ביראת כבוד|תודה ששיתפת|תודה על השיתוף|להלן הניתוח|החלום ששיתפת|החלום שתיארת הוא|החלום שתיארת עשיר|סמלים ארכיטיפיים המצביעים|לא רק כרצף של אירועים|כהודעה מהלא-מודע שמנסה לעזור|נצלול יחד|בוא נצלול|בואי נצלול|נתבונן בחלום שלך משלוש|as a personal|as a .*coach|as a .*analyst|as a jungian|i approach your dream|with deep respect|thank you for sharing|thanks for sharing|here is the .*analysis|your dream is rich in archetypal|let['’]?s explore your dream|not merely as a sequence of events)/i;
 
 const SECTION_HEADER_ONLY_RE =
   /^(jungian|freudian|alternative|gestalt|reflection questions|summary|core archetype|ניתוח יונג|זווית יונג|פירוש יונג|זווית פרויד|ניתוח פרויד|פרשנויות|גשטאלט|גישת הגשטאלט|שאלות למחשבה|שאלות התבוננות|לסיכום)/i;
@@ -557,22 +557,43 @@ export async function renderDreamShareCanvas({
   const textX = isHe ? W - 104 : 104;
   const maxTextW = W - 208;
 
+  // Pre-measure reflection question so long questions never clip and quote leaves enough room
+  let qFontPx = isHe ? 27 : 28;
+  let qLineH = isHe ? 39 : 40;
+  let qLines = [];
+  if (reflectionQuestion) {
+    ctx.font = isHe
+      ? `500 ${qFontPx}px "Montserrat", "Rubik", sans-serif`
+      : `500 ${qFontPx}px "Plus Jakarta Sans", -apple-system, sans-serif`;
+    qLines = wrapCanvasText(ctx, reflectionQuestion, W - 252, 6);
+    if (qLines.length >= 4) {
+      qFontPx = isHe ? 24 : 25;
+      qLineH = isHe ? 35 : 36;
+      ctx.font = isHe
+        ? `500 ${qFontPx}px "Montserrat", "Rubik", sans-serif`
+        : `500 ${qFontPx}px "Plus Jakarta Sans", -apple-system, sans-serif`;
+      qLines = wrapCanvasText(ctx, reflectionQuestion, W - 252, 5);
+    }
+  }
+
+  const maxQuoteLines = qLines.length >= 4 ? 4 : 5;
   ctx.font = isHe
-    ? '600 42px "Montserrat", "Rubik", sans-serif'
-    : '400 50px "Instrument Serif", Georgia, serif';
+    ? '600 40px "Montserrat", "Rubik", sans-serif'
+    : '400 48px "Instrument Serif", Georgia, serif';
   ctx.fillStyle = isNoir ? '#FFFFFF' : '#111420';
 
-  const quoteLines = wrapCanvasText(ctx, `"${quoteText}"`, maxTextW, 5);
-  let cursorY = 1068;
-  const quoteLineH = isHe ? 62 : 64;
+  const quoteLines = wrapCanvasText(ctx, `"${quoteText}"`, maxTextW, maxQuoteLines);
+  let cursorY = 1060;
+  const quoteLineH = isHe ? 58 : 62;
   for (const line of quoteLines) {
     ctx.fillText(line, textX, cursorY);
     cursorY += quoteLineH;
   }
 
-  if (reflectionQuestion) {
-    const boxY = Math.max(cursorY + 24, 1410);
-    const boxH = 230;
+  if (reflectionQuestion && qLines.length > 0) {
+    const boxH = Math.max(204, 90 + qLines.length * qLineH);
+    const maxAllowedBoxY = 1702 - boxH;
+    const boxY = Math.min(maxAllowedBoxY, Math.max(cursorY + 18, 1384));
     ctx.fillStyle = isNoir ? 'rgba(255, 255, 255, 0.06)' : '#FFFFFF';
     drawRoundedRect(ctx, 88, boxY, W - 176, boxH, 28);
     ctx.fill();
@@ -589,18 +610,17 @@ export async function renderDreamShareCanvas({
     ctx.fillText(
       isHe ? 'שאלה להמשך היום:' : 'MORNING QUESTION FOR TODAY:',
       innerX,
-      boxY + 52
+      boxY + 50
     );
 
     ctx.font = isHe
-      ? '500 28px "Montserrat", "Rubik", sans-serif'
-      : '500 29px "Plus Jakarta Sans", -apple-system, sans-serif';
+      ? `500 ${qFontPx}px "Montserrat", "Rubik", sans-serif`
+      : `500 ${qFontPx}px "Plus Jakarta Sans", -apple-system, sans-serif`;
     ctx.fillStyle = isNoir ? '#E6ECF5' : '#2B3346';
-    const qLines = wrapCanvasText(ctx, reflectionQuestion, W - 252, 3);
-    let qY = boxY + 102;
+    let qY = boxY + 96;
     for (const ql of qLines) {
       ctx.fillText(ql, innerX, qY);
-      qY += 42;
+      qY += qLineH;
     }
   }
 

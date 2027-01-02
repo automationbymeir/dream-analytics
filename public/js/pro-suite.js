@@ -37,10 +37,10 @@ const STRINGS = {
     gestaltBadge: 'PRO · דיאלוג גשטאלט חי',
     gestaltTitle: 'שיחה ישירה בגוף ראשון עם סמל מהחלום',
     gestaltDesc: 'בחרו דמות, חפץ או מקום מהחלום (או השאירו ריק לבחירה אוטומטית) ונהלו איתו שיחה קצרה שמחברת את החלום להיום.',
-    gestaltSymbolPlaceholder: 'שם הסמל (למשל: שער האבן, הרכבת, המים)…',
+    gestaltSymbolPlaceholder: 'שם הסמל (למשל: שער האבן, המים)…',
     gestaltStartBtn: 'פתיחת דיאלוג עם הסמל',
     gestaltStarting: 'מזמן את קול הסמל…',
-    gestaltReplyPlaceholder: 'כתבו תשובה בגוף ראשון אל הסמל…',
+    gestaltReplyPlaceholder: 'כתבו תשובה אל הסמל…',
     gestaltSendBtn: 'שליחה',
     gestaltSending: 'מקשיב…',
     gestaltVoicePrefix: 'קול הסמל · ',
@@ -395,8 +395,10 @@ export function mountDreamModalProTools({
   escapeHTML,
   isHe = false,
   getIsPro,
+  getCanClaimFreeFirstPass,
   getCurrentDream,
-  onDreamPatched
+  onDreamPatched,
+  onUserProfilePatched
 }) {
   if (!beforeFollowUpSectionEl) return null;
   const t = isHe ? STRINGS.he : STRINGS.en;
@@ -414,9 +416,12 @@ export function mountDreamModalProTools({
   proWrap.innerHTML = `
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <!-- Gestalt First-Person Dialogue Card -->
-      <div class="rounded-2xl p-4 sm:p-5 bg-[#F6F8FB] border border-[#111420]/12 space-y-3.5 flex flex-col justify-between">
+      <div class="rounded-2xl p-4 sm:p-5 bg-[#F6F8FB] border border-[#111420]/12 space-y-3.5 flex flex-col justify-between overflow-hidden min-w-0">
         <div class="space-y-1.5">
-          <span class="text-[11px] font-bold text-[#2B5C6B]">${t.gestaltBadge}</span>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[11px] font-bold text-[#2B5C6B]">${t.gestaltBadge}</span>
+            <span id="gestaltFreeTasterChip" class="hidden px-2 py-0.5 rounded-full bg-[#2B5C6B]/12 border border-[#2B5C6B]/30 text-[#2B5C6B] text-[10px] font-bold">${isHe ? 'טעימת היכרות חינם' : 'Free First-Dream Pass'}</span>
+          </div>
           <h3 class="font-headline text-xl text-[#111420] font-bold m-0">${t.gestaltTitle}</h3>
           <p class="text-xs text-[#465066] leading-relaxed m-0">${t.gestaltDesc}</p>
         </div>
@@ -426,22 +431,22 @@ export function mountDreamModalProTools({
           <a href="${t.proUpgradeHref}" class="text-xs font-bold text-[#2E466E] hover:underline no-underline shrink-0">${t.proUpgradeCta}</a>
         </div>
 
-        <div id="gestaltInteractiveBox" class="space-y-3">
-          <div id="gestaltSetupRow" class="flex flex-col sm:flex-row gap-2">
-            <input type="text" id="gestaltSymbolInput" dir="auto" placeholder="${t.gestaltSymbolPlaceholder}"
-              class="flex-1 input-dream rounded-xl px-3.5 py-2 text-xs bg-white"/>
+        <div id="gestaltInteractiveBox" class="space-y-3 min-w-0">
+          <div id="gestaltSetupRow" class="flex flex-col sm:flex-row gap-2 min-w-0">
+            <input type="text" id="gestaltSymbolInput" dir="${isHe ? 'rtl' : 'ltr'}" placeholder="${t.gestaltSymbolPlaceholder}"
+              class="flex-1 min-w-0 input-dream rounded-xl px-3.5 py-2 text-xs bg-white"/>
             <button type="button" id="gestaltStartBtn" class="btn-gold !py-2 !px-4 !min-h-[36px] !text-xs shrink-0">${t.gestaltStartBtn}</button>
           </div>
 
-          <div id="gestaltThreadWrap" class="hidden space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span id="gestaltActiveSymbolLabel" class="text-xs font-bold text-[#2E466E]"></span>
-              <button type="button" id="gestaltResetBtn" class="text-[11px] font-semibold text-[#6C768C] hover:text-[#111420] bg-transparent border-0 cursor-pointer p-0">${t.gestaltResetBtn}</button>
+          <div id="gestaltThreadWrap" class="hidden space-y-2.5 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span id="gestaltActiveSymbolLabel" class="text-xs font-bold text-[#2E466E] truncate"></span>
+              <button type="button" id="gestaltResetBtn" class="text-[11px] font-semibold text-[#6C768C] hover:text-[#111420] bg-transparent border-0 cursor-pointer p-0 shrink-0">${t.gestaltResetBtn}</button>
             </div>
             <div id="gestaltMessagesList" class="space-y-2 max-h-[210px] overflow-y-auto"></div>
-            <div class="flex gap-2 pt-1">
-              <input type="text" id="gestaltReplyInput" dir="auto" placeholder="${t.gestaltReplyPlaceholder}"
-                class="flex-1 input-dream rounded-xl px-3.5 py-2 text-xs bg-white"/>
+            <div class="flex items-center gap-2 pt-1 min-w-0">
+              <input type="text" id="gestaltReplyInput" dir="${isHe ? 'rtl' : 'ltr'}" placeholder="${t.gestaltReplyPlaceholder}"
+                class="flex-1 min-w-0 input-dream rounded-xl px-3.5 py-2 text-xs bg-white"/>
               <button type="button" id="gestaltReplyBtn" class="btn-gold !py-2 !px-4 !min-h-[36px] !text-xs shrink-0">${t.gestaltSendBtn}</button>
             </div>
           </div>
@@ -449,9 +454,12 @@ export function mountDreamModalProTools({
       </div>
 
       <!-- Clinical IRT Bedtime Re-Scripting Card -->
-      <div class="rounded-2xl p-4 sm:p-5 bg-[#F6F8FB] border border-[#111420]/12 space-y-3.5 flex flex-col justify-between">
+      <div class="rounded-2xl p-4 sm:p-5 bg-[#F6F8FB] border border-[#111420]/12 space-y-3.5 flex flex-col justify-between overflow-hidden min-w-0">
         <div class="space-y-1.5">
-          <span class="text-[11px] font-bold text-[#2E466E]">${t.irtBadge}</span>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[11px] font-bold text-[#2E466E]">${t.irtBadge}</span>
+            <span id="irtFreeTasterChip" class="hidden px-2 py-0.5 rounded-full bg-[#2B5C6B]/12 border border-[#2B5C6B]/30 text-[#2B5C6B] text-[10px] font-bold">${isHe ? 'טעימת היכרות חינם' : 'Free First-Dream Pass'}</span>
+          </div>
           <h3 class="font-headline text-xl text-[#111420] font-bold m-0">${t.irtTitle}</h3>
           <p class="text-xs text-[#465066] leading-relaxed m-0">${t.irtDesc}</p>
         </div>
@@ -461,10 +469,10 @@ export function mountDreamModalProTools({
           <a href="${t.proUpgradeHref}" class="text-xs font-bold text-[#2E466E] hover:underline no-underline shrink-0">${t.proUpgradeCta}</a>
         </div>
 
-        <div id="irtInteractiveBox" class="space-y-3">
-          <div id="irtSetupRow" class="space-y-2">
-            <input type="text" id="irtDirectionInput" dir="auto" placeholder="${t.irtCustomPlaceholder}"
-              class="w-full input-dream rounded-xl px-3.5 py-2 text-xs bg-white"/>
+        <div id="irtInteractiveBox" class="space-y-3 min-w-0">
+          <div id="irtSetupRow" class="space-y-2 min-w-0">
+            <input type="text" id="irtDirectionInput" dir="${isHe ? 'rtl' : 'ltr'}" placeholder="${t.irtCustomPlaceholder}"
+              class="w-full min-w-0 input-dream rounded-xl px-3.5 py-2 text-xs bg-white"/>
             <button type="button" id="irtGenerateBtn" class="btn-ghost w-full !py-2 !px-4 !min-h-[36px] !text-xs bg-white">${t.irtGenerateBtn}</button>
           </div>
 
@@ -543,7 +551,13 @@ export function mountDreamModalProTools({
       const dialogue = res.data.dialogue;
       dream.gestaltDialogue = dialogue;
       dream.gestaltTasterUnlocked = true;
-      onDreamPatched?.(dream.id, { gestaltDialogue: dialogue, gestaltTasterUnlocked: true });
+      const patch = { gestaltDialogue: dialogue, gestaltTasterUnlocked: true };
+      if (!Boolean(getIsPro && getIsPro()) && Boolean(getCanClaimFreeFirstPass && getCanClaimFreeFirstPass())) {
+        dream.irtTasterUnlocked = true;
+        patch.irtTasterUnlocked = true;
+        onUserProfilePatched?.({ freeFirstDreamTasterGranted: true });
+      }
+      onDreamPatched?.(dream.id, patch);
       renderGestaltDialogue(dialogue);
     } catch (err) {
       showToast(err.message || 'Error starting Gestalt dialogue', 'error');
@@ -575,7 +589,13 @@ export function mountDreamModalProTools({
       const dialogue = res.data.dialogue;
       dream.gestaltDialogue = dialogue;
       dream.gestaltTasterUnlocked = true;
-      onDreamPatched?.(dream.id, { gestaltDialogue: dialogue, gestaltTasterUnlocked: true });
+      const patch = { gestaltDialogue: dialogue, gestaltTasterUnlocked: true };
+      if (!Boolean(getIsPro && getIsPro()) && Boolean(getCanClaimFreeFirstPass && getCanClaimFreeFirstPass())) {
+        dream.irtTasterUnlocked = true;
+        patch.irtTasterUnlocked = true;
+        onUserProfilePatched?.({ freeFirstDreamTasterGranted: true });
+      }
+      onDreamPatched?.(dream.id, patch);
       renderGestaltDialogue(dialogue);
     } catch (err) {
       showToast(err.message || 'Error sending reply', 'error');
@@ -607,7 +627,14 @@ export function mountDreamModalProTools({
       const res = await fn({ dreamId: dream.id, customDirection: dirInp.value.trim() });
       const irtScript = res.data.irtScript;
       dream.irtScript = irtScript;
-      onDreamPatched?.(dream.id, { irtScript });
+      dream.irtTasterUnlocked = true;
+      const patch = { irtScript, irtTasterUnlocked: true };
+      if (!Boolean(getIsPro && getIsPro()) && Boolean(getCanClaimFreeFirstPass && getCanClaimFreeFirstPass())) {
+        dream.gestaltTasterUnlocked = true;
+        patch.gestaltTasterUnlocked = true;
+        onUserProfilePatched?.({ freeFirstDreamTasterGranted: true });
+      }
+      onDreamPatched?.(dream.id, patch);
       renderIrtCard(irtScript);
     } catch (err) {
       showToast(err.message || 'Error generating IRT script', 'error');
@@ -650,13 +677,26 @@ export function mountDreamModalProTools({
   return {
     syncForDream(dream) {
       const proActive = Boolean(getIsPro && getIsPro());
-      const gestaltAllowed = proActive || Boolean(dream?.gestaltTasterUnlocked) || ((window.LucidRetention?.getGestaltCredits?.() || 0) > 0);
+      const freeFirstPassAvailable = Boolean(!proActive && getCanClaimFreeFirstPass && getCanClaimFreeFirstPass());
+      const gestaltAllowed =
+        proActive ||
+        Boolean(dream?.gestaltTasterUnlocked) ||
+        freeFirstPassAvailable ||
+        ((window.LucidRetention?.getGestaltCredits?.() || 0) > 0);
+      const irtAllowed =
+        proActive ||
+        Boolean(dream?.irtTasterUnlocked) ||
+        freeFirstPassAvailable;
+
       // Inside native iOS/Android wrapper, hide locked Pro upsell cards completely for non-Pro accounts (Apple Guideline 3.1.1)
-      proWrap.classList.toggle('hidden', IS_NATIVE_CAP() && !gestaltAllowed);
+      proWrap.classList.toggle('hidden', IS_NATIVE_CAP() && !gestaltAllowed && !irtAllowed);
       proWrap.querySelector('#gestaltLockedBox').classList.toggle('hidden', gestaltAllowed || IS_NATIVE_CAP());
       proWrap.querySelector('#gestaltInteractiveBox').classList.toggle('hidden', !gestaltAllowed);
-      proWrap.querySelector('#irtLockedBox').classList.toggle('hidden', proActive || IS_NATIVE_CAP());
-      proWrap.querySelector('#irtInteractiveBox').classList.toggle('hidden', !proActive);
+      proWrap.querySelector('#gestaltFreeTasterChip')?.classList.toggle('hidden', proActive || !gestaltAllowed);
+
+      proWrap.querySelector('#irtLockedBox').classList.toggle('hidden', irtAllowed || IS_NATIVE_CAP());
+      proWrap.querySelector('#irtInteractiveBox').classList.toggle('hidden', !irtAllowed);
+      proWrap.querySelector('#irtFreeTasterChip')?.classList.toggle('hidden', proActive || !irtAllowed);
 
       // Waking context badges
       const wc = dream?.wakingContext;
@@ -685,7 +725,7 @@ export function mountDreamModalProTools({
         proWrap.querySelector('#gestaltSymbolInput').value = '';
         renderGestaltDialogue(dream?.gestaltDialogue || null);
       }
-      if (proActive) {
+      if (irtAllowed) {
         proWrap.querySelector('#irtDirectionInput').value = '';
         renderIrtCard(dream?.irtScript || null);
       }

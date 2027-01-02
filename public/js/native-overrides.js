@@ -1,4 +1,14 @@
-// Native App Overrides for DreamCoach — Lucid Dawn (Android & iOS Capacitor)
+// Native App Overrides & Early Anti-Flash Theme Init for DreamCoach — Lucid Dawn / Chamber Noir
+(function applyEarlyDreamTheme() {
+  try {
+    const saved = localStorage.getItem('dc_theme_pref');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  } catch (_) {}
+})();
+
 // Enforces Apple App Store Guidelines 3.1.1, 4.8, 2.1(a) (iPadOS WKWebView Voice Dictation),
 // & 5.1.2(i) (Explicit In-App Third-Party AI Consent) as well as Google Play Payments Policy.
 (function () {

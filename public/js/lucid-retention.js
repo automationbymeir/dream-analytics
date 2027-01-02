@@ -6,7 +6,7 @@ import { app, auth, db, fns } from '/js/firebase-config.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js';
 import { doc, onSnapshot, collection, query, where, limit, getDocs } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-functions.js';
-import { showToast, escapeHTML } from '/js/ui-shell.js?v=16';
+import { showToast, escapeHTML } from '/js/ui-shell.js?v=17';
 
 const IS_HE = document.documentElement.lang === 'he' || location.pathname.startsWith('/he');
 const PLAY_STORE_REVIEW_URL = 'https://play.google.com/store/apps/details?id=com.automationbymeir.dreamanalytics';

@@ -17,6 +17,7 @@ const fs = require("fs");
 const path = require("path");
 const os = require("os");
 const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
+const { postGeminiGenerateContent } = require("./services/geminiClient");
 
 const db = admin.firestore();
 
@@ -229,8 +230,9 @@ async function renderVideo(composition, inputProps) {
   //   of output and decodes at most 1 Veo clip → completes in ~100-200s.
   // FreudJungVideo (1350 frames, image-based):    200 fpl → 7  Lambdas, safe.
   // DreamFact/Promo (540 frames, static image):   180 fpl → 3  Lambdas, safe.
-  const totalFrames = inputProps?.scenes?.length ? 1800 : (inputProps?.insights?.length ? 1350 : 540);
-  const framesPerLambda = inputProps?.scenes?.length ? 150   // illustration — Veo clips
+  const isPersonal = composition === "DreamPersonalVideo" || composition === "DreamPersonalVideoHe";
+  const framesPerLambda = isPersonal ? 200
+                        : inputProps?.scenes?.length ? 150   // illustration — Veo clips
                         : inputProps?.insights?.length ? 200 // Freud/Jung — image
                         : 180;                               // fact/promo — static
 
@@ -1385,236 +1387,319 @@ exports.dreamFreudJungHE = onSchedule(
 );
 
 // ─────────────────────────────────────────────────────────────────────────────
-// PRO FEATURE: Personal dream video for each submitted dream
+// PRO FEATURE: Coherent 3-Chapter Personal Dream Video (Zero Pexels, Zero Raw Markdown)
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Strip polite AI openers from analysis text so only the real content remains.
- * e.g. "בטח, בשמחה אנתח..." / "Sure, I'd be happy to analyze..." etc.
+ * Strips Markdown tokens, English parentheticals in Hebrew, persona preambles,
+ * and dangling trailing commas so video typography is 100% clean.
  */
-function stripAnalysisOpener(analysis) {
-  const openerPatterns = [
-    /^(בטח|בשמחה|כמובן|אנסה|אשמח|בוודאי)[^.!?\n]*[.!?\n]+/i,
-    /^(Sure|Of course|Certainly|I'd be happy|I will|Let me|I'll)[^.!?\n]*[.!?\n]+/i,
-    /^[^.!?\n]{0,120}(לנתח|לבחון|לפרש|analyze|interpret|examine)[^.!?\n]*[.!?\n]+/i,
+function sanitizeVideoCopy(raw, language = "en") {
+  let s = String(raw || "")
+    .replace(/```[a-z]*\n?|\n?```/gi, " ")
+    .replace(/#{1,6}\s*/g, "")
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/\*(.+?)\*/g, "$1")
+    .replace(/[*_`~]/g, "")
+    .replace(/^\s*[-•]\s+/gm, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (language === "he") {
+    // Strip English clinical parentheticals such as "(Jungian Analysis)" or "(Self)"
+    s = s.replace(/\s*\([A-Za-z][A-Za-z0-9\s/&'-]{1,45}\)/g, "");
+  }
+
+  const preamblePatterns = [
+    /^(שלום לך[,!\s]*|תודה ששיתפת[^.!?]*[.!?]\s*|כפסיכולוג[^.!?]*[.!?]\s*|כמאמן[^.!?]*[.!?]\s*|אני ניגש לחלום[^.!?]*[.!?]\s*|להלן הניתוח[^:.!?]*[:.!?]\s*)+/i,
+    /^(hello[,!\s]*|thank you for sharing[^.!?]*[.!?]\s*|as a [^.!?]*(analyst|psychologist|coach)[^.!?]*[.!?]\s*|i approach your dream[^.!?]*[.!?]\s*|here is the [^.!?]*[:.!?]\s*)+/i,
   ];
-  let stripped = analysis.trim();
-  for (const re of openerPatterns) {
-    stripped = stripped.replace(re, "").trim();
+  for (const re of preamblePatterns) {
+    s = s.replace(re, "").trim();
   }
-  // If nothing was stripped yet and the first sentence is < 80 chars, skip it
-  if (stripped === analysis.trim()) {
-    const firstDot = stripped.search(/[.!?\n]/);
-    if (firstDot > 0 && firstDot < 100) {
-      stripped = stripped.slice(firstDot + 1).trim();
-    }
-  }
-  return stripped || analysis.trim();
+
+  // Never leave a sentence hanging on a trailing comma or colon
+  s = s.replace(/[,;:–—]+\s*$/, ".").trim();
+  return s;
+}
+
+function stripAnalysisOpener(analysis, language = "en") {
+  const lines = String(analysis || "")
+    .split(/\r?\n/)
+    .map((l) => sanitizeVideoCopy(l, language))
+    .filter((l) => l.length > 0 && !/^(ניתוח יונגיאני|זווית פרוידיאנית|פרשנויות חלופיות|שאלות להתבוננות|שאלות למחשבה|jungian analysis|freudian|alternative interpretations|reflection questions)$/i.test(l));
+  return lines.join(" ").trim();
 }
 
 /**
- * Call Vertex AI (Gemini) via service-account ADC — works in Cloud Functions
- * without any API key, using the project's default service account.
+ * Generates a bespoke fine-art dream scene illustration via gemini-2.5-flash-image
+ * (with automatic Vertex AI failover) and uploads it to Firebase Storage.
  */
-async function callVertexGemini(prompt, maxOutputTokens = 300, temperature = 0.75) {
-  const VERTEX_MODELS = ["gemini-2.0-flash-001", "gemini-1.5-flash-002"];
-  const body = {
-    contents: [{ parts: [{ text: prompt }] }],
-    generationConfig: { maxOutputTokens, temperature },
-  };
-  for (const modelId of VERTEX_MODELS) {
-    try {
-      const endpoint = `https://${VERTEX_REGION}-aiplatform.googleapis.com/v1/projects/${GCP_PROJECT}/locations/${VERTEX_REGION}/publishers/google/models/${modelId}:generateContent`;
-      const token = await getVertexToken();
-      const res = await axios.post(endpoint, body, {
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        timeout: 30000,
-      });
-      const text = res.data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-      if (text) return text;
-    } catch (err) {
-      logger.warn(`[personalVideo] Vertex ${modelId} failed: ${err.message?.slice(0, 80)}`);
-    }
+async function generatePersonalSceneIllustration({ scenePrompt, userId, dreamId, sceneIndex }) {
+  const noTextGuard =
+    "Purely visual fine-art medium-format photograph in soft morning daylight, architectural surrealism, natural physical textures, calm atmospheric depth. Strictly NO text, NO words, NO letters or characters in any language, NO speech bubbles, NO thought bubbles, NO comic overlays, NO signs, NO watermarks, NO neon purple.";
+  const fullPrompt = `${scenePrompt}. ${noTextGuard}`;
+
+  try {
+    const imgRes = await postGeminiGenerateContent({
+      modelKind: "image",
+      payload: {
+        contents: [{ role: "user", parts: [{ text: fullPrompt }] }],
+        generationConfig: { responseModalities: ["IMAGE"] },
+        safetySettings: [
+          { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
+          { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
+          { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
+          { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" },
+        ],
+      },
+      timeoutMs: 55000,
+    });
+    const parts = imgRes.data?.candidates?.[0]?.content?.parts || [];
+    const imgPart = parts.find((p) => p.inlineData && p.inlineData.data);
+    if (!imgPart) return "";
+
+    const contentType = imgPart.inlineData.mimeType || "image/jpeg";
+    const ext = contentType.includes("png") ? "png" : "jpg";
+    const buffer = Buffer.from(imgPart.inlineData.data, "base64");
+
+    const bucket = admin.storage().bucket(FIREBASE_STORAGE_BUCKET);
+    const filePath = `dream-video-scenes/${userId || "anon"}/${dreamId}_scene_${sceneIndex}_${Date.now()}.${ext}`;
+    const file = bucket.file(filePath);
+    await file.save(buffer, {
+      metadata: {
+        contentType,
+        cacheControl: "public, max-age=31536000",
+      },
+    });
+    await file.makePublic();
+    return `https://storage.googleapis.com/${bucket.name}/${filePath}`;
+  } catch (err) {
+    logger.warn(`[personalVideo] Scene ${sceneIndex} illustration failed:`, err.message);
+    return "";
   }
-  return null;
 }
 
 /**
- * Ask Gemini (via Vertex ADC) for a punchy analysis headline.
- * Separate call so it can't accidentally pick up polite openers.
+ * Synthesizes a coherent, dream-faithful 3-chapter storyboard + closing psychological reflection
+ * using our active Gemini text model (`postGeminiGenerateContent` -> Gemini 2.5/3 Flash).
  */
-async function generateAnalysisHeadline(analysis, language = "en") {
-  const lang = language === "he" ? "Hebrew" : "English";
-  const clean = stripAnalysisOpener(analysis).substring(0, 1000);
-  const prompt = `You are a Jungian dream analyst writing the closing title card for a short personal dream video.
+async function buildCoherentDreamStoryboard(description, analysis, language = "en") {
+  const isHe = language === "he";
+  const langName = isHe ? "fluent, natural editorial Hebrew" : "fluent, natural editorial English";
+  const cleanDream = String(description || "").trim().substring(0, 1400);
+  const cleanAnalysis = stripAnalysisOpener(analysis, language).substring(0, 2200);
 
-Based on the following dream analysis, write ONE powerful insight sentence (20-35 words) that:
-- Captures the single most meaningful psychological revelation
-- Speaks directly to the dreamer ("you", "your", or in Hebrew: "אתה/ך", "שלך")
-- Sounds poetic and emotionally resonant — NOT like a summary, but like a revelation
-- Does NOT start with "Your dream shows", "The dream suggests" or any generic opener
-- Is written entirely in ${lang}
+  const lensDefaults = isHe
+    ? ["מבט יונגיאני", "מלאכת החלום · פרויד", "התבוננות גשטאלט"]
+    : ["JUNGIAN LENS", "FREUDIAN DREAM-WORK", "GESTALT PERSPECTIVE"];
 
-Analysis:
-"${clean}"
+  const prompt = `You are the narrative director and clinical depth-psychology editor for a personal DreamCoach video.
+Create a deeply coherent 3-chapter visual and psychological storyboard exclusively about THIS user's dream and its interpretation.
 
-Return ONLY the headline sentence. No quotes, no explanation, no extra text.`;
+Dreamer's recorded dream:
+"${cleanDream}"
 
-  const result = await callVertexGemini(prompt, 120, 0.8);
-  if (result) {
-    return result.replace(/^["״"']+|["״"']+$/g, "").trim();
-  }
+Psychological interpretation:
+"${cleanAnalysis}"
 
-  // Fallback: first real sentence from the stripped analysis
-  const fallbackSentence = stripAnalysisOpener(analysis)
-    .split(/[.!?]/)
-    .map(s => s.trim())
-    .find(s => s.length > 30);
-  return fallbackSentence ||
-    (language === "he" ? "החלום שלך נושא מסר עמוק על מסעך הפנימי." : "Your dream carries a profound message about your inner journey.");
-}
-
-/**
- * Parse a dream description into 3 scenes using Gemini.
- * Returns { scenes: [{narration, analysisNote, pexelsQuery}], analysisHeadline }
- */
-async function parseDreamIntoScenes(description, analysis, language = "en") {
-  const lang = language === "he" ? "Hebrew" : "English";
-  const cleanAnalysis = stripAnalysisOpener(analysis);
-
-  const prompt = `You are a creative dream video director.
-Given a user's dream description and its Jungian analysis, extract 3 visual scenes for a short video.
-Each scene should be a specific moment from the dream, with a brief narration and a one-sentence insight from the analysis.
-
-Dream description: "${description.substring(0, 600)}"
-AI Analysis (core content, polite openers already stripped): "${cleanAnalysis.substring(0, 800)}"
-
-Return ONLY a JSON object with this exact structure (no markdown, no extra text):
+Write ALL display fields in ${langName} (except "imagePrompt", which MUST be in vivid English for the fine-art image model).
+Return STRICT JSON matching this exact schema:
 {
+  "dreamTitle": "Evocative, specific 3-6 word title capturing the central image/place of THIS dream (never generic, no quotes)",
   "scenes": [
     {
-      "narration": "COPY 1-2 sentences VERBATIM from the dream description — exact wording, no paraphrasing",
-      "analysisNote": "1 concise sentence linking this scene moment to the Jungian analysis",
-      "pexelsQuery": "3-4 keywords for finding a matching stock video clip (e.g. 'misty forest night fog')"
+      "chapterTitle": "2-4 word title for Act 1 (the opening setting/situation of the dream)",
+      "narration": "1-2 complete, self-contained, grammatical sentences (16-28 words) faithfully recounting Act 1 of the dreamer's story in first person. NEVER cut off mid-sentence or end with a comma.",
+      "lensLabel": "${lensDefaults[0]}",
+      "analysisNote": "1 crystal-clear, jargon-free sentence (14-23 words) explaining what this specific opening moment reveals through a Jungian lens. NO markdown, NO asterisks, NO English terms in parentheses.",
+      "imagePrompt": "English visual prompt (25-40 words) describing this exact Act 1 scene from the dream as a surreal medium-format fine-art photograph in soft morning light, with ZERO text, ZERO letters, ZERO documents with writing, ZERO speech bubbles"
+    },
+    {
+      "chapterTitle": "2-4 word title for Act 2 (the central turning point, obstacle, or surreal shift in the dream)",
+      "narration": "1-2 complete, self-contained, grammatical sentences (16-28 words) faithfully recounting Act 2 of the dreamer's story in first person. NEVER cut off mid-sentence.",
+      "lensLabel": "${lensDefaults[1]}",
+      "analysisNote": "1 crystal-clear, jargon-free sentence (14-23 words) connecting this exact turning point to Freudian latent tension or waking pressure. NO markdown, NO raw headings.",
+      "imagePrompt": "English visual prompt (25-40 words) describing this exact Act 2 moment from the dream metaphorically and visually as a surreal fine-art photograph in soft morning light, ZERO text/letters/writing/speech bubbles"
+    },
+    {
+      "chapterTitle": "2-4 word title for Act 3 (the closing image, search, or emotional climax of the dream)",
+      "narration": "1-2 complete, self-contained, grammatical sentences (16-28 words) faithfully recounting Act 3 of the dreamer's story in first person. Complete sentence ending with a period.",
+      "lensLabel": "${lensDefaults[2]}",
+      "analysisNote": "1 crystal-clear, jargon-free sentence (14-23 words) offering a Gestalt experiential insight specifically about this closing moment in the dream. NO markdown.",
+      "imagePrompt": "English visual prompt (25-40 words) describing this exact Act 3 space/symbol from the dream as a surreal architectural fine-art photograph in calm morning light, ZERO text/letters/speech bubbles"
     }
-  ]
-}
+  ],
+  "analysisHeadline": "1 resonant, deeply specific takeaway sentence (16-26 words) speaking directly to the dreamer ('את/ה' / 'you') that synthesizes the core psychological message of THIS specific dream. NEVER write self-introductions like 'As a Jungian psychologist...' or generic platitudes.",
+  "wakingQuestion": "1 concise, piercing open-ended question (10-18 words) directly connected to this dream for the dreamer to carry into today."
+}`;
 
-CRITICAL RULES:
-- "narration" MUST be an exact verbatim quote from the dream description — do NOT rewrite or summarise
-- Cover the beginning, middle and end of the dream with the 3 scenes
-- All text must be in ${lang}
-- Return exactly 3 scenes`;
-
-  let scenes = null;
   try {
-    const raw = await callVertexGemini(prompt, 700, 0.7);
-    if (raw) {
-      const cleaned = raw.replace(/```json\n?|\n?```/g, "").trim();
-      const parsed = JSON.parse(cleaned);
-      if (Array.isArray(parsed.scenes) && parsed.scenes.length === 3) {
-        scenes = parsed.scenes;
+    const res = await postGeminiGenerateContent({
+      modelKind: "text",
+      payload: {
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: {
+          temperature: 0.45,
+          maxOutputTokens: 4096,
+          responseMimeType: "application/json",
+        },
+      },
+      timeoutMs: 45000,
+    });
+
+    const rawText = res.data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    const cleanedJson = rawText.replace(/```json\n?|\n?```/g, "").trim();
+    const parsed = JSON.parse(cleanedJson);
+
+    if (Array.isArray(parsed.scenes) && parsed.scenes.length >= 3) {
+      const cleanScenes = parsed.scenes.slice(0, 3).map((s, idx) => ({
+        chapterTitle: sanitizeVideoCopy(s.chapterTitle, language),
+        narration: sanitizeVideoCopy(s.narration, language),
+        lensLabel: sanitizeVideoCopy(s.lensLabel || lensDefaults[idx], language),
+        analysisNote: sanitizeVideoCopy(s.analysisNote, language),
+        imagePrompt: String(s.imagePrompt || cleanDream.substring(0, 180)).trim(),
+      }));
+
+      const title = sanitizeVideoCopy(parsed.dreamTitle, language) ||
+        sanitizeVideoCopy(cleanDream.split(/[.!?\n]/)[0], language).substring(0, 48);
+      const headline = sanitizeVideoCopy(parsed.analysisHeadline, language);
+      const wakingQuestion = sanitizeVideoCopy(parsed.wakingQuestion, language);
+
+      if (cleanScenes.every((s) => s.narration.length >= 12 && s.analysisNote.length >= 12) && headline.length >= 15) {
+        return {
+          dreamTitle: title,
+          scenes: cleanScenes,
+          analysisHeadline: headline,
+          wakingQuestion,
+        };
       }
     }
   } catch (err) {
-    logger.warn("[personalVideo] Gemini scene parse failed:", err.message);
+    logger.warn("[personalVideo] Structured storyboard parse warning:", err.message);
   }
 
-  // Fallback: split description at sentence boundaries (not word chunks)
-  if (!scenes) {
-    // Split description into natural sentences / clauses
-    const sentences = description
-      .split(/(?<=[.!?—\n])\s+|(?<=[\u05D0-\u05EA]{3,}[,—])\s+/)
-      .map(s => s.trim())
-      .filter(s => s.length > 10);
-    // Bucket sentences into 3 roughly equal groups
-    const total = sentences.length;
-    const size  = Math.ceil(total / 3);
-    const buckets = [
-      sentences.slice(0, size).join(" "),
-      sentences.slice(size, size * 2).join(" "),
-      sentences.slice(size * 2).join(" "),
-    ].map(b => b || description.substring(0, 140)); // never empty
-    const analysisLines = stripAnalysisOpener(cleanAnalysis)
-      .split(/[.!?]/).map(s => s.trim()).filter(s => s.length > 20);
-    scenes = [0, 1, 2].map(i => ({
-      narration:    buckets[i].substring(0, 200),
-      analysisNote: analysisLines[i] || analysisLines[0] || cleanAnalysis.substring(0, 100),
-      pexelsQuery:  "dream surreal ethereal",
-    }));
+  // Deterministic clean fallback (ONLY complete sentences, stripped of all Markdown & preambles)
+  const dreamSentences = cleanDream
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => sanitizeVideoCopy(s, language))
+    .filter((s) => s.length >= 12);
+
+  while (dreamSentences.length < 3) {
+    dreamSentences.push(sanitizeVideoCopy(cleanDream, language));
   }
+  const perBucket = Math.max(1, Math.ceil(dreamSentences.length / 3));
+  const narrations = [0, 1, 2].map((i) => {
+    const slice = dreamSentences.slice(i * perBucket, (i + 1) * perBucket).join(" ");
+    return sanitizeVideoCopy(slice || dreamSentences[Math.min(i, dreamSentences.length - 1)], language).substring(0, 210);
+  });
 
-  // Always generate the headline via a dedicated call
-  const analysisHeadline = await generateAnalysisHeadline(analysis, language);
+  const cleanInsightSentences = cleanAnalysis
+    .split(/(?<=[.!])\s+/)
+    .map((s) => sanitizeVideoCopy(s, language))
+    .filter(
+      (s) =>
+        s.length >= 28 &&
+        s.length <= 190 &&
+        !s.includes("?") &&
+        !/(כפסיכולוג|כמאמן|ביראת כבוד|להלן הניתוח|תודה ששיתפת|ניגש לחלום|as a jungian|with deep respect)/i.test(s)
+    );
 
-  return { scenes, analysisHeadline };
+  const fallbackNotes = [0, 1, 2].map(
+    (i) =>
+      cleanInsightSentences[i] ||
+      (isHe
+        ? "הרגע הזה בחלום משקף מתח בין הצורך בשליטה לבין תנועה פנימית שמבקשת הכרה."
+        : "This moment reflects the tension between outer control and an inner movement asking for room.")
+  );
+
+  const fallbackHeadline =
+    cleanInsightSentences[3] ||
+    cleanInsightSentences[0] ||
+    (isHe
+      ? "החלום מזמין אותך לעצור לרגע מול המקום שבו הלחץ פוגש את הקול הפנימי האמיתי שלך."
+      : "Your dream invites you to pause where outer pressure meets your authentic inner voice.");
+
+  return {
+    dreamTitle: sanitizeVideoCopy(dreamSentences[0], language).split(/\s+/).slice(0, 6).join(" "),
+    scenes: [0, 1, 2].map((i) => ({
+      chapterTitle: isHe ? `חלק ${i + 1} בחלום` : `Dream Act ${i + 1}`,
+      narration: narrations[i],
+      lensLabel: lensDefaults[i],
+      analysisNote: fallbackNotes[i],
+      imagePrompt: `Surreal fine-art architectural scene evoking: ${narrations[i]}`,
+    })),
+    analysisHeadline: fallbackHeadline,
+    wakingQuestion: "",
+  };
 }
 
 /**
- * Generates a personal dream video for a Pro user after they submit a dream.
- * Called fire-and-forget from analyzeDream in index.js.
- * Saves videoUrl + videoStatus to dreams/{dreamId}.
+ * Generates a coherent 3-chapter personal dream video for a Pro user.
+ * Every chapter illustrates the actual scenes of THIS dream (zero Pexels stock clips,
+ * zero raw Markdown tags, warm bundled Lyria piano & strings score).
  */
 async function generatePersonalDreamVideo({ dreamId, userId, description, analysis, imageUrl, userName, language, dreamDate }) {
   const db = admin.firestore();
   const dreamRef = db.collection("dreams").doc(dreamId);
+  const lang = language === "he" || /[\u0590-\u05FF]/.test(description || "") ? "he" : "en";
 
   try {
-    logger.info(`[personalVideo] Starting for dream ${dreamId}`);
+    logger.info(`[personalVideo] Starting coherent storyboard for dream ${dreamId} (${lang})`);
     await dreamRef.update({ videoStatus: "generating", videoStatusAt: new Date().toISOString() });
 
-    // 1. Parse dream into 3 scenes
-    const parsed = await parseDreamIntoScenes(description, analysis, language);
-    const { scenes: rawScenes, analysisHeadline } = parsed;
+    // 1. Build coherent 3-act dream storyboard + synthesized clinical insights
+    const storyboard = await buildCoherentDreamStoryboard(description, analysis, lang);
 
-    // 2. Generate visuals: scene 1 with Veo (hero), scenes 2-3 with Pexels (cost-effective)
-    const scenes = [];
-    for (let i = 0; i < Math.min(rawScenes.length, 3); i++) {
-      const s = rawScenes[i];
-      let videoUrl = "";
-
-      if (i === 0) {
-        // Hero scene: Veo 3.1 in calm Lucid Dawn surreal daylight aesthetic (zero purple neon)
-        const veoPrompt = `Calm surreal fine-art dreamscape at early morning dawn light inspired by: "${s.pexelsQuery || s.narration.substring(0, 60)}". Soft alabaster morning mist, serene architectural stillness, reflective water, translucent glass and natural stone textures, gentle warm horizon light, museum-grade 35mm cinematography. No humans, no faces, no figures, no neon purple, no text. 9:16 vertical.`;
-        videoUrl = await generateSceneWithVeo3(veoPrompt) || "";
-      }
-
-      if (!videoUrl) {
-        // Scenes 2-3 (and fallback for scene 1): free Pexels stock in calm dawn palette
-        const clips = await fetchPexelsClips([s.pexelsQuery, "morning mist calm ocean light architecture"], 1);
-        videoUrl = clips[0]?.url || "";
-      }
-
-      scenes.push({ narration: s.narration, analysisNote: s.analysisNote, videoUrl });
-    }
-
-    // 3. Generate audio
-    const audioUrl = await generateDreamAudio(
-      description.substring(0, 60),
-      language,
-      "personal"
+    // 2. Generate bespoke fine-art illustrations for each dream chapter in parallel
+    // Act 1 uses the dream's hero illustration if present (or generates a dedicated Act 1 plate);
+    // Acts 2 & 3 always get their own dedicated dream-scene illustrations so all 3 acts visually tell the dream!
+    const sceneImages = await Promise.all(
+      storyboard.scenes.map(async (scene, idx) => {
+        if (idx === 0 && imageUrl) {
+          return imageUrl;
+        }
+        const generatedUrl = await generatePersonalSceneIllustration({
+          scenePrompt: scene.imagePrompt,
+          userId,
+          dreamId,
+          sceneIndex: idx + 1,
+        });
+        return generatedUrl || imageUrl || "";
+      })
     );
 
-    // 4. Format date
-    const dateLabel = language === "he"
+    const heroCoverUrl = imageUrl || sceneImages[0] || "";
+    const scenes = storyboard.scenes.map((s, idx) => ({
+      chapterTitle: s.chapterTitle,
+      narration: s.narration,
+      lensLabel: s.lensLabel,
+      analysisNote: s.analysisNote,
+      imageUrl: sceneImages[idx] || heroCoverUrl,
+      videoUrl: "",
+    }));
+
+    // 3. Format date cleanly in dreamer's language
+    const dateLabel = lang === "he"
       ? new Date(dreamDate || Date.now()).toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric" })
       : new Date(dreamDate || Date.now()).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 
-    // 5. Render with Remotion Lambda
-    const composition = language === "he" ? "DreamPersonalVideoHe" : "DreamPersonalVideo";
+    // 4. Render with Remotion Lambda (bundled warm Lyria morning soundtrack plays automatically)
+    const composition = lang === "he" ? "DreamPersonalVideoHe" : "DreamPersonalVideo";
     const videoUrl = await renderVideo(composition, {
-      dreamTitle:       description.substring(0, 50).trim() + (description.length > 50 ? "…" : ""),
-      dreamDate:        dateLabel,
-      userName:         (userName || (language === "he" ? "החולם" : "Dreamer")).split(" ")[0],
+      dreamTitle: storyboard.dreamTitle,
+      dreamDate: dateLabel,
+      userName: (userName || (lang === "he" ? "החולם/ת" : "Dreamer")).split(" ")[0],
       scenes,
-      analysisHeadline,
-      dreamImageUrl:    imageUrl || "",
-      audioUrl,
-      language,
-      ctaUrl:           language === "he" ? "dream-analytics.com/he" : "dream-analytics.com",
+      analysisHeadline: storyboard.analysisHeadline,
+      wakingQuestion: storyboard.wakingQuestion || "",
+      dreamImageUrl: heroCoverUrl,
+      audioUrl: "",
+      language: lang,
+      ctaUrl: lang === "he" ? "dream-analytics.com/he" : "dream-analytics.com",
     });
 
-    // 6. Save to Firestore
+    // 5. Save to Firestore
     await dreamRef.update({
       videoUrl,
       videoStatus: "ready",
@@ -1622,7 +1707,6 @@ async function generatePersonalDreamVideo({ dreamId, userId, description, analys
     });
     logger.info(`[personalVideo] ✅ Done for dream ${dreamId}: ${videoUrl}`);
     return videoUrl;
-
   } catch (err) {
     logger.error(`[personalVideo] ❌ Failed for dream ${dreamId}:`, err.message);
     await dreamRef.update({ videoStatus: "error", videoError: err.message }).catch(() => {});
@@ -1630,8 +1714,9 @@ async function generatePersonalDreamVideo({ dreamId, userId, description, analys
   }
 }
 
-// Export for use from index.js
+// Export for use from index.js & testing
 exports.generatePersonalDreamVideo = generatePersonalDreamVideo;
+exports.buildCoherentDreamStoryboard = buildCoherentDreamStoryboard;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // PRO FEATURE: Monthly dream recap video

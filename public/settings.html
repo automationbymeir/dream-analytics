@@ -56,7 +56,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/css/tailwind.min.css?v=13"/>
-  <link rel="stylesheet" href="/css/dreamcoach.css?v=12"/>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=13"/>
   <link rel="expect" href="#main-content" blocking="render"/>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
@@ -311,7 +311,7 @@
   <script type="module">
     import { db, fns } from '/js/firebase-config.js';
     import { initAuthGuard, isPro } from '/js/auth.js';
-    import { showToast, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=16';
+    import { showToast, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=17';
     import {
       doc, getDoc, updateDoc, getDocs, collection,
       query, where, deleteDoc, getCountFromServer
@@ -387,9 +387,12 @@
         const isLifetime = String(userData.subscriptionId || '').startsWith('coupon:') && !userData.subscriptionExpiry;
         document.getElementById('planBadge').innerHTML =
           '<span class="px-3 py-1 rounded-full bg-[#2E466E]/12 border border-[#2E466E]/40 text-[#2E466E] text-xs font-bold uppercase tracking-wider">' + (isLifetime ? 'PRO LIFETIME' : 'PRO') + '</span>';
+        const activeMoneyEn = userData.subscriptionAmount
+          ? (userData.subscriptionCurrency === 'ILS' ? `₪${userData.subscriptionAmount.replace(/\.00$/, '')}` : `$${userData.subscriptionAmount.replace(/\.00$/, '')}`)
+          : (userData.subscriptionStatus === 'pro_yearly' ? '$79' : '$9.99');
         document.getElementById('planName').textContent = isLifetime
           ? 'DreamCoach Pro — Lifetime Access'
-          : (userData.subscriptionStatus === 'pro_yearly' ? 'Architect — Yearly ($192/yr)' : 'Voyager — Monthly ($20/mo)');
+          : (userData.subscriptionStatus === 'pro_yearly' ? `Architect — Yearly (${activeMoneyEn}/yr)` : `Voyager — Monthly (${activeMoneyEn}/mo)`);
         document.getElementById('planDetail').textContent = 'Unlimited dream interpretations, cinematic reels & longitudinal pattern lab.';
         document.getElementById('proPanel').classList.remove('hidden');
         document.getElementById('freeUsagePanel').classList.add('hidden');
@@ -574,7 +577,7 @@
       }
     });
   </script>
-  <script src="/js/native-overrides.js?v=14"></script>
+  <script src="/js/native-overrides.js?v=15"></script>
   <script type="module" src="/js/lucid-retention.js?v=7"></script>
 </body>
 </html>

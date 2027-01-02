@@ -15,7 +15,7 @@ Open https://www.dream-analytics.com/ (or https://www.dream-analytics.com/he/ in
 
 ### What is included in the Free plan vs. DreamCoach Pro?
 - **Free Plan ($0/month):** 3 complete dream reflections every calendar month, bespoke dream illustrations, up to 2 follow-up dialogue questions per dream, Google Calendar morning recall reminders, and full archive access.
-- **Pro Plan ($20.00/month or $192.00/year — $16/month):** Unlimited monthly dream reflections, unlimited follow-up dialogue, Multi-Dream Pattern Map across up to 50 dreams, `.docx` manuscript import and formatted `.doc` export, email summaries, downloadable PDF receipts, and 9:16 cinematic dream videos.
+- **Pro Plan ($9.99/month or $79.00/year — $6.58/month · 35 ₪/month or 288 ₪/year in Israel):** Unlimited monthly dream reflections, unlimited follow-up dialogue, Multi-Dream Pattern Map across up to 50 dreams, `.docx` manuscript import and formatted `.doc` export, email summaries, downloadable PDF receipts, and coherent 3-chapter 9:16 personal dream videos.
 
 ### Are recorded dreams private?
 Yes. Dream entries are stored in an authenticated, user-scoped cloud database protected by strict per-user access rules. Dreams are never published publicly or shared with other users. Users can export their journal or delete their account and entries at any time from Settings.

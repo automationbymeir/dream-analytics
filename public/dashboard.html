@@ -57,7 +57,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/css/tailwind.min.css?v=13"/>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="/css/dreamcoach.css?v=12"/>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=13"/>
   <link rel="expect" href="#main-content" blocking="render"/>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
@@ -275,9 +275,9 @@
       <section id="modalFollowUpSection" class="border-t border-[#111420]/10 pt-6 space-y-3">
         <h3 class="font-mono-meta text-[#2B5C6B] m-0">CONTINUE REFLECTION</h3>
         <div id="modalFollowUps" class="flex flex-col gap-2.5 max-h-[280px] overflow-y-auto pr-1"></div>
-        <div class="flex flex-col sm:flex-row gap-2.5">
+        <div class="flex flex-col sm:flex-row gap-2.5 min-w-0">
           <label for="followUpInput" class="visually-hidden">Ask a follow-up question</label>
-          <input type="text" id="followUpInput" dir="auto" class="flex-1 input-dream rounded-xl px-4 py-2.5 text-sm" placeholder="Ask about a specific symbol, figure, or feeling…"/>
+          <input type="text" id="followUpInput" dir="ltr" class="flex-1 min-w-0 input-dream rounded-xl px-4 py-2.5 text-sm" placeholder="Ask about a specific symbol, figure, or feeling…"/>
           <button type="button" id="followUpBtn" onclick="askFollowUp()" class="btn-gold !py-2.5 !px-5 !text-sm shrink-0">Send</button>
         </div>
       </section>
@@ -328,9 +328,9 @@
   <script type="module">
     import { db, fns } from '/js/firebase-config.js';
     import { initAuthGuard, isPro, getUserData } from '/js/auth.js';
-    import { showToast, formatAnalysisHTML, escapeHTML, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=16';
+    import { showToast, formatAnalysisHTML, escapeHTML, enhanceDialogLightDismiss } from '/js/ui-shell.js?v=17';
     import { mountDreamModalProTools } from '/js/pro-suite.js?v=14';
-    import { openDreamShareCardModal } from '/js/dream-share-card.js?v=12';
+    import { openDreamShareCardModal } from '/js/dream-share-card.js?v=13';
     import {
       collection, query, where, orderBy, limit,
       startAfter, getDocs, getCountFromServer
@@ -356,10 +356,14 @@
       escapeHTML,
       isHe: false,
       getIsPro: () => Boolean(currentUserProfile && isPro(currentUserProfile)),
+      getCanClaimFreeFirstPass: () => Boolean(currentUserProfile && !currentUserProfile.freeFirstDreamTasterGranted),
       getCurrentDream: () => currentDream,
       onDreamPatched: (dreamId, patch) => {
         const prev = loadedDreamsById.get(dreamId);
         if (prev) Object.assign(prev, patch);
+      },
+      onUserProfilePatched: (patch) => {
+        if (currentUserProfile) Object.assign(currentUserProfile, patch);
       }
     });
     enhanceDialogLightDismiss(modal);

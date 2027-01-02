@@ -74,19 +74,29 @@ async function enforceRateLimit(bucketKey, maxHits, windowSeconds) {
   });
 }
 
-// ─── Jungian Prompts ──────────────────────────────────────────────────────────
-const JUNGIAN_PROMPT = `You are a professional Jungian dream analyst and personal development coach.
-Analyze the user's dream, identifying symbols and archetypes from a Jungian perspective.
-Provide insights about what the dream might reveal about the dreamer's unconscious mind,
-current life situation, or psychological state. Be warm, insightful, and helpful.`;
+// ─── Depth-Psychology Prompts (Zero Persona Preamble, Zero Mixed-Language Headers) ───
+const JUNGIAN_PROMPT = `Analyze the user's dream through analytical psychology (Carl Jung), Freudian dream-work (manifest vs. latent tension and day-residue), and Gestalt experiential inquiry.
+Focus concretely on the specific places, actions, shifts, figures, and waking emotion in THIS dream rather than generic dream-dictionary clichés.
 
-const ALT_PROMPT = `Also provide alternative interpretations using Freudian and Gestalt frameworks.
-Then generate three deep, open-ended reflection questions based on the analysis.
+STRICT EDITORIAL & TONE RULES:
+1. NO greetings, NO "thank you for sharing", NO self-introductions ("As a Jungian psychologist and coach..."), NO dramatic reverence ("I approach your dream with deep respect"), and NO meta-prefaces ("Here is an in-depth analysis of your dream" or "The dream you described is rich in archetypal symbols").
+2. Begin line 1 IMMEDIATELY with the first section heading, followed directly by a concrete, grounded observation about the central scene or tension of this specific dream.
+3. Write naturally, warmly, and clearly like an experienced human clinician—avoid stiff academic jargon and avoid repeating English terms in parentheses when writing in Hebrew.`;
 
-Structure your full response with clearly labeled sections:
+const ALT_PROMPT_EN = `Structure your entire response using ONLY these three bold section headings:
 **Jungian Analysis**
-**Alternative Interpretations (Freudian & Gestalt)**
-**Reflection Questions**`;
+**Freudian & Gestalt Perspectives**
+**Reflection Questions**
+
+Under **Reflection Questions**, write 3 concise, specific, open-ended questions tailored to the exact dilemma or emotion in this dream.`;
+
+const ALT_PROMPT_HE = `כתוב את כל הפירוש בעברית טבעית, רהוטה ונגישה (ללא מונחים באנגלית בסוגריים כמו "(Jungian Analysis)" או "(Persona)", ללא פתיחי נימוס כגון "שלום לך" או "כפסיכולוג יונגיאני", וללא משפט מקדים לפני הכותרת הראשונה).
+חלק את התשובה אך ורק לשלוש הכותרות הבאות:
+**ניתוח יונגיאני**
+**זווית פרוידיאנית וגשטאלט**
+**שאלות להתבוננות**
+
+תחת **שאלות להתבוננות**, כתוב 3 שאלות קצרות, מדויקות ופתוחות שמחברות את הרגע המרכזי בחלום לחיי היומיום של החולם/ת.`;
 
 // ─── Email ────────────────────────────────────────────────────────────────────
 
@@ -420,13 +430,18 @@ async function getGCPAccessToken() {
 }
 
 async function generateDreamImageBuffer(description) {
-  const cleanDesc = String(description || '').trim().substring(0, 420);
+  const cleanDesc = String(description || '')
+    .replace(/(מדבר(?:ת|ים|ות)?|אומר(?:ת|ים|ות)?|צועק(?:ת|ים|ות)?|כתוב|פתק|טופס|אותיות|מילים|שלט|speaking|talking|saying|written|letter|sign)/gi, '')
+    .trim()
+    .substring(0, 420);
+  const noTextGuard =
+    'Purely visual photographic scene without any graphic or comic overlays: strictly NO speech bubbles, NO thought bubbles, NO comic dialogue balloons, NO subtitles, NO captions, NO signs, NO documents with writing, NO text, NO words, NO letters or characters in any language, NO watermarks, NO neon. Convey any interaction purely through posture, gaze, light, and surreal atmosphere.';
   const prompts = [
     `Fine-art editorial photograph on medium-format film in soft morning daylight, inspired by architectural surrealism. ` +
     `Dream scene and emotional atmosphere: ${cleanDesc}. ` +
-    `Natural physical textures, calm atmospheric depth, subtle light reflection, museum-grade composition. No text, no words, no letters, no watermarks, no neon.`,
+    `Natural physical textures, calm atmospheric depth, subtle light reflection, museum-grade composition. ${noTextGuard}`,
     `Fine-art editorial architectural photograph on medium-format film in soft morning mist, symbolic surreal dreamscape evoking the mood of: ${cleanDesc.substring(0, 180)}. ` +
-    `Calm gallery aesthetic, natural stone, light, and shadow. No text, no people, no violence.`
+    `Calm gallery aesthetic, natural stone, light, and shadow. ${noTextGuard} No people, no violence.`
   ];
 
   for (const prompt of prompts) {
@@ -641,7 +656,7 @@ exports.analyzeDream = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10, memory:
   // Run Gemini Psychological Text Analysis AND Fine-Art Dream Image Generation IN PARALLEL
   // so Gen 2 Cloud Run never throttles CPU before the image finishes, with zero extra latency!
   const isHebrew = /[\u0590-\u05FF]/.test(description) || (cleanWakingContext && /[\u0590-\u05FF]/.test((cleanWakingContext.tags || []).join(' ') + ' ' + (cleanWakingContext.note || '')));
-  const langInstruction = isHebrew ? "\n\nIMPORTANT: You must output your ENTIRE analysis in fluent, native Hebrew. Ensure the layout and formatting is suitable for Hebrew readers (RTL)." : "";
+  const structurePrompt = isHebrew ? ALT_PROMPT_HE : ALT_PROMPT_EN;
   let wakingBlock = '';
   if (cleanWakingContext) {
     const parts = [];
@@ -651,7 +666,7 @@ exports.analyzeDream = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10, memory:
     if (cleanWakingContext.note) parts.push(`Waking context note: ${cleanWakingContext.note}`);
     wakingBlock = `\n\nDay-Residue & Waking Context provided by the dreamer (weave this gently and specifically into your Jungian, Freudian day-residue, and Gestalt sections):\n${parts.join('\n')}`;
   }
-  const prompt = `${JUNGIAN_PROMPT}\n\n${ALT_PROMPT}${langInstruction}${wakingBlock}\n\nDream to analyze:\n"${description.trim()}"`;
+  const prompt = `${JUNGIAN_PROMPT}\n\n${structurePrompt}${wakingBlock}\n\nDream to analyze:\n"${description.trim()}"`;
 
   let analysis;
   let generatedImgObj = null;
@@ -681,6 +696,9 @@ exports.analyzeDream = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10, memory:
     }
   }
 
+  // Grant automatic 1st-dream complimentary Live Gestalt Dialogue + Clinical IRT Bedtime Card pass to free users
+  const grantFirstDreamTaster = !isPro && !user.freeFirstDreamTasterGranted;
+
   // Save dream with imageUrl already attached!
   const dreamDocData = {
     userId: uid,
@@ -691,6 +709,10 @@ exports.analyzeDream = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10, memory:
     analysis,
     timestamp: admin.firestore.FieldValue.serverTimestamp()
   };
+  if (grantFirstDreamTaster) {
+    dreamDocData.gestaltTasterUnlocked = true;
+    dreamDocData.irtTasterUnlocked = true;
+  }
   if (imageUrl) {
     dreamDocData.imageUrl = imageUrl;
   }
@@ -699,11 +721,13 @@ exports.analyzeDream = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 10, memory:
   }
   await dreamRef.set(dreamDocData);
 
-  if (consumeBonusReading) {
-    await userRef.update({ bonusReadings: admin.firestore.FieldValue.increment(-1) });
-  } else {
-    await userRef.update({ monthlyUsage: admin.firestore.FieldValue.increment(1) });
+  const userUpdatePayload = consumeBonusReading
+    ? { bonusReadings: admin.firestore.FieldValue.increment(-1) }
+    : { monthlyUsage: admin.firestore.FieldValue.increment(1) };
+  if (grantFirstDreamTaster) {
+    userUpdatePayload.freeFirstDreamTasterGranted = true;
   }
+  await userRef.update(userUpdatePayload);
 
   let rewardSummary = null;
   try {
@@ -892,11 +916,26 @@ exports.verifyPayPalSubscription = onCall({ cors: ALLOWED_ORIGINS, maxInstances:
       throw new HttpsError('failed-precondition', `Subscription status is ${sub.status}, not ACTIVE.`);
     }
 
+    const PAYPAL_KNOWN_PLANS = {
+      'P-9W63304332985464TNM4OS4I': { planType: 'monthly', amount: '35.00', currency: 'ILS' },
+      'P-8T377774265478641NM4OS4I': { planType: 'yearly', amount: '288.00', currency: 'ILS' },
+      'P-6Y517183BU361102TNM4OS4A': { planType: 'monthly', amount: '9.99', currency: 'USD' },
+      'P-4EM664107D664222LNM4OS4A': { planType: 'yearly', amount: '79.00', currency: 'USD' },
+      'P-1GD73035X2279093SNHNJPZA': { planType: 'monthly', amount: '20.00', currency: 'USD' },
+      'P-53V92962U66334250NHNJPZA': { planType: 'yearly', amount: '192.00', currency: 'USD' }
+    };
+
+    const planSpec = PAYPAL_KNOWN_PLANS[sub.plan_id] || null;
+    const effectivePlanType = planSpec?.planType || (planType === 'yearly' ? 'yearly' : 'monthly');
+    const lastPaymentAmt = sub.billing_info?.last_payment?.amount;
+    const amountPaid = String(lastPaymentAmt?.value || planSpec?.amount || (effectivePlanType === 'yearly' ? '79.00' : '9.99'));
+    const currencyCode = String(lastPaymentAmt?.currency_code || planSpec?.currency || 'USD').toUpperCase();
+
     const expiry = new Date();
-    if (planType === 'yearly') expiry.setFullYear(expiry.getFullYear() + 1);
+    if (effectivePlanType === 'yearly') expiry.setFullYear(expiry.getFullYear() + 1);
     else { expiry.setMonth(expiry.getMonth() + 1); expiry.setDate(expiry.getDate() + 2); }
 
-    const status = planType === 'yearly' ? 'pro_yearly' : 'pro_monthly';
+    const status = effectivePlanType === 'yearly' ? 'pro_yearly' : 'pro_monthly';
     
     // Check previous status to send welcome email only on first upgrade
     const userSnap = await db.doc(`users/${uid}`).get();
@@ -906,9 +945,12 @@ exports.verifyPayPalSubscription = onCall({ cors: ALLOWED_ORIGINS, maxInstances:
       wasFree = u.subscriptionStatus === 'free' || !u.subscriptionStatus;
     }
 
-      await db.doc(`users/${uid}`).update({
+    await db.doc(`users/${uid}`).update({
       subscriptionStatus: status,
       subscriptionId,
+      subscriptionPlanId: sub.plan_id || '',
+      subscriptionAmount: amountPaid,
+      subscriptionCurrency: currencyCode,
       subscriptionExpiry: admin.firestore.Timestamp.fromDate(expiry),
       ...(wasFree ? {
         lastInitialReceiptSubId: subscriptionId,
@@ -917,10 +959,8 @@ exports.verifyPayPalSubscription = onCall({ cors: ALLOWED_ORIGINS, maxInstances:
     });
 
     const userDataNow = userSnap.exists ? userSnap.data() : {};
-    const amountPaid = planType === 'yearly' ? '192.00' : '20.00';
-    const currencyCode = 'USD';
     const userName = userDataNow.displayName || request.auth.token.name || (request.auth.token.email || '').split('@')[0] || 'Member';
-    const isHebrew = userDataNow.language === 'he';
+    const isHebrew = userDataNow.language === 'he' || currencyCode === 'ILS';
 
     // Issue official SUMIT tax receipt (קבלה — עוסק פטור under DreamCoach brand) on first activation
     let sumitReceipt = null;
@@ -962,10 +1002,11 @@ exports.verifyPayPalSubscription = onCall({ cors: ALLOWED_ORIGINS, maxInstances:
     }, { merge: true });
 
     if (wasFree && request.auth.token.email) {
-      const priceLabel = planType === 'yearly'
-        ? (isHebrew ? '$192.00 לשנה' : '$192.00 / year')
-        : (isHebrew ? '$20.00 לחודש' : '$20.00 / month');
-      const planLabel = planType === 'yearly'
+      const formattedMoney = currencyCode === 'ILS' ? `${amountPaid} ₪` : `$${amountPaid}`;
+      const priceLabel = effectivePlanType === 'yearly'
+        ? (isHebrew ? `${formattedMoney} לשנה` : `${formattedMoney} / year`)
+        : (isHebrew ? `${formattedMoney} לחודש` : `${formattedMoney} / month`);
+      const planLabel = effectivePlanType === 'yearly'
         ? (isHebrew ? 'DreamCoach Pro (שנתי)' : 'DreamCoach Pro (Annual)')
         : (isHebrew ? 'DreamCoach Pro (חודשי)' : 'DreamCoach Pro (Monthly)');
       const dateLabel = new Date().toLocaleDateString(isHebrew ? 'he-IL' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
@@ -1175,7 +1216,12 @@ exports.paypalWebhook = onRequest({ cors: false, maxInstances: 10, secrets: SUMI
       case 'BILLING.SUBSCRIPTION.ACTIVATED': {
         if (liveSub?.status !== 'ACTIVE') return res.status(200).send('OK');
         const planId = liveSub.plan_id || event.resource?.plan_id || '';
-        const isYearlyPlan = planId === 'P-53V92962U66334250NHNJPZA' || currentUserData.subscriptionStatus === 'pro_yearly';
+        const YEARLY_PLAN_IDS = new Set([
+          'P-8T377774265478641NM4OS4I',
+          'P-4EM664107D664222LNM4OS4A',
+          'P-53V92962U66334250NHNJPZA'
+        ]);
+        const isYearlyPlan = YEARLY_PLAN_IDS.has(planId) || currentUserData.subscriptionStatus === 'pro_yearly';
         await userRef.update({
           subscriptionStatus: isYearlyPlan ? 'pro_yearly' : 'pro_monthly',
           subscriptionCancelled: false
@@ -1531,8 +1577,8 @@ exports.downloadInvoicePdf = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 6, se
     throw new HttpsError('not-found', 'No active paid subscription or invoice found on this account.');
   }
 
-  let amount = user.subscriptionStatus === 'pro_yearly' ? '192.00' : '20.00';
-  let currency = 'USD';
+  let amount = user.subscriptionAmount || (user.subscriptionStatus === 'pro_yearly' ? '79.00' : '9.99');
+  let currency = user.subscriptionCurrency || 'USD';
   let planType = user.subscriptionStatus === 'pro_yearly' ? 'yearly' : 'monthly';
   if (String(subId).startsWith('coupon:')) {
     amount = '0.00';
@@ -1596,7 +1642,9 @@ exports.supportChat = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 6, memory: '
 
 DreamCoach key facts:
 - Records and analyzes dreams using AI (Jungian, Freudian, Gestalt frameworks)
-- Free plan: 3 reflections/month ($0). Pro Monthly: $20/month. Pro Yearly: $192/year ($16/month, save 20%).
+- Free plan: 3 reflections/month (0 ₪ / $0) + free first-dream Gestalt Symbol Dialogue & Clinical IRT taster pass.
+- Pro Monthly: 35 ₪/month in Israel (or $9.99/month internationally).
+- Pro Yearly: 288 ₪/year in Israel (24 ₪/month, save 31%) or $79/year internationally (~$6.58/month, save 34%).
 - Features: morning voice & text dream journal, 3-minute continuous bedside whisper voice memo with Gemini Audio transcription (Pro), Day-Residue waking context bridge, Personal Symbol Atlas & Lucid Dream Sign (Pro), Interactive Gestalt Symbol Roleplay & Clinical IRT Recurring Dream Re-Scripting (Pro), Quarterly & Annual Printable Dream Book Editions (Pro), Multi-Dream Pattern Map up to 50 dreams (Pro), formatted .doc export & .docx import (Pro), email summaries (Pro), and PDF receipts in Settings -> Subscription.
 - Website: https://www.dream-analytics.com/ (Hebrew: https://www.dream-analytics.com/he/)
 - PayPal is used for payments
@@ -2149,10 +2197,20 @@ exports.generateSymbolAtlas = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 8, m
   const targetLangKey = isHe ? 'he' : 'en';
 
   // Return cached atlas if fresh and dream count matches
+  const hasWakingContextData = dreamDocs.some(
+    (d) =>
+      d.wakingContext &&
+      ((Array.isArray(d.wakingContext.tags) && d.wakingContext.tags.length > 0) ||
+        d.wakingContext.stressLevel ||
+        d.wakingContext.clarityLevel ||
+        d.wakingContext.note)
+  );
+
   if (
     !forceRefresh &&
     user.symbolAtlas &&
     user.symbolAtlas.lang === targetLangKey &&
+    user.symbolAtlas.schemaVersion === 2 &&
     user.symbolAtlasDreamCount === dreamDocs.length &&
     Array.isArray(user.symbolAtlas.symbols) &&
     user.symbolAtlas.symbols.length > 0
@@ -2171,8 +2229,13 @@ exports.generateSymbolAtlas = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 8, m
     ? 'Write EVERY string value in fluent, natural, editorial Hebrew (no em-dashes, no AI clichés).'
     : 'Write EVERY string value in fluent, warm, editorial English (no AI clichés).';
 
+  const wakingRule = hasWakingContextData
+    ? 'CRITICAL: Only populate "wakingTrigger" on symbols whose dreams actually include a "| WakingContext:" tag above; otherwise return "" for "wakingTrigger". Base "dayResidueInsight" strictly on the explicit WakingContext data provided — never guess or invent waking events.'
+    : 'CRITICAL: None of these dreams have logged WakingContext data. You MUST return "" (empty string) for every "wakingTrigger" and "" (empty string) for "dayResidueInsight". NEVER guess or invent waking-life events (such as workload or relationships) that were not explicitly logged.';
+
   const prompt = `You are a Jungian & Gestalt depth-psychology analyst building a Personal Symbol Atlas exclusively from this dreamer's own recorded dreams (NOT generic dream-dictionary definitions).
 ${langRule}
+${wakingRule}
 
 Analyze these ${dreamDocs.length} recorded dreams:
 ${dreamEntriesText}
@@ -2221,13 +2284,15 @@ Return STRICT JSON matching this exact schema:
       badge: String(sym.badge || ''),
       personalMeaning: String(sym.personalMeaning || ''),
       wakingEmotion: String(sym.wakingEmotion || ''),
-      wakingTrigger: String(sym.wakingTrigger || ''),
+      wakingTrigger: hasWakingContextData ? String(sym.wakingTrigger || '') : '',
       archetype: String(sym.archetype || ''),
       occurrences
     };
   });
 
   const atlas = {
+    schemaVersion: 2,
+    hasWakingContextData,
     lang: targetLangKey,
     generatedAt: new Date().toISOString(),
     symbols: enrichedSymbols,
@@ -2235,7 +2300,7 @@ Return STRICT JSON matching this exact schema:
       title: String(parsed.lucidDreamSign?.title || ''),
       practice: String(parsed.lucidDreamSign?.practice || '')
     },
-    dayResidueInsight: String(parsed.dayResidueInsight || '')
+    dayResidueInsight: hasWakingContextData ? String(parsed.dayResidueInsight || '') : ''
   };
 
   await userRef.update({
@@ -2266,7 +2331,7 @@ exports.gestaltDreamRoleplay = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 8, 
   const dream = dreamSnap.data();
   if (dream.userId !== uid) throw new HttpsError('permission-denied', 'Unauthorized.');
 
-  // Allow either active Pro subscribers OR Free users with a redeemed Gestalt Pro Taster Pass (350 Lucid Sparks)
+  // Allow active Pro subscribers, Free users' complimentary 1st-dream taster pass, or redeemed Lucid Sparks pass
   try {
     await assertProSubscriber(uid, request.auth.token);
   } catch (proErr) {
@@ -2274,7 +2339,13 @@ exports.gestaltDreamRoleplay = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 8, 
       const uRef = db.doc(`users/${uid}`);
       const unlocked = await db.runTransaction(async (tx) => {
         const uSnap = await tx.get(uRef);
-        const credits = Math.max(0, Number(uSnap.data()?.gestaltTasterCredits) || 0);
+        const uData = uSnap.data() || {};
+        if (!uData.freeFirstDreamTasterGranted) {
+          tx.update(uRef, { freeFirstDreamTasterGranted: true });
+          tx.update(dreamRef, { gestaltTasterUnlocked: true, irtTasterUnlocked: true });
+          return true;
+        }
+        const credits = Math.max(0, Number(uData.gestaltTasterCredits) || 0);
         if (credits <= 0) return false;
         tx.update(uRef, { gestaltTasterCredits: credits - 1 });
         tx.update(dreamRef, { gestaltTasterUnlocked: true });
@@ -2365,7 +2436,6 @@ ${isHe ? 'Output STRICT JSON in fluent, natural Hebrew:' : 'Output STRICT JSON i
 exports.generateDreamRescript = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 8, memory: '512MiB' }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Login required.');
   const uid = request.auth.uid;
-  await assertProSubscriber(uid, request.auth.token);
   await enforceRateLimit(`generateDreamRescript:${uid}`, 20, 3600);
 
   const { dreamId, customDirection } = request.data || {};
@@ -2379,6 +2449,26 @@ exports.generateDreamRescript = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 8,
   if (!dreamSnap.exists) throw new HttpsError('not-found', 'Dream not found.');
   const dream = dreamSnap.data();
   if (dream.userId !== uid) throw new HttpsError('permission-denied', 'Unauthorized.');
+
+  // Allow active Pro subscribers OR Free users' complimentary 1st-dream taster pass
+  try {
+    await assertProSubscriber(uid, request.auth.token);
+  } catch (proErr) {
+    if (!dream.irtTasterUnlocked) {
+      const uRef = db.doc(`users/${uid}`);
+      const unlocked = await db.runTransaction(async (tx) => {
+        const uSnap = await tx.get(uRef);
+        const uData = uSnap.data() || {};
+        if (!uData.freeFirstDreamTasterGranted) {
+          tx.update(uRef, { freeFirstDreamTasterGranted: true });
+          tx.update(dreamRef, { gestaltTasterUnlocked: true, irtTasterUnlocked: true });
+          return true;
+        }
+        return false;
+      });
+      if (!unlocked) throw proErr;
+    }
+  }
 
   const isHe = /[\u0590-\u05FF]/.test(dream.description || '') || /[\u0590-\u05FF]/.test(customDirection || '');
   const prompt = `You are a clinical sleep-psychology specialist using Imagery Rehearsal Therapy (IRT) to help a dreamer gently re-script a recurring, tense, or unfinished dream before sleep.
@@ -2452,12 +2542,25 @@ exports.generateDreamCompendium = onCall({ cors: ALLOWED_ORIGINS, maxInstances: 
     return `[ID:${d.id} | Date:${d.dreamDate || i + 1}${wc}${gd}${irt}]\nDream: ${String(d.description || '').slice(0, 480)}\nAnalysis excerpt: ${String(d.analysis || '').replace(/\*\*/g, '').slice(0, 320)}`;
   }).join('\n\n');
 
+  const hasCompendiumWakingData = filtered.some(
+    (d) =>
+      d.wakingContext &&
+      ((Array.isArray(d.wakingContext.tags) && d.wakingContext.tags.length > 0) ||
+        d.wakingContext.stressLevel ||
+        d.wakingContext.clarityLevel)
+  );
+
   const langRule = isHe
     ? 'Write EVERY field in literary, warm, museum-grade Hebrew suitable for a printed fine-art book (avoid em-dashes and AI clichés).'
     : 'Write EVERY field in literary, warm, museum-grade English suitable for a printed fine-art monograph (avoid AI clichés).';
 
+  const compendiumWakingRule = hasCompendiumWakingData
+    ? 'Base "metrics.dayResidueNote" only on the explicit "| Waking:" tags present in the entries.'
+    : 'NOTE: No waking-day tags were logged by the user, so in "metrics.dayResidueNote" summarize the dominant emotional tone across the dreams themselves WITHOUT inventing unlogged daytime events (like work stress).';
+
   const prompt = `You are the Chief Literary & Psychological Editor of "DreamCoach Editions", authoring a personalized printed fine-art Dream Compendium from ${dreamerName}'s real recorded dream journal (${filtered.length} entries).
 ${langRule}
+${compendiumWakingRule}
 
 Journal entries:
 ${digest}
