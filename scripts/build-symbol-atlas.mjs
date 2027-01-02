@@ -10,6 +10,7 @@ import { SYMBOLS_PART_2 } from './symbols-data-part2.mjs';
 import { SYMBOLS_PART_3 } from './symbols-data-part3.mjs';
 import { SYMBOLS_PART_4A } from './symbols-data-part4a.mjs';
 import { SYMBOLS_PART_4B } from './symbols-data-part4b.mjs';
+import { TRADITIONAL_HEBREW_LENS } from './symbols-traditional-he.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -34,6 +35,10 @@ for (const s of ALL_SYMBOLS) {
     throw new Error(`Duplicate symbol slug detected: ${s.slug}`);
   }
   seenSlugs.add(s.slug);
+  const trad = TRADITIONAL_HEBREW_LENS[s.slug];
+  if (!trad || !trad.phrase || !trad.tradition || !trad.bridge) {
+    throw new Error(`Missing TRADITIONAL_HEBREW_LENS entry for slug: ${s.slug}`);
+  }
 }
 
 const BY_SLUG = new Map(ALL_SYMBOLS.map((s) => [s.slug, s]));
@@ -140,6 +145,17 @@ function buildSymbolPageHTML(sym, lang) {
   const blogPath = isHe ? '/he/blog' : '/blog';
   const iconPath = `/img/symbols/${sym.slug}.webp`;
   const imgFull = `${SITE}${sym.image || '/img/og-lucid-dawn.jpg'}`;
+  const trad = isHe ? TRADITIONAL_HEBREW_LENS[sym.slug] : null;
+  const effectiveFaqs =
+    isHe && trad
+      ? [
+          ...d.faqs,
+          {
+            q: `מה המשמעות של ${trad.phrase} לעומת הפסיכולוגיה המודרנית?`,
+            a: `${trad.tradition} ${trad.bridge}`
+          }
+        ]
+      : d.faqs;
 
   const schemaGraph = {
     '@context': 'https://schema.org',
@@ -158,7 +174,7 @@ function buildSymbolPageHTML(sym, lang) {
         inLanguage: isHe ? 'he-IL' : 'en-US',
         image: imgFull,
         datePublished: '2026-12-22T08:00:00Z',
-        dateModified: '2026-12-24T15:00:00Z',
+        dateModified: '2027-01-02T16:05:00Z',
         articleSection: catLabel,
         about: { '@id': `${canonical}#term` },
         author: { '@type': 'Organization', name: 'DreamCoach Clinical Editorial', url: SITE },
@@ -180,7 +196,7 @@ function buildSymbolPageHTML(sym, lang) {
       },
       {
         '@type': 'FAQPage',
-        mainEntity: d.faqs.map((f) => ({
+        mainEntity: effectiveFaqs.map((f) => ({
           '@type': 'Question',
           name: f.q,
           acceptedAnswer: { '@type': 'Answer', text: f.a }
@@ -192,6 +208,7 @@ function buildSymbolPageHTML(sym, lang) {
   const jungShort = firstSentence(d.jung);
   const freudShort = firstSentence(d.freud);
   const gestaltShort = firstSentence(d.gestalt);
+  const tradShort = trad ? firstSentence(trad.tradition) : '';
 
   const scenarioButtons = d.variations
     .map(
@@ -256,7 +273,7 @@ function buildSymbolPageHTML(sym, lang) {
     )
     .join('\n');
 
-  const faqBlocks = d.faqs
+  const faqBlocks = effectiveFaqs
     .map(
       (f) => `
       <details class="group rounded-2xl bg-white border border-[#111420]/12 p-5 open:shadow-sm transition-all" open>
@@ -335,8 +352,8 @@ function buildSymbolPageHTML(sym, lang) {
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="${fontHref}" rel="stylesheet"/>
-  <link rel="stylesheet" href="/css/tailwind.min.css?v=12"/>
-  <link rel="stylesheet" href="/css/dreamcoach.css?v=12"/>
+  <link rel="stylesheet" href="/css/tailwind.min.css?v=13"/>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=13"/>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -416,7 +433,15 @@ function buildSymbolPageHTML(sym, lang) {
               <tr>
                 <th scope="row" class="py-3 px-4 font-semibold text-[#2B5C6B] whitespace-nowrap align-top text-start">${isHe ? 'תרפיית גשטאלט' : 'Gestalt Therapy'}</th>
                 <td class="py-3 px-4 leading-relaxed">${esc(gestaltShort)}</td>
-              </tr>
+              </tr>${
+                isHe && trad
+                  ? `
+              <tr>
+                <th scope="row" class="py-3 px-4 font-semibold text-[#2B5C6B] whitespace-nowrap align-top text-start">מסורת ישראל וקבלה</th>
+                <td class="py-3 px-4 leading-relaxed">${esc(tradShort)}</td>
+              </tr>`
+                  : ''
+              }
             </tbody>
           </table>
         </div>
@@ -476,7 +501,31 @@ function buildSymbolPageHTML(sym, lang) {
             <p class="text-sm text-[#465066] leading-relaxed m-0">${esc(d.gestalt)}</p>
           </div>
         </div>
-      </section>
+      </section>${
+        isHe && trad
+          ? `
+
+      <!-- Traditional Jewish & Kabbalistic Symbolism vs Depth Psychology Bridge (Hebrew SEO) -->
+      <section class="dc-card rounded-3xl p-6 sm:p-8 space-y-4 border border-[#111420]/10" aria-labelledby="tradition-bridge-heading">
+        <div class="space-y-1">
+          <span class="text-xs font-bold text-[#2B5C6B] uppercase tracking-wider">בין מסורת ישראל לפסיכולוגיית המעמקים</span>
+          <h2 id="tradition-bridge-heading" class="font-headline text-2xl sm:text-3xl text-[#111420] m-0">
+            ${esc(trad.phrase)}: מהמקורות והקבלה אל הפסיכולוגיה המודרנית
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl p-4 sm:p-5 bg-[#F6F8FB] border border-[#111420]/10 space-y-1.5">
+            <strong class="block text-xs font-bold text-[#2E466E]">במקורות, בתלמוד ובסמליות הקבלית</strong>
+            <p class="text-sm text-[#465066] leading-relaxed m-0">${esc(trad.tradition)}</p>
+          </div>
+          <div class="rounded-2xl p-4 sm:p-5 bg-[#F6F8FB] border border-[#111420]/10 space-y-1.5">
+            <strong class="block text-xs font-bold text-[#2B5C6B]">המעבר לפסיכולוגיה ולהקשר האישי שלכם</strong>
+            <p class="text-sm text-[#465066] leading-relaxed m-0">${esc(trad.bridge)}</p>
+          </div>
+        </div>
+      </section>`
+          : ''
+      }
 
       <!-- Context Variations (Full Static Crawl Coverage) -->
       <section class="dc-card rounded-3xl p-6 sm:p-8 space-y-4 border border-[#111420]/10" aria-labelledby="variations-heading">
@@ -612,8 +661,8 @@ function buildSymbolPageHTML(sym, lang) {
       window.location.href = '${homePath}?preview=1';
     };
   </script>
-  <script type="module" src="/js/ui-shell.js?v=15"></script>
-  <script src="/js/native-overrides.js?v=14"></script>
+  <script type="module" src="/js/ui-shell.js?v=18"></script>
+  <script src="/js/native-overrides.js?v=16"></script>
 </body>
 </html>`;
 }
@@ -629,7 +678,7 @@ function buildAtlasHubHTML(lang) {
     ? 'אטלס סמלי החלומות: מילון פירוש חלומות פסיכולוגי (יונג, פרויד וגשטאלט)'
     : 'Dream Symbol Atlas: Psychological Dream Dictionary (Jung, Freud & Gestalt)';
   const metaDesc = isHe
-    ? `מילון פירוש חלומות פסיכולוגי מקיף בעברית: ${ALL_SYMBOLS.length} סמלי החלומות הנפוצים ביותר (נפילת שיניים, נחש, אזעקה ומלחמה, מילואים, האקס, דם, מים, הריון ועוד) לפי יונג, פרויד וגשטאלט.`
+    ? `מילון פירוש חלומות מקיף בעברית: ${ALL_SYMBOLS.length} סמלי החלומות הנפוצים ביותר (שיניים, נחש, דלת, כלב, חתונה, מים, האקס ועוד) – השוואה בין מסורת ישראל והקבלה לבין יונג, פרויד וגשטאלט.`
     : `Explore clinical Jungian, Freudian, and Gestalt meanings for the ${ALL_SYMBOLS.length} most common dream symbols: teeth falling out, snakes, falling, ex-partners, blood, tidal waves, hidden rooms, and more.`;
 
   const fontHref = isHe
@@ -681,7 +730,8 @@ function buildAtlasHubHTML(lang) {
     const d = isHe ? sym.he : sym.en;
     const catLabel = SYMBOL_CATEGORIES[sym.category]?.[lang] || '';
     const href = isHe ? `/he/symbols/${sym.slug}/` : `/symbols/${sym.slug}/`;
-    const searchBlob = `${d.name} ${d.title} ${d.archetype} ${d.summary} ${catLabel}`.toLowerCase();
+    const tradPhrase = isHe ? TRADITIONAL_HEBREW_LENS[sym.slug]?.phrase || '' : '';
+    const searchBlob = `${d.name} ${d.title} ${d.archetype} ${d.summary} ${catLabel} ${tradPhrase}`.toLowerCase();
     return `
       <a href="${href}" data-cat="${sym.category}" data-search="${esc(searchBlob)}"
         class="atlas-card group dc-card dc-card-interactive rounded-3xl p-6 flex flex-col justify-between gap-4 border border-[#111420]/10 no-underline text-[#111420]">
@@ -761,8 +811,8 @@ function buildAtlasHubHTML(lang) {
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="${fontHref}" rel="stylesheet"/>
-  <link rel="stylesheet" href="/css/tailwind.min.css?v=12"/>
-  <link rel="stylesheet" href="/css/dreamcoach.css?v=12"/>
+  <link rel="stylesheet" href="/css/tailwind.min.css?v=13"/>
+  <link rel="stylesheet" href="/css/dreamcoach.css?v=13"/>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#2E466E]/15">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQXB6LT" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -792,7 +842,7 @@ function buildAtlasHubHTML(lang) {
       </h1>
       <p class="text-base sm:text-lg text-[#465066] leading-relaxed m-0">
         ${isHe
-          ? `מדריך עומק ל-${ALL_SYMBOLS.length} סמלי החלומות הנפוצים ביותר בישראל ובעולם, עם השוואה קלינית בין קארל יונג, זיגמונד פרויד וגישת הגשטאלט, אבחון וריאציות אינטראקטיבי ושאלת התבוננות לחיי הערות.`
+          ? `מדריך עומק ל-${ALL_SYMBOLS.length} סמלי החלומות הנפוצים ביותר בישראל ובעולם: השוואה בין קארל יונג, זיגמונד פרויד וגישת הגשטאלט לצד גשר למקורות ולסמליות הקבלית ("הרואה בחלום"), אבחון וריאציות אינטראקטיבי ושאלת התבוננות לחיי הערות.`
           : `Explore ${ALL_SYMBOLS.length} universal dream motifs decoded side by side through Carl Jung, Sigmund Freud, and Gestalt therapy, complete with interactive scenario matching and waking reflection prompts.`}
       </p>
     </header>
@@ -865,8 +915,8 @@ function buildAtlasHubHTML(lang) {
       document.getElementById('atlas-empty')?.classList.toggle('hidden', visible > 0);
     };
   </script>
-  <script type="module" src="/js/ui-shell.js?v=15"></script>
-  <script src="/js/native-overrides.js?v=14"></script>
+  <script type="module" src="/js/ui-shell.js?v=18"></script>
+  <script src="/js/native-overrides.js?v=16"></script>
 </body>
 </html>`;
 }
@@ -901,7 +951,7 @@ const atlasUrlEntries = [
     <xhtml:link rel="alternate" hreflang="en" href="${SITE}/symbols/"/>
     <xhtml:link rel="alternate" hreflang="he" href="${SITE}/he/symbols/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/symbols/"/>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>`,
@@ -910,7 +960,7 @@ const atlasUrlEntries = [
     <xhtml:link rel="alternate" hreflang="he" href="${SITE}/he/symbols/"/>
     <xhtml:link rel="alternate" hreflang="en" href="${SITE}/symbols/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/symbols/"/>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>`,
@@ -920,7 +970,7 @@ const atlasUrlEntries = [
     <xhtml:link rel="alternate" hreflang="en" href="${SITE}/symbols/${s.slug}/"/>
     <xhtml:link rel="alternate" hreflang="he" href="${SITE}/he/symbols/${s.slug}/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/symbols/${s.slug}/"/>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>`,
@@ -929,7 +979,7 @@ const atlasUrlEntries = [
     <xhtml:link rel="alternate" hreflang="he" href="${SITE}/he/symbols/${s.slug}/"/>
     <xhtml:link rel="alternate" hreflang="en" href="${SITE}/symbols/${s.slug}/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/symbols/${s.slug}/"/>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>`
